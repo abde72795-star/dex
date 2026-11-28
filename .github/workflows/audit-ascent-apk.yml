@@ -2,6 +2,10 @@ name: Audit Ascent APK for personal manga fork
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ascent-manga-personal]
+    paths:
+      - ".github/workflows/audit-ascent-apk.yml"
 
 permissions:
   contents: read
