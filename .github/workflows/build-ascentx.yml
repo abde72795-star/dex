@@ -96,11 +96,21 @@ jobs:
               raise SystemExit(f"Unexpected original package: {app.attrib.get('package')}")
           app.set("package", new_pkg)
           android = "{http://schemas.android.com/apk/res/android}"
+          # Remove only Android 16 manifest attributes that Apktool 2.10.0
+          # cannot resolve and that are not needed by this Android 15 target.
+          removed = []
           for node in app.iter():
+              for key in list(node.attrib):
+                  if key in (android + "zygotePreloadNativeLib", android + "nativeService"):
+                      removed.append((node.tag, key, node.attrib[key]))
+                      del node.attrib[key]
               auth = node.attrib.get(android + "authorities")
               if auth and old_pkg in auth:
                   node.set(android + "authorities", auth.replace(old_pkg, new_pkg))
+          if len(removed) != 3:
+              raise SystemExit(f"Expected to remove exactly 3 Android 16-only attributes, removed {len(removed)}: {removed}")
           app.set(android + "label", "AscentX")
+          print("Removed Android 16-only manifest attributes:", removed)
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
           print("Patched method:", found[0])
           print("Changed package to:", new_pkg)
@@ -110,7 +120,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apktool b --no-res decoded -o AscentX-Patch01-unsigned.apk
+          apktool b decoded -o AscentX-Patch01-unsigned.apk
           test -s AscentX-Patch01-unsigned.apk
 
       - name: Align, sign and verify APK
