@@ -110,7 +110,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apktool b decoded -o AscentX-Patch01-unsigned.apk
+          apktool b --no-res decoded -o AscentX-Patch01-unsigned.apk
           test -s AscentX-Patch01-unsigned.apk
 
       - name: Align, sign and verify APK
