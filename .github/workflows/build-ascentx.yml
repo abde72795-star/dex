@@ -141,7 +141,13 @@ jobs:
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out AscentX-Patch01.apk AscentX-Patch01-aligned.apk
           apksigner verify --verbose --print-certs AscentX-Patch01.apk
-          aapt dump badging AscentX-Patch01.apk | grep -F "package: name='com.rlmobile.ascenx'"
+          echo "=== PATCHED APK INSTALL METADATA ==="
+          aapt dump badging AscentX-Patch01.apk | tee patched-badging.txt
+          grep -F "package: name='com.rlmobile.ascenx'" patched-badging.txt
+          echo "=== REQUIRED FEATURES AND SDK ==="
+          aapt dump badging AscentX-Patch01.apk | grep -E "^(sdkVersion:|targetSdkVersion:|native-code:|uses-feature:|uses-implied-feature:)" || true
+          echo "=== MANIFEST SDK / FEATURE DECLARATIONS ==="
+          grep -nE "uses-sdk|uses-feature|uses-permission|supports-screens|compatible-screens" decoded/AndroidManifest.xml | head -100 || true
           unzip -t AscentX-Patch01.apk >/dev/null
           sha256sum AscentX-Patch01.apk
           ls -lh AscentX-Patch01.apk
