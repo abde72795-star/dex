@@ -1,0 +1,72 @@
+name: Audit Ascent APK for personal manga fork
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download the exact Ascent release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p input
+          gh release download ascent-v1.0.30 --repo "${GITHUB_REPOSITORY}" --pattern '*.apk' --dir input
+          APK="$(find input -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK"
+          sha256sum "$APK" | tee input/SHA256.txt
+          echo "APK=$APK" >> "$GITHUB_ENV"
+
+      - name: Install APK analysis tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y apktool unzip zip openjdk-17-jre-headless
+          mkdir -p tools
+          JAD_URL="$(gh api repos/skylot/jadx/releases/latest --jq '.assets[] | select(.name | test("^jadx-.*\.zip$")) | .browser_download_url' | head -n1)"
+          test -n "$JAD_URL"
+          curl -fL "$JAD_URL" -o tools/jadx.zip
+          unzip -q tools/jadx.zip -d tools/jadx
+
+      - name: Decode manifest and decompile DEX
+        run: |
+          set -euo pipefail
+          apktool d -f "$APK" -o decoded
+          JAD_BIN="$(find tools/jadx -type f -path '*/bin/jadx' -print -quit)"
+          test -x "$JAD_BIN"
+          "$JAD_BIN" --no-res -d decompiled "$APK"
+          mkdir -p audit
+          cp decoded/AndroidManifest.xml audit/AndroidManifest.xml
+          {
+            echo "# Ascent APK static audit"
+            echo
+            echo "- Source release: ascent-v1.0.30"
+            echo "- APK SHA-256: $(cut -d' ' -f1 input/SHA256.txt)"
+            echo "- Package and component declarations are listed below."
+            echo
+            echo "## Manifest package and components"
+            grep -E 'package=|<activity|<service|<receiver|<provider|android:name=|android:authorities=' audit/AndroidManifest.xml | head -n 500 || true
+            echo
+            echo "## Reader, extension, browser and Cloudflare code references"
+            grep -RniE 'reader|extension|browser|webview|cloudflare|translate|ocr|chapter|source' decompiled/sources --include='*.java' | head -n 1500 || true
+          } > audit/REPORT.md
+          find decoded -maxdepth 3 -type f | sort > audit/DECODED_FILE_INDEX.txt
+          zip -qr audit/Ascent_Static_Audit.zip audit decompiled/sources
+
+      - name: Upload audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ascent-Manga-Static-Audit
+          path: |
+            audit/REPORT.md
+            audit/AndroidManifest.xml
+            audit/DECODED_FILE_INDEX.txt
+            audit/Ascent_Static_Audit.zip
+          if-no-files-found: error
+          retention-days: 14
