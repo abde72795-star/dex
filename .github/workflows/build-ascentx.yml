@@ -113,6 +113,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          KEYSTORE_PASSWORD="$(openssl rand -hex 20)"
           keytool -genkeypair -v -keystore "$RUNNER_TEMP/ascentx-test.jks" \
             -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
             -alias ascentx -keyalg RSA -keysize 2048 -validity 10000 \
