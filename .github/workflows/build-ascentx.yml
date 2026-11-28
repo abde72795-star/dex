@@ -1,0 +1,138 @@
+name: Build AscentX Patch 01
+
+on:
+  push:
+    branches: [ascent-reader-experiment]
+    paths:
+      - ".github/workflows/build-ascentx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout experiment branch
+        uses: actions/checkout@v4
+        with:
+          ref: ascent-reader-experiment
+
+      - name: Install build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk python3 curl unzip
+          mkdir -p "$RUNNER_TEMP/android-sdk/cmdline-tools"
+          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o "$RUNNER_TEMP/cmdline-tools.zip"
+          unzip -q "$RUNNER_TEMP/cmdline-tools.zip" -d "$RUNNER_TEMP/android-sdk/cmdline-tools"
+          mv "$RUNNER_TEMP/android-sdk/cmdline-tools/cmdline-tools" "$RUNNER_TEMP/android-sdk/cmdline-tools/latest"
+          echo "ANDROID_HOME=$RUNNER_TEMP/android-sdk" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/android-sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$RUNNER_TEMP/android-sdk/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$RUNNER_TEMP/android-sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35"
+          echo "$RUNNER_TEMP/android-sdk/build-tools/35.0.0" >> "$GITHUB_PATH"
+          curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar -o "$RUNNER_TEMP/apktool.jar"
+          printf '#!/usr/bin/env bash\nexec java -jar "%s" "$@"\n' "$RUNNER_TEMP/apktool.jar" > "$RUNNER_TEMP/apktool"
+          chmod +x "$RUNNER_TEMP/apktool"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Download and verify original Ascent APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://github.com/abde72795-star/dex/releases/download/ascent-v1.0.30/Ascentocom.rlmobile.ascentv1.0.30.apk" \
+            -o original.apk
+          echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  original.apk" | sha256sum -c -
+
+      - name: Decode APK and apply the documented minimal patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          apktool d -f original.apk -o decoded
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import xml.etree.ElementTree as ET
+
+          root = Path("decoded")
+          target = "BrowserSuiteItem-BZDiojg"
+          found = []
+          for smali_dir in [root / "smali_classes4"]:
+              if not smali_dir.exists():
+                  raise SystemExit("Expected classes4.dex output (smali_classes4) is missing")
+              for path in smali_dir.rglob("*.smali"):
+                  data = path.read_text(encoding="utf-8")
+                  pattern = re.compile(r"(?ms)^\.method[^\n]*" + re.escape(target) + r"[^\n]*\n.*?^\.end method\s*$")
+                  matches = list(pattern.finditer(data))
+                  if matches:
+                      if len(matches) != 1:
+                          raise SystemExit(f"Expected one target method in {path}, found {len(matches)}")
+                      old = matches[0].group(0)
+                      header = old.splitlines()[0]
+                      if not header.rstrip().endswith(")V"):
+                          raise SystemExit(f"Target method is not void-returning: {header}")
+                      replacement = header + "\n    .locals 0\n    return-void\n.end method"
+                      data = data[:matches[0].start()] + replacement + data[matches[0].end():]
+                      path.write_text(data, encoding="utf-8")
+                      found.append(str(path))
+          if len(found) != 1:
+              raise SystemExit(f"Patch aborted: expected exactly one {target} method in classes4.dex, found {len(found)}: {found}")
+
+          manifest = root / "AndroidManifest.xml"
+          tree = ET.parse(manifest)
+          app = tree.getroot()
+          old_pkg = "com.rlmobile.ascent"
+          new_pkg = "com.rlmobile.ascenx"
+          if app.attrib.get("package") != old_pkg:
+              raise SystemExit(f"Unexpected original package: {app.attrib.get('package')}")
+          app.set("package", new_pkg)
+          android = "{http://schemas.android.com/apk/res/android}"
+          for node in app.iter():
+              auth = node.attrib.get(android + "authorities")
+              if auth and old_pkg in auth:
+                  node.set(android + "authorities", auth.replace(old_pkg, new_pkg))
+          app.set(android + "label", "AscentX")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          print("Patched method:", found[0])
+          print("Changed package to:", new_pkg)
+          PY
+
+      - name: Rebuild APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apktool b decoded -o AscentX-Patch01-unsigned.apk
+          test -s AscentX-Patch01-unsigned.apk
+
+      - name: Align, sign and verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/ascentx-test.jks" \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
+            -alias ascentx -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=AscentX Experimental, OU=Test, O=Local, L=NA, S=NA, C=DZ"
+          zipalign -f -p 4 AscentX-Patch01-unsigned.apk AscentX-Patch01-aligned.apk
+          apksigner sign --ks "$RUNNER_TEMP/ascentx-test.jks" \
+            --ks-key-alias ascentx --ks-pass pass:"$KEYSTORE_PASSWORD" \
+            --key-pass pass:"$KEYSTORE_PASSWORD" --out AscentX-Patch01.apk AscentX-Patch01-aligned.apk
+          apksigner verify --verbose --print-certs AscentX-Patch01.apk
+          aapt dump badging AscentX-Patch01.apk | grep -F "package: name='com.rlmobile.ascenx'"
+          unzip -t AscentX-Patch01.apk >/dev/null
+          sha256sum AscentX-Patch01.apk
+          ls -lh AscentX-Patch01.apk
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ASCENTX_KEYSTORE_PASSWORD }}
+
+      - name: Upload installable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AscentX-Patch01-APK
+          path: AscentX-Patch01.apk
+          if-no-files-found: error
+          retention-days: 30
