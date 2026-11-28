@@ -126,8 +126,6 @@ jobs:
           unzip -t AscentX-Patch01.apk >/dev/null
           sha256sum AscentX-Patch01.apk
           ls -lh AscentX-Patch01.apk
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.ASCENTX_KEYSTORE_PASSWORD }}
 
       - name: Upload installable APK artifact
         uses: actions/upload-artifact@v4
