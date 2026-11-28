@@ -46,8 +46,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 2 -H "Authorization: Bearer ${{ github.token }}" \
-            "https://github.com/abde72795-star/dex/releases/download/ascent-v1.0.30/Ascentocom.rlmobile.ascentv1.0.30.apk" \
+          curl -fL --retry 3 --retry-delay 2 \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/abde72795-star/dex/releases/assets/802067360" \
             -o original.apk
           echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  original.apk" | sha256sum -c -
 
