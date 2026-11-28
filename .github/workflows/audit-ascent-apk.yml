@@ -43,18 +43,31 @@ jobs:
       - name: Decode manifest and decompile DEX
         run: |
           set -euo pipefail
+          mkdir -p audit
           apktool d -f "$APK" -o decoded
           JAD_BIN="$(find tools/jadx -type f -path '*/bin/jadx' -print -quit)"
           test -x "$JAD_BIN"
-          "$JAD_BIN" --no-res -d decompiled "$APK"
-          mkdir -p audit
+          # JADX can recover most classes while reporting individual decompilation
+          # failures. Preserve its output and continue when usable sources exist.
+          set +e
+          "$JAD_BIN" --no-res -d decompiled "$APK" > audit/JADX.log 2>&1
+          JADX_STATUS=$?
+          set -e
+          echo "$JADX_STATUS" > audit/JADX_EXIT_CODE.txt
+          test -d decompiled/sources
+          test "$(find decompiled/sources -type f -name '*.java' | wc -l)" -gt 0
           cp decoded/AndroidManifest.xml audit/AndroidManifest.xml
           {
             echo "# Ascent APK static audit"
             echo
             echo "- Source release: ascent-v1.0.30"
             echo "- APK SHA-256: $(cut -d' ' -f1 input/SHA256.txt)"
+            echo "- JADX exit code: $JADX_STATUS (non-zero means some classes may not decompile)"
+            echo "- Decompiled Java files: $(find decompiled/sources -type f -name '*.java' | wc -l)"
             echo "- Package and component declarations are listed below."
+            echo
+            echo "## JADX errors (first 200)"
+            grep -E 'ERROR|WARN|Exception' audit/JADX.log | head -n 200 || true
             echo
             echo "## Manifest package and components"
             grep -E 'package=|<activity|<service|<receiver|<provider|android:name=|android:authorities=' audit/AndroidManifest.xml | head -n 500 || true
@@ -73,6 +86,8 @@ jobs:
             audit/REPORT.md
             audit/AndroidManifest.xml
             audit/DECODED_FILE_INDEX.txt
+            audit/JADX.log
+            audit/JADX_EXIT_CODE.txt
             audit/Ascent_Static_Audit.zip
           if-no-files-found: error
           retention-days: 14
