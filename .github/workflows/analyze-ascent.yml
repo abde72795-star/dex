@@ -57,8 +57,25 @@ jobs:
             -o /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
-          /tmp/jadx/bin/jadx --show-bad-code --deobf \
-            -d analysis-out/jadx analysis-out/dex/*.dex
+          mkdir -p analysis-out/jadx
+          set +e
+          /tmp/jadx/bin/jadx --show-bad-code --deobf --log-level ERROR \
+            -d analysis-out/jadx analysis-out/dex/*.dex \
+            > analysis-out/JADX-ERRORS.log 2>&1
+          jadx_status=$?
+          set -e
+          echo "$jadx_status" > analysis-out/JADX-EXIT-CODE.txt
+          if [ ! -d analysis-out/jadx ]; then
+            echo "JADX produced no output directory; see JADX-ERRORS.log" >&2
+            exit 1
+          fi
+          java_count=$(find analysis-out/jadx -type f -name '*.java' | wc -l)
+          echo "JADX exit code: $jadx_status; Java files generated: $java_count"
+          if [ "$java_count" -eq 0 ]; then
+            echo "JADX produced no Java source files; see JADX-ERRORS.log" >&2
+            exit 1
+          fi
+          echo "Per-class decompilation errors are retained in JADX-ERRORS.log; they do not block extraction of the remaining APK components."
       - name: Decode Android manifest and resources
         shell: bash
         run: |
