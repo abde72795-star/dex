@@ -133,6 +133,13 @@ jobs:
           repo = os.environ["GITHUB_REPOSITORY"]
           for p in sorted(Path("source-publish").glob("*.txt")):
               remote = f"Ascent_Engine_Extraction/source/{p.name}"
+              exists = subprocess.run(
+                  ["gh", "api", f"repos/{repo}/contents/{remote}"],
+                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+              ).returncode == 0
+              if exists:
+                  print("Already published", remote)
+                  continue
               payload = {
                   "message": f"Publish decompiled Ascent source: {p.name}",
                   "content": base64.b64encode(p.read_bytes()).decode("ascii"),
