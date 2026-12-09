@@ -1,0 +1,2484 @@
+package com.rlmobile.ascent.reader.app.p016ui.reader;
+
+import android.app.Activity;
+import android.graphics.BitmapFactory;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
+import android.util.LruCache;
+import android.widget.Toast;
+import com.rlmobile.ascent.reader.app.ReaderHost;
+import com.rlmobile.ascent.reader.app.data.download.TranslatedPages;
+import com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation;
+import com.rlmobile.ascent.reader.app.p016ui.reader.loader.DownloadPageLoader;
+import com.rlmobile.ascent.reader.app.p016ui.reader.loader.PageLoader;
+import com.rlmobile.ascent.reader.app.p016ui.reader.model.ReaderChapter;
+import com.rlmobile.ascent.reader.app.p016ui.reader.model.ReaderPage;
+import com.rlmobile.ascent.reader.core.common.util.system.ImageUtil;
+import com.unity3d.ads.metadata.MediationMetaData;
+import com.unity3d.services.UnityAdsConstants;
+import eu.kanade.tachiyomi.source.model.Page;
+import eu.kanade.tachiyomi.util.system.ToastExtensionsKt;
+import io.appmetrica.analytics.coreutils.internal.StringUtils;
+import java.io.InputStream;
+import java.lang.ref.WeakReference;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
+import kotlin.Metadata;
+import kotlin.Pair;
+import kotlin.Result;
+import kotlin.ResultKt;
+import kotlin.TuplesKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.CollectionsKt__IterablesKt;
+import kotlin.collections.CollectionsKt__MutableCollectionsKt;
+import kotlin.collections.IntIterator;
+import kotlin.collections.SetsKt;
+import kotlin.enums.EnumEntries;
+import kotlin.enums.EnumEntriesKt;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Ref;
+import kotlin.p034io.ByteStreamsKt;
+import kotlin.p034io.CloseableKt;
+import kotlin.ranges.IntRange;
+import kotlin.ranges.RangesKt;
+import kotlin.text.StringsKt;
+import kotlin.text.StringsKt__StringsJVMKt;
+import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.Dispatchers;
+import kotlinx.coroutines.Job;
+import kotlinx.coroutines.SupervisorKt;
+import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
+import okio.Buffer;
+import okio.BufferedSource;
+import p000.ahi;
+import p000.bhi;
+import p000.chi;
+import p000.cjt;
+import p000.dm4;
+import p000.fhi;
+import p000.khv;
+import p000.lvr;
+import p000.mlv;
+import p000.pce;
+import p000.pxh;
+import p000.q60;
+import p000.rgi;
+import p000.sgi;
+import p000.tgi;
+import p000.u3a;
+import p000.ugi;
+import p000.vgi;
+import p000.vqo;
+import p000.wce;
+import p000.wgi;
+import p000.xce;
+import p000.xgi;
+import p000.zgi;
+
+/* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+@Metadata(m27348d1 = {"\u0000\u0092\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u000b\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u0014\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000*\u0002\u0007\r\bÇ\u0002\u0018\u00002\u00020\u0001:\b¯\u0001°\u0001±\u0001²\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\t\u001a\u00020\nJ\u0018\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0010J\"\u0010\u0014\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00102\b\b\u0002\u0010\u0015\u001a\u00020\u0016J\u0006\u0010\u0017\u001a\u00020\nJ\u000e\u0010\u001d\u001a\u00020\n2\u0006\u0010\u0011\u001a\u00020\u0012J\u0006\u0010\u001e\u001a\u00020\nJ\u0016\u0010\u001f\u001a\u00020\n2\u0006\u0010 \u001a\u00020\u00192\u0006\u0010!\u001a\u00020\u0019J\b\u00105\u001a\u00020\nH\u0002J\b\u00106\u001a\u00020\nH\u0002J\b\u0010<\u001a\u00020\nH\u0002J\u001e\u0010J\u001a\u00020\n2\f\u0010K\u001a\b\u0012\u0004\u0012\u00020\u00120L2\u0006\u0010M\u001a\u00020\u0005H\u0002J\u0010\u0010N\u001a\u00020\n2\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0012\u0010O\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0016\u0010P\u001a\u00020\n2\f\u0010K\u001a\b\u0012\u0004\u0012\u00020\u00120LH\u0002J\u0017\u0010Q\u001a\u00020\n2\n\b\u0002\u0010R\u001a\u0004\u0018\u00010\u001c¢\u0006\u0002\u0010SJ\u0010\u0010T\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010Z\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J1\u0010[\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00122\u0010\u0010\\\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010^\u0018\u00010]2\b\u0010_\u001a\u0004\u0018\u00010XH\u0002¢\u0006\u0002\u0010`J\"\u0010a\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u00122\u0010\u0010\\\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010^\u0018\u00010]H\u0002J\u000e\u0010}\u001a\u00020\u00192\u0006\u0010\u0011\u001a\u00020\u0012J\u000e\u0010~\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u0012J\u000e\u0010\u007f\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u0012J\u000f\u0010\u0080\u0001\u001a\u00020\n2\u0006\u0010\u0011\u001a\u00020\u0012J\u001a\u0010\u0081\u0001\u001a\u00020\n2\u0006\u0010\u0011\u001a\u00020\u00122\u0007\u0010\u0082\u0001\u001a\u00020\u0016H\u0002J\u001c\u0010\u0083\u0001\u001a\u00020\n2\u0006\u0010\u0011\u001a\u00020\u00122\t\b\u0002\u0010\u0084\u0001\u001a\u00020\u0016H\u0002J\t\u0010\u0085\u0001\u001a\u00020\nH\u0002J\u0019\u0010\u0086\u0001\u001a\u00020\n2\t\u0010\u0087\u0001\u001a\u0004\u0018\u00010\u001cH\u0002¢\u0006\u0002\u0010SJ\t\u0010\u008a\u0001\u001a\u00020\nH\u0002J\u0007\u0010\u008b\u0001\u001a\u00020\nJ\u0007\u0010\u008c\u0001\u001a\u00020\nJ\u0007\u0010\u008d\u0001\u001a\u00020\u0016J\n\u0010\u008f\u0001\u001a\u0005\u0018\u00010\u0090\u0001J%\u0010\u0092\u0001\u001a\u0003H\u0093\u0001\"\u0005\b\u0000\u0010\u0093\u00012\u000e\u0010\u0094\u0001\u001a\t\u0012\u0005\u0012\u0003H\u0093\u00010]¢\u0006\u0003\u0010\u0095\u0001Jj\u0010\u0096\u0001\u001a\u00030\u0097\u00012\u0006\u0010\u0011\u001a\u00020\u00122\b\u0010\u0098\u0001\u001a\u00030\u0097\u00012\t\b\u0002\u0010\u0099\u0001\u001a\u00020\u00162\t\b\u0002\u0010\u009a\u0001\u001a\u00020\u00162\u000f\b\u0002\u0010\u009b\u0001\u001a\b\u0012\u0004\u0012\u00020\u00160]2\u0012\b\u0002\u0010\\\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010^\u0018\u00010]2\t\b\u0002\u0010\u0084\u0001\u001a\u00020\u00162\b\b\u0002\u0010\u0015\u001a\u00020\u0016J`\u0010\u009c\u0001\u001a\u00030\u0097\u00012\u0006\u0010\u0011\u001a\u00020\u00122\b\u0010\u0098\u0001\u001a\u00030\u0097\u00012\u0007\u0010\u0099\u0001\u001a\u00020\u00162\u0007\u0010\u009a\u0001\u001a\u00020\u00162\r\u0010\u009b\u0001\u001a\b\u0012\u0004\u0012\u00020\u00160]2\u0010\u0010\\\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010^\u0018\u00010]2\u0007\u0010\u0084\u0001\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016H\u0002J·\u0001\u0010\u009d\u0001\u001a\u0005\u0018\u00010\u0097\u00012\b\u0010\u009e\u0001\u001a\u00030\u009f\u00012\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u00192\u0007\u0010 \u0001\u001a\u00020\u00192\b\u0010\u008f\u0001\u001a\u00030\u0090\u00012\u0007\u0010\u0099\u0001\u001a\u00020\u00162\u0007\u0010\u009a\u0001\u001a\u00020\u00162\t\u0010¡\u0001\u001a\u0004\u0018\u00010\u001c2\r\u0010\u009b\u0001\u001a\b\u0012\u0004\u0012\u00020\u00160]2\u0010\u0010\\\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010^\u0018\u00010]2\u0010\u0010¢\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010X0£\u00012\r\u0010¤\u0001\u001a\b\u0012\u0004\u0012\u00020\u00050]2\u0007\u0010\u0084\u0001\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016H\u0002¢\u0006\u0003\u0010¥\u0001JH\u0010¦\u0001\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00102\b\u0010\u008f\u0001\u001a\u00030\u0090\u00012\t\u0010¡\u0001\u001a\u0004\u0018\u00010\u001c2\u0007\u0010\u009a\u0001\u001a\u00020\u00162\u0007\u0010\u0084\u0001\u001a\u00020\u0016H\u0002¢\u0006\u0003\u0010§\u0001J#\u0010¨\u0001\u001a\u00020\u00192\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00102\b\u0010\u008f\u0001\u001a\u00030\u0090\u0001H\u0002J\u0007\u0010©\u0001\u001a\u00020\nJ¬\u0001\u0010ª\u0001\u001a\u00030«\u00012\b\u0010\u009e\u0001\u001a\u00030\u009f\u00012\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u00192\u0007\u0010 \u0001\u001a\u00020\u00192\b\u0010\u008f\u0001\u001a\u00030\u0090\u00012\u0007\u0010\u009a\u0001\u001a\u00020\u00162\t\u0010¡\u0001\u001a\u0004\u0018\u00010\u001c2\r\u0010\u009b\u0001\u001a\b\u0012\u0004\u0012\u00020\u00160]2\u0010\u0010\\\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010^\u0018\u00010]2\u0010\u0010¢\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010X0£\u00012\r\u0010¤\u0001\u001a\b\u0012\u0004\u0012\u00020\u00050]2\u0007\u0010\u0084\u0001\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016H\u0002¢\u0006\u0003\u0010¬\u0001J\u0011\u0010\u00ad\u0001\u001a\u00020\u00162\u0006\u0010\u0013\u001a\u00020\u0010H\u0002J\u0013\u0010®\u0001\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\bR\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000eR\u000e\u0010\u0018\u001a\u00020\u0019X\u0082T¢\u0006\u0002\n\u0000R\u001e\u0010\u001a\u001a\u0012\u0012\u0006\u0012\u0004\u0018\u00010\u001c\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\"\u001a\u0012\u0012\u0004\u0012\u00020\u00190#j\b\u0012\u0004\u0012\u00020\u0019`$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0016\u0010&\u001a\n\u0012\u0004\u0012\u00020\u0012\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010*\u001a\n ,*\u0004\u0018\u00010+0+X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010/\u001a\u0012\u0012\u0004\u0012\u00020\u001900j\b\u0012\u0004\u0012\u00020\u0019`1X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u00102\u001a\u0012\u0012\u0004\u0012\u00020\u001900j\b\u0012\u0004\u0012\u00020\u0019`1X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00104\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00107\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b8\u00109R\u0014\u0010:\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b;\u00109R*\u0010=\u001a\u0012\u0012\u0004\u0012\u00020?\u0012\u0006\u0012\u0004\u0018\u00010?\u0018\u00010>X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b@\u0010A\"\u0004\bB\u0010CR*\u0010D\u001a\u001e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020F0Ej\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020F`GX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020IX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010U\u001a\u00020\u001cX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010W\u001a\u00020XX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010Y\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010d\u001a\u00020\u001cX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010g\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010h\u001a\u00020\u001cX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010i\u001a\u00020\u001cX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010j\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010k\u001a\u00020\u001cX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010l\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010m\u001a\u00020\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bn\u0010o\"\u0004\bp\u0010qR?\u0010r\u001a'\u0012\u001b\u0012\u0019\u0012\u0004\u0012\u00020\u0019\u0018\u00010s¢\u0006\f\bt\u0012\b\bu\u0012\u0004\b\b(v\u0012\u0004\u0012\u00020\n\u0018\u00010>X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bw\u0010A\"\u0004\bx\u0010CR\u000e\u0010y\u001a\u00020zX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010{\u001a\u00020|X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0088\u0001\u001a\u00030\u0089\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u008e\u0001\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0091\u0001\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\u000e\b´\u0001\u0012\t\bµ\u0001\u0012\u0004\b\u0003\u0010\u0002¨\u0006³\u0001"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation;", "", "<init>", "()V", "CACHE_BYTES", "", "cache", "com/rlmobile/ascent/reader/app/ui/reader/PageTranslation$cache$1", "Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$cache$1;", "clearCache", "", "PARTIALS_BYTES", "partials", "com/rlmobile/ascent/reader/app/ui/reader/PageTranslation$partials$1", "Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$partials$1;", "standing", "", "page", "Lcom/rlmobile/ascent/reader/app/ui/reader/model/ReaderPage;", "bytes", "cached", "isPrivate", "", "again", "TAG", "", "showing", "Lkotlin/Pair;", "", "onPageShown", "onReaderClosed", "onTranslatorStatus", "key", "message", "statusSaid", "Ljava/util/LinkedHashSet;", "Lkotlin/collections/LinkedHashSet;", "STATUS_KEPT", "shownPage", "Ljava/lang/ref/WeakReference;", "viewerStitches", "viewerShowsFiles", "aheadThread", "Ljava/util/concurrent/ExecutorService;", "kotlin.jvm.PlatformType", "aheadAsked", "Ljava/util/concurrent/atomic/AtomicBoolean;", "aheadTried", "Ljava/util/HashSet;", "Lkotlin/collections/HashSet;", "aheadLeftOpen", "aheadWaits", "aheadWaitSaid", "lookAhead", "translateAhead", "AHEAD_PAGES", "getAHEAD_PAGES", "()I", "NEXT_CHAPTER_PAGES", "getNEXT_CHAPTER_PAGES", "fitCachesToPhone", "nextChapterOf", "Lkotlin/Function1;", "Lcom/rlmobile/ascent/reader/app/ui/reader/model/ReaderChapter;", "getNextChapterOf", "()Lkotlin/jvm/functions/Function1;", "setNextChapterOf", "(Lkotlin/jvm/functions/Function1;)V", "fetching", "Ljava/util/HashMap;", "Lkotlinx/coroutines/Job;", "Lkotlin/collections/HashMap;", "fetchScope", "Lkotlinx/coroutines/CoroutineScope;", "fetchAhead", "upcoming", "", "firstMissing", "watchArrival", "belowOf", "letGoOfFetchesBut", "stopFetching", "keep", "(Ljava/lang/Long;)V", "cachedQuietly", "AHEAD_WAIT_MS", "AHEAD_WAITS", "AHEAD_AT", "", "AHEAD_FAR", "farFromShown", "far", "onScreen", "Lkotlin/Function0;", "", "part", "(Lcom/rlmobile/ascent/reader/app/ui/reader/model/ReaderPage;Lkotlin/jvm/functions/Function0;Ljava/lang/Float;)I", "nearerMayAsk", "turns", "Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Turns;", "GRACE_MS", "CORE", "CONTEXT", "FOLLOWING_PAGES", "RETRY_DELAY_MS", "RETRY_MAX_DELAY_MS", "MAX_REFRESHES", "RETRY_WAIT_MS", "stripLock", "sourceLang", "getSourceLang", "()Ljava/lang/String;", "setSourceLang", "(Ljava/lang/String;)V", "onPagesStale", "", "Lkotlin/ParameterName;", MediationMetaData.KEY_NAME, "pages", "getOnPagesStale", "setOnPagesStale", "handler", "Landroid/os/Handler;", "retries", "Lcom/rlmobile/ascent/reader/app/ui/reader/RetryAllowance;", "pageId", "isUnsettled", "retryComing", "askedAfresh", "settle", "byItsViewer", "unsettle", "ahead", "answered", "retryIn", "delay", "retry", "Ljava/lang/Runnable;", "dropRetry", "onChapterOpened", "resetRetryBudget", "available", "detectTag", "languages", "Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Languages;", "pipelineLock", "withPipeline", "T", "block", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "translate", "Lokio/BufferedSource;", "source", "stitch", "asDownloaded", "isActive", "translated", "translateInTurn", "translator", "Lcom/rlmobile/ascent/reader/app/ReaderHost$PageTranslator;", "chapter", "fileAs", "next", "Ljava/util/concurrent/atomic/AtomicReference;", "howFar", "(Lcom/rlmobile/ascent/reader/app/ReaderHost$PageTranslator;Lcom/rlmobile/ascent/reader/app/ui/reader/model/ReaderPage;[BLjava/lang/String;Ljava/lang/String;Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Languages;ZZLjava/lang/Long;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/util/concurrent/atomic/AtomicReference;Lkotlin/jvm/functions/Function0;ZZ)Lokio/BufferedSource;", "filedBefore", "(Lcom/rlmobile/ascent/reader/app/ui/reader/model/ReaderPage;[BLcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Languages;Ljava/lang/Long;ZZ)[B", "keyOf", "onSettingsChanged", "strip", "Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Run;", "(Lcom/rlmobile/ascent/reader/app/ReaderHost$PageTranslator;Lcom/rlmobile/ascent/reader/app/ui/reader/model/ReaderPage;[BLjava/lang/String;Ljava/lang/String;Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Languages;ZLjava/lang/Long;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/util/concurrent/atomic/AtomicReference;Lkotlin/jvm/functions/Function0;ZZ)Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Run;", "manyScreensTall", "read", "Turns", "ScreenDistance", "Languages", "Run", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+/* loaded from: /home/runner/work/dex/dex/analysis-out/dex/classes4.dex */
+public final class PageTranslation {
+    public static final int $stable = 0;
+    private static final float AHEAD_AT = -2.0f;
+    private static final int AHEAD_FAR = 1000000;
+    private static final int AHEAD_WAITS = 8;
+    private static final long AHEAD_WAIT_MS = 2500;
+    private static final int CACHE_BYTES = 16777216;
+    private static final int CONTEXT = 1;
+    private static final int CORE = 4;
+    private static final int FOLLOWING_PAGES = 8;
+    private static final long GRACE_MS = 250;
+    private static final int MAX_REFRESHES = 12;
+    private static final int PARTIALS_BYTES = 12582912;
+    private static final long RETRY_DELAY_MS = 5000;
+    private static final long RETRY_MAX_DELAY_MS = 30000;
+    private static final int STATUS_KEPT = 64;
+    private static final String TAG = "AscentReaderPages";
+    private static String aheadWaitSaid;
+    private static int aheadWaits;
+    private static volatile String detectTag;
+    private static volatile Function1<? super ReaderChapter, ReaderChapter> nextChapterOf;
+    private static volatile Function1<? super Set<String>, Unit> onPagesStale;
+    private static volatile Pair<Long, Integer> showing;
+    private static volatile WeakReference<ReaderPage> shownPage;
+    private static volatile boolean viewerShowsFiles;
+    private static volatile boolean viewerStitches;
+    public static final PageTranslation INSTANCE = new PageTranslation();
+    private static final PageTranslation$cache$1 cache = new LruCache<String, byte[]>() { // from class: com.rlmobile.ascent.reader.app.ui.reader.PageTranslation$cache$1
+        @Override // android.util.LruCache
+        public int sizeOf(String key, byte[] value) {
+            return value.length;
+        }
+    };
+    private static final PageTranslation$partials$1 partials = new LruCache<String, byte[]>() { // from class: com.rlmobile.ascent.reader.app.ui.reader.PageTranslation$partials$1
+        @Override // android.util.LruCache
+        public int sizeOf(String key, byte[] value) {
+            return value.length;
+        }
+    };
+    private static final LinkedHashSet<String> statusSaid = new LinkedHashSet<>();
+    private static final ExecutorService aheadThread = Executors.newSingleThreadExecutor(new ugi());
+    private static final AtomicBoolean aheadAsked = new AtomicBoolean(false);
+    private static final HashSet<String> aheadTried = new HashSet<>();
+    private static final HashSet<String> aheadLeftOpen = new HashSet<>();
+    private static final HashMap<String, Job> fetching = new HashMap<>();
+    private static final CoroutineScope fetchScope = CoroutineScopeKt.CoroutineScope(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null).plus(Dispatchers.getIO()));
+    private static final Turns turns = new Turns();
+    private static final Object stripLock = new Object();
+    private static volatile String sourceLang = "";
+    private static final Handler handler = new Handler(Looper.getMainLooper());
+    private static final long RETRY_WAIT_MS = 20000;
+    private static final RetryAllowance retries = new RetryAllowance(12, 5000, 30000, RETRY_WAIT_MS);
+    private static final Runnable retry = new vgi(0);
+    private static final Object pipelineLock = new Object();
+
+    /* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27348d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0015\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0003¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J1\u0010\u0018\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0019\u001a\u00020\u00062\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u001cHÖ\u0081\u0004J\n\u0010\u001d\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000bR\u0011\u0010\u0010\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u000bR\u0011\u0010\u0012\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u000bÊ\u0001\f\b\u001f\u0012\b\b \u0012\u0004\b\u0003\u0010\u0002¨\u0006\u001e"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Languages;", "", "source", "", "target", "detected", "", "lettering", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V", "getSource", "()Ljava/lang/String;", "getTarget", "getDetected", "()Z", "getLettering", "key", "getKey", "folder", "getFolder", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+    public static final /* data */ class Languages {
+        public static final int $stable = 0;
+        private final boolean detected;
+        private final String lettering;
+        private final String source;
+        private final String target;
+
+        public Languages(String str, String str2, boolean z, String str3) {
+            this.source = str;
+            this.target = str2;
+            this.detected = z;
+            this.lettering = str3;
+        }
+
+        public /* synthetic */ Languages(String str, String str2, boolean z, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this(str, str2, z, (i & 8) != 0 ? "" : str3);
+        }
+
+        public static /* synthetic */ Languages copy$default(Languages languages, String str, String str2, boolean z, String str3, int i, Object obj) {
+            if ((i & 1) != 0) {
+                str = languages.source;
+            }
+            if ((i & 2) != 0) {
+                str2 = languages.target;
+            }
+            if ((i & 4) != 0) {
+                z = languages.detected;
+            }
+            if ((i & 8) != 0) {
+                str3 = languages.lettering;
+            }
+            return languages.copy(str, str2, z, str3);
+        }
+
+        /* renamed from: component1, reason: from getter */
+        public final String getSource() {
+            return this.source;
+        }
+
+        /* renamed from: component2, reason: from getter */
+        public final String getTarget() {
+            return this.target;
+        }
+
+        /* renamed from: component3, reason: from getter */
+        public final boolean getDetected() {
+            return this.detected;
+        }
+
+        /* renamed from: component4, reason: from getter */
+        public final String getLettering() {
+            return this.lettering;
+        }
+
+        public final Languages copy(String source, String target, boolean detected, String lettering) {
+            return new Languages(source, target, detected, lettering);
+        }
+
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof Languages)) {
+                return false;
+            }
+            Languages languages = (Languages) other;
+            return Intrinsics.areEqual(this.source, languages.source) && Intrinsics.areEqual(this.target, languages.target) && this.detected == languages.detected && Intrinsics.areEqual(this.lettering, languages.lettering);
+        }
+
+        public final boolean getDetected() {
+            return this.detected;
+        }
+
+        public final String getFolder() {
+            return this.detected ? this.target : u3a.m36345j(this.source, "_to_", this.target);
+        }
+
+        public final String getKey() {
+            return vqo.m37481m(this.source, ">", this.target, this.lettering.length() == 0 ? "" : pxh.m33561p("|", this.lettering));
+        }
+
+        public final String getLettering() {
+            return this.lettering;
+        }
+
+        public final String getSource() {
+            return this.source;
+        }
+
+        public final String getTarget() {
+            return this.target;
+        }
+
+        public int hashCode() {
+            return this.lettering.hashCode() + dm4.m18430c(pxh.m33550e(this.source.hashCode() * 31, 31, this.target), 31, this.detected);
+        }
+
+        public String toString() {
+            String str = this.source;
+            String str2 = this.target;
+            boolean z = this.detected;
+            String str3 = this.lettering;
+            StringBuilder m18444q = dm4.m18444q("Languages(source=", str, ", target=", str2, ", detected=");
+            m18444q.append(z);
+            m18444q.append(", lettering=");
+            m18444q.append(str3);
+            m18444q.append(")");
+            return m18444q.toString();
+        }
+    }
+
+    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+    /* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27348d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Run;", "", "<init>", "(Ljava/lang/String;I)V", "READ", "NOT_READ", "DROPPED", "STALE", "GAVE_WAY", "app"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+    public static final class Run {
+        private static final /* synthetic */ EnumEntries $ENTRIES;
+        private static final /* synthetic */ Run[] $VALUES;
+        public static final Run READ = new Run("READ", 0);
+        public static final Run NOT_READ = new Run("NOT_READ", 1);
+        public static final Run DROPPED = new Run("DROPPED", 2);
+        public static final Run STALE = new Run("STALE", 3);
+        public static final Run GAVE_WAY = new Run("GAVE_WAY", 4);
+
+        private static final /* synthetic */ Run[] $values() {
+            return new Run[]{READ, NOT_READ, DROPPED, STALE, GAVE_WAY};
+        }
+
+        static {
+            Run[] $values = $values();
+            $VALUES = $values;
+            $ENTRIES = EnumEntriesKt.enumEntries($values);
+        }
+
+        private Run(String str, int i) {
+        }
+
+        public static EnumEntries<Run> getEntries() {
+            return $ENTRIES;
+        }
+
+        public static Run valueOf(String str) {
+            return (Run) Enum.valueOf(Run.class, str);
+        }
+
+        public static Run[] values() {
+            return (Run[]) $VALUES.clone();
+        }
+    }
+
+    /* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27348d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J%\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\b\u0010\t\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\nJ\u0016\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000eÊ\u0001\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u000f"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$ScreenDistance;", "", "<init>", "()V", "of", "", "top", "", "bottom", "part", "(FFLjava/lang/Float;)I", "measure", "halves", "shown", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+    public static final class ScreenDistance {
+        public static final int $stable = 0;
+        public static final ScreenDistance INSTANCE = new ScreenDistance();
+
+        private ScreenDistance() {
+        }
+
+        public final int measure(int halves, boolean shown) {
+            return (halves * 2) + (!shown ? 1 : 0);
+        }
+
+        /* renamed from: of */
+        public final int m15083of(float top, float bottom, Float part) {
+            float coerceAtLeast = RangesKt.coerceAtLeast(bottom - top, 1.0E-4f);
+            float floatValue = part != null ? part.floatValue() : RangesKt.coerceIn(top, UnityAdsConstants.SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT, 1.0f);
+            float f = floatValue > bottom ? (floatValue - bottom) / coerceAtLeast : floatValue < top ? 1.5f * ((top - floatValue) / coerceAtLeast) : 0.0f;
+            boolean z = false;
+            int coerceIn = RangesKt.coerceIn((int) Math.ceil(f * 2.0f), 0, 10000);
+            if (top >= UnityAdsConstants.SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT && top < 1.0f) {
+                z = true;
+            }
+            return measure(coerceIn, z);
+        }
+    }
+
+    /* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27348d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J4\u0010\u0010\u001a\u00020\u000f2\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\f0\u000b2\u000e\b\u0002\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000b2\u000e\b\u0002\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000bJ\u0006\u0010\u0014\u001a\u00020\u0015J\u000e\u0010\u0016\u001a\u00020\u000f2\u0006\u0010\u0017\u001a\u00020\fR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0006\u001a\n \b*\u0004\u0018\u00010\u00070\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R*\u0010\t\u001a\u001e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\f0\u000b0\nj\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\f0\u000b`\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0019\u0012\b\b\u001a\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0018"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/ui/reader/PageTranslation$Turns;", "", "<init>", "()V", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "freed", "Ljava/util/concurrent/locks/Condition;", "kotlin.jvm.PlatformType", "waiting", "Ljava/util/ArrayList;", "Lkotlin/Function0;", "", "Lkotlin/collections/ArrayList;", "taken", "", "enter", "far", "isActive", "nearerMayAsk", "leave", "", "nearerWaits", "mine", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+    public static final class Turns {
+        public static final int $stable = 8;
+        private final Condition freed;
+        private final ReentrantLock lock;
+        private boolean taken;
+        private final ArrayList<Function0<Integer>> waiting;
+
+        public Turns() {
+            ReentrantLock reentrantLock = new ReentrantLock();
+            this.lock = reentrantLock;
+            this.freed = reentrantLock.newCondition();
+            this.waiting = new ArrayList<>();
+        }
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public static /* synthetic */ boolean enter$default(Turns turns, Function0 function0, Function0 function02, Function0 function03, int i, Object obj) {
+            if ((i & 2) != 0) {
+                function02 = new mlv();
+            }
+            if ((i & 4) != 0) {
+                function03 = new mlv();
+            }
+            return turns.enter(function0, function02, function03);
+        }
+
+        private static final boolean enter$lambda$0() {
+            return true;
+        }
+
+        private static final boolean enter$lambda$1() {
+            return true;
+        }
+
+        public final boolean enter(Function0<Integer> far, Function0<Boolean> isActive, Function0<Boolean> nearerMayAsk) {
+            Object obj;
+            this.lock.lock();
+            try {
+                this.waiting.add(far);
+                boolean z = this.taken;
+                TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+                if (!z && far.invoke().intValue() > 0 && nearerMayAsk.invoke().booleanValue()) {
+                    this.freed.await(250L, timeUnit);
+                }
+                while (true) {
+                    if (!this.taken) {
+                        Iterator<T> it = this.waiting.iterator();
+                        if (it.hasNext()) {
+                            Object next = it.next();
+                            Object obj2 = next;
+                            if (it.hasNext()) {
+                                int intValue = ((Number) ((Function0) next).invoke()).intValue();
+                                do {
+                                    Object next2 = it.next();
+                                    int intValue2 = ((Number) ((Function0) next2).invoke()).intValue();
+                                    next = next;
+                                    if (intValue > intValue2) {
+                                        next = next2;
+                                        intValue = intValue2;
+                                    }
+                                } while (it.hasNext());
+                                obj2 = next;
+                            }
+                            obj = obj2;
+                        } else {
+                            obj = null;
+                        }
+                        if (obj == far) {
+                            this.waiting.remove(far);
+                            this.taken = true;
+                            return true;
+                        }
+                    }
+                    if (!isActive.invoke().booleanValue()) {
+                        this.waiting.remove(far);
+                        this.freed.signalAll();
+                        this.lock.unlock();
+                        return false;
+                    }
+                    this.freed.await(250L, timeUnit);
+                }
+            } catch (Throwable th) {
+                try {
+                    this.waiting.remove(far);
+                    this.freed.signalAll();
+                    throw th;
+                } finally {
+                    this.lock.unlock();
+                }
+            }
+        }
+
+        public final void leave() {
+            this.lock.lock();
+            try {
+                this.taken = false;
+                this.freed.signalAll();
+            } finally {
+                this.lock.unlock();
+            }
+        }
+
+        public final boolean nearerWaits(int mine) {
+            this.lock.lock();
+            try {
+                ArrayList<Function0<Integer>> arrayList = this.waiting;
+                boolean z = false;
+                if (arrayList == null || !arrayList.isEmpty()) {
+                    Iterator<T> it = arrayList.iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        if (((Number) ((Function0) it.next()).invoke()).intValue() < mine) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+                return z;
+            } finally {
+                this.lock.unlock();
+            }
+        }
+    }
+
+    /* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27350k = 3, m27351mv = {2, 4, 0}, m27353xi = 48)
+    public static final /* synthetic */ class WhenMappings {
+        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+        static {
+            int[] iArr = new int[Run.values().length];
+            try {
+                iArr[Run.GAVE_WAY.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                iArr[Run.READ.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                iArr[Run.DROPPED.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+            try {
+                iArr[Run.STALE.ordinal()] = 4;
+            } catch (NoSuchFieldError unused4) {
+            }
+            try {
+                iArr[Run.NOT_READ.ordinal()] = 5;
+            } catch (NoSuchFieldError unused5) {
+            }
+            $EnumSwitchMapping$0 = iArr;
+        }
+    }
+
+    private PageTranslation() {
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Thread aheadThread$lambda$0(Runnable runnable) {
+        Thread thread = new Thread(runnable, "ascent-pages-ahead");
+        thread.setDaemon(true);
+        return thread;
+    }
+
+    private final void answered() {
+        synchronized (handler) {
+            INSTANCE.retryIn(retries.answered(SystemClock.uptimeMillis()));
+        }
+    }
+
+    private final ReaderPage belowOf(ReaderPage page) {
+        ReaderPage readerPage;
+        List<ReaderPage> pages = page.getChapter().getPages();
+        if (pages == null || (readerPage = (ReaderPage) CollectionsKt.getOrNull(pages, page.getIndex() + 1)) == null || readerPage.getIndex() != page.getIndex() + 1) {
+            return null;
+        }
+        return readerPage;
+    }
+
+    public static /* synthetic */ byte[] cached$default(PageTranslation pageTranslation, ReaderPage readerPage, byte[] bArr, boolean z, int i, Object obj) {
+        if ((i & 4) != 0) {
+            z = ReaderHost.incognito;
+        }
+        return pageTranslation.cached(readerPage, bArr, z);
+    }
+
+    private final boolean cachedQuietly(ReaderPage page) {
+        boolean startsWith$default;
+        Languages languages = languages();
+        boolean z = false;
+        if (languages == null) {
+            return false;
+        }
+        String str = languages.getKey() + StringUtils.PROCESS_POSTFIX_DELIMITER + page.getChapter().getChapter().getId() + StringUtils.PROCESS_POSTFIX_DELIMITER + page.getIndex() + StringUtils.PROCESS_POSTFIX_DELIMITER;
+        PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+        synchronized (pageTranslation$cache$1) {
+            try {
+                Set<String> keySet = pageTranslation$cache$1.snapshot().keySet();
+                if (!(keySet instanceof Collection) || !keySet.isEmpty()) {
+                    Iterator<T> it = keySet.iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        startsWith$default = StringsKt__StringsJVMKt.startsWith$default((String) it.next(), str, false, 2, null);
+                        if (startsWith$default) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        return z;
+    }
+
+    private final void dropRetry() {
+        Handler handler2 = handler;
+        synchronized (handler2) {
+            retries.clear();
+            handler2.removeCallbacks(retry);
+        }
+    }
+
+    private final int far(ReaderPage page, Function0<float[]> onScreen, Float part) {
+        float[] createFailure;
+        if (onScreen != null) {
+            try {
+                createFailure = onScreen.invoke();
+            } catch (Throwable th) {
+                createFailure = ResultKt.createFailure(th);
+            }
+            if (Result.m47857isFailureimpl(createFailure)) {
+                createFailure = null;
+            }
+            float[] fArr = (float[]) createFailure;
+            if (fArr != null) {
+                return ScreenDistance.INSTANCE.m15083of(fArr[0], fArr[1], part);
+            }
+        }
+        return farFromShown(page);
+    }
+
+    private final int farFromShown(ReaderPage page) {
+        Pair<Long, Integer> pair = showing;
+        if (pair == null) {
+            return 0;
+        }
+        if (!Intrinsics.areEqual(pair.getFirst(), page.getChapter().getChapter().getId())) {
+            return LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+        }
+        int index = page.getIndex() - pair.getSecond().intValue();
+        return ScreenDistance.INSTANCE.measure(index >= 0 ? index * 2 : ((-index) * 2) - 1, index == 0);
+    }
+
+    private final void fetchAhead(List<? extends ReaderPage> upcoming, int firstMissing) {
+        int collectionSizeOrDefault;
+        Job launch$default;
+        List<? extends ReaderPage> list = upcoming;
+        collectionSizeOrDefault = CollectionsKt__IterablesKt.collectionSizeOrDefault(list, 10);
+        ArrayList arrayList = new ArrayList(collectionSizeOrDefault);
+        Iterator<T> it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(INSTANCE.pageId((ReaderPage) it.next()));
+        }
+        synchronized (fetching) {
+            AheadFetches aheadFetches = AheadFetches.INSTANCE;
+            rgi rgiVar = new rgi();
+            rgiVar.f77581c = upcoming;
+            rgiVar.f77582d = firstMissing;
+            Iterator<Integer> it2 = aheadFetches.toAsk(arrayList, firstMissing, rgiVar, new zgi()).iterator();
+            while (it2.hasNext()) {
+                int intValue = it2.next().intValue();
+                ReaderPage readerPage = upcoming.get(intValue);
+                PageLoader pageLoader = readerPage.getChapter().getPageLoader();
+                if (pageLoader != null) {
+                    AbstractMap abstractMap = fetching;
+                    Object obj = arrayList.get(intValue);
+                    launch$default = BuildersKt__Builders_commonKt.launch$default(fetchScope, null, null, new PageTranslation$fetchAhead$1$1(readerPage, pageLoader, null), 3, null);
+                    abstractMap.put(obj, launch$default);
+                }
+            }
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean fetchAhead$lambda$1$0(List list, int i, int i2) {
+        return (!Intrinsics.areEqual(((ReaderPage) list.get(i2)).getStatus(), Page.State.Ready.INSTANCE) || ((ReaderPage) list.get(i2)).getStream() == null || i2 == i) ? false : true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean fetchAhead$lambda$1$1(String str) {
+        Job job = fetching.get(str);
+        return job != null && job.isActive();
+    }
+
+    private final byte[] filedBefore(ReaderPage page, byte[] bytes, Languages languages, Long fileAs, boolean asDownloaded, boolean ahead) {
+        byte[] bArr;
+        if (ahead || fileAs == null || !asDownloaded) {
+            return null;
+        }
+        bArr = r0.get(r1, languages.getFolder(), page.getIndex(), bytes, (r20 & 16) != 0 ? TranslatedPages.INSTANCE.askedAfreshAt(fileAs.longValue()) : 0L, (r20 & 32) != 0);
+        return bArr;
+    }
+
+    private final void fitCachesToPhone() {
+        int coerceIn = 1 << RangesKt.coerceIn(ReaderHost.phoneTier, 0, 2);
+        PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+        synchronized (pageTranslation$cache$1) {
+            int i = 16777216 * coerceIn;
+            if (pageTranslation$cache$1.maxSize() != i) {
+                pageTranslation$cache$1.resize(i);
+            }
+        }
+        PageTranslation$partials$1 pageTranslation$partials$1 = partials;
+        synchronized (pageTranslation$partials$1) {
+            int maxSize = pageTranslation$partials$1.maxSize();
+            int i2 = coerceIn * PARTIALS_BYTES;
+            if (maxSize != i2) {
+                pageTranslation$partials$1.resize(i2);
+            }
+        }
+    }
+
+    private final int getAHEAD_PAGES() {
+        return (ReaderHost.INSTANCE.getAheadTier$app() * 2) + 8;
+    }
+
+    private final int getNEXT_CHAPTER_PAGES() {
+        return ReaderHost.INSTANCE.getAheadTier$app() + 4;
+    }
+
+    private final String keyOf(ReaderPage page, byte[] bytes, Languages languages) {
+        String key = languages.getKey();
+        Long id = page.getChapter().getChapter().getId();
+        int index = page.getIndex();
+        int length = bytes.length;
+        StringBuilder sb = new StringBuilder(key);
+        sb.append(StringUtils.PROCESS_POSTFIX_DELIMITER);
+        sb.append(id);
+        sb.append(StringUtils.PROCESS_POSTFIX_DELIMITER);
+        sb.append(index);
+        return vqo.m37485q(sb, StringUtils.PROCESS_POSTFIX_DELIMITER, length);
+    }
+
+    private final void letGoOfFetchesBut(List<? extends ReaderPage> upcoming) {
+        ArrayList arrayList;
+        HashSet hashSet = new HashSet(upcoming.size());
+        Iterator<T> it = upcoming.iterator();
+        while (it.hasNext()) {
+            hashSet.add(INSTANCE.pageId((ReaderPage) it.next()));
+        }
+        HashMap<String, Job> hashMap = fetching;
+        synchronized (hashMap) {
+            List<String> letGo = AheadFetches.INSTANCE.toLetGo(hashMap.keySet(), hashSet);
+            arrayList = new ArrayList();
+            Iterator<T> it2 = letGo.iterator();
+            while (it2.hasNext()) {
+                Job remove = fetching.remove((String) it2.next());
+                if (remove != null) {
+                    arrayList.add(remove);
+                }
+            }
+        }
+        Iterator it3 = arrayList.iterator();
+        while (it3.hasNext()) {
+            Job.cancel$default((Job) it3.next(), (CancellationException) null, 1, (Object) null);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void lookAhead() {
+        if (viewerShowsFiles && aheadAsked.compareAndSet(false, true)) {
+            aheadThread.execute(new vgi((byte) 1));
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void lookAhead$lambda$0() {
+        aheadAsked.set(false);
+        try {
+            INSTANCE.translateAhead();
+        } catch (Throwable unused) {
+        }
+    }
+
+    private final boolean manyScreensTall(byte[] bytes) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        try {
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
+        } catch (Throwable unused) {
+        }
+        int i = options.outWidth;
+        return i > 0 && ((long) options.outHeight) > ((long) i) * 4;
+    }
+
+    private final boolean nearerMayAsk(ReaderPage page, Function0<float[]> onScreen) {
+        float[] createFailure;
+        float[] fArr;
+        ReaderPage readerPage;
+        ReaderPage readerPage2 = null;
+        if (onScreen != null) {
+            try {
+                createFailure = onScreen.invoke();
+            } catch (Throwable th) {
+                createFailure = ResultKt.createFailure(th);
+            }
+            if (Result.m47857isFailureimpl(createFailure)) {
+                createFailure = null;
+            }
+            fArr = (float[]) createFailure;
+        } else {
+            fArr = null;
+        }
+        if (fArr == null) {
+            WeakReference<ReaderPage> weakReference = shownPage;
+            if (weakReference != null && (readerPage = weakReference.get()) != null && readerPage != page) {
+                readerPage2 = readerPage;
+            }
+        } else {
+            List<ReaderPage> pages = page.getChapter().getPages();
+            if (pages == null) {
+                return true;
+            }
+            Iterator<ReaderPage> it = pages.iterator();
+            int i = 0;
+            while (true) {
+                if (!it.hasNext()) {
+                    i = -1;
+                    break;
+                }
+                if (it.next() == page) {
+                    break;
+                }
+                i++;
+            }
+            if (i < 0) {
+                return true;
+            }
+            float f = fArr[0];
+            if (f < UnityAdsConstants.SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT) {
+                readerPage2 = (ReaderPage) CollectionsKt.getOrNull(pages, i - 1);
+            } else if (f >= 1.0f) {
+                readerPage2 = (ReaderPage) CollectionsKt.getOrNull(pages, i + 1);
+            }
+        }
+        if (readerPage2 == null) {
+            return true;
+        }
+        return !cachedQuietly(readerPage2);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void onTranslatorStatus$lambda$0(String str, String str2) {
+        Pair<Long, Integer> pair = showing;
+        if (pair == null || !Intrinsics.areEqual(String.valueOf(pair.getFirst()), str)) {
+            return;
+        }
+        Activity screenInFront$app = ReaderHost.INSTANCE.screenInFront$app();
+        ReaderActivity readerActivity = screenInFront$app instanceof ReaderActivity ? (ReaderActivity) screenInFront$app : null;
+        if (readerActivity == null) {
+            return;
+        }
+        LinkedHashSet<String> linkedHashSet = statusSaid;
+        synchronized (linkedHashSet) {
+            if (!linkedHashSet.add(str + "\n" + str2)) {
+                return;
+            }
+            while (true) {
+                LinkedHashSet<String> linkedHashSet2 = statusSaid;
+                if (linkedHashSet2.size() <= 64) {
+                    Log.i(TAG, "said over chapter " + str + ": " + str2);
+                    try {
+                        ToastExtensionsKt.showQueued(Toast.makeText(readerActivity, str2, 0));
+                        return;
+                    } catch (Throwable unused) {
+                        return;
+                    }
+                }
+                linkedHashSet2.remove(CollectionsKt.first(linkedHashSet2));
+            }
+        }
+    }
+
+    private final byte[] read(ReaderPage page) {
+        Object createFailure;
+        Function0<InputStream> stream = page.getStream();
+        if (stream == null) {
+            return null;
+        }
+        try {
+            InputStream invoke = stream.invoke();
+            try {
+                createFailure = ByteStreamsKt.readBytes(invoke);
+                CloseableKt.closeFinally(invoke, null);
+            } finally {
+            }
+        } catch (Throwable th) {
+            createFailure = ResultKt.createFailure(th);
+        }
+        return (byte[]) (Result.m47857isFailureimpl(createFailure) ? null : createFailure);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void retry$lambda$0() {
+        Set<String> due;
+        Function1<? super Set<String>, Unit> function1;
+        synchronized (handler) {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            RetryAllowance retryAllowance = retries;
+            due = retryAllowance.due(uptimeMillis);
+            INSTANCE.retryIn(retryAllowance.next(uptimeMillis));
+        }
+        if (due.isEmpty() || (function1 = onPagesStale) == null) {
+            return;
+        }
+        function1.invoke(due);
+    }
+
+    private final void retryIn(Long delay) {
+        if (delay == null) {
+            return;
+        }
+        Handler handler2 = handler;
+        Runnable runnable = retry;
+        handler2.removeCallbacks(runnable);
+        handler2.postDelayed(runnable, delay.longValue());
+    }
+
+    private final void settle(ReaderPage page, boolean byItsViewer) {
+        boolean z;
+        String pageId = pageId(page);
+        Handler handler2 = handler;
+        synchronized (handler2) {
+            z = retries.settled(pageId);
+        }
+        if (!z || byItsViewer) {
+            return;
+        }
+        wgi wgiVar = new wgi((byte) 0);
+        wgiVar.f94384d = pageId;
+        handler2.post(wgiVar);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void settle$lambda$1(String str) {
+        Function1<? super Set<String>, Unit> function1 = onPagesStale;
+        if (function1 != null) {
+            function1.invoke(SetsKt.setOf(str));
+        }
+    }
+
+    public static /* synthetic */ void stopFetching$default(PageTranslation pageTranslation, Long l, int i, Object obj) {
+        if ((i & 1) != 0) {
+            l = null;
+        }
+        pageTranslation.stopFetching(l);
+    }
+
+    private final Run strip(final ReaderHost.PageTranslator translator, ReaderPage page, byte[] bytes, String key, final String chapter, final Languages languages, boolean asDownloaded, Long fileAs, final Function0<Boolean> isActive, Function0<float[]> onScreen, AtomicReference<Float> next, Function0<Integer> howFar, boolean ahead, final boolean isPrivate) {
+        byte[] bArr;
+        int i;
+        int collectionSizeOrDefault;
+        int collectionSizeOrDefault2;
+        boolean z;
+        byte[][] bArr2;
+        boolean z2;
+        int i2;
+        byte[][] bArr3;
+        boolean z3;
+        Set keySet;
+        synchronized (stripLock) {
+            PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+            synchronized (pageTranslation$cache$1) {
+                bArr = pageTranslation$cache$1.get(key);
+            }
+            if (bArr != null) {
+                return Run.READ;
+            }
+            if (!isActive.invoke().booleanValue()) {
+                return Run.DROPPED;
+            }
+            final List<ReaderPage> pages = page.getChapter().getPages();
+            if (pages == null) {
+                return Run.NOT_READ;
+            }
+            Iterator<ReaderPage> it = pages.iterator();
+            int i3 = 0;
+            while (true) {
+                if (!it.hasNext()) {
+                    i3 = -1;
+                    break;
+                }
+                if (it.next() == page) {
+                    break;
+                }
+                i3++;
+            }
+            final int i4 = i3;
+            if (i4 >= 0 && pages.size() >= 2) {
+                final int i5 = (i4 / 4) * 4;
+                final int min = Math.min(pages.size(), i5 + 4);
+                final int max = Math.max(0, i5 - 1);
+                int min2 = Math.min(pages.size(), min + 1);
+                int i6 = min2 - max;
+                byte[][] bArr4 = new byte[i6][];
+                int i7 = i4 - max;
+                bArr4[i7] = bytes;
+                for (int i8 = max; i8 < min2; i8++) {
+                    if (i8 != i4) {
+                        bArr4[i8 - max] = INSTANCE.read(pages.get(i8));
+                    }
+                }
+                final Ref.IntRef intRef = new Ref.IntRef();
+                intRef.element = i7;
+                while (true) {
+                    int i9 = intRef.element;
+                    if (i9 <= 0 || bArr4[i9 - 1] == null) {
+                        break;
+                    }
+                    intRef.element = i9 - 1;
+                }
+                final Ref.IntRef intRef2 = new Ref.IntRef();
+                intRef2.element = i7 + 1;
+                while (true) {
+                    i = intRef2.element;
+                    if (i >= i6 || bArr4[i] == null) {
+                        break;
+                    }
+                    intRef2.element = i + 1;
+                }
+                if (i - intRef.element < 2 && !INSTANCE.manyScreensTall(bytes)) {
+                    return Run.NOT_READ;
+                }
+                IntRange until = RangesKt.until(intRef.element, intRef2.element);
+                collectionSizeOrDefault = CollectionsKt__IterablesKt.collectionSizeOrDefault(until, 10);
+                final ArrayList arrayList = new ArrayList(collectionSizeOrDefault);
+                Iterator<Integer> it2 = until.iterator();
+                while (it2.hasNext()) {
+                    arrayList.add(bArr4[((IntIterator) it2).nextInt()]);
+                }
+                IntRange until2 = RangesKt.until(intRef.element, intRef2.element);
+                collectionSizeOrDefault2 = CollectionsKt__IterablesKt.collectionSizeOrDefault(until2, 10);
+                final ArrayList arrayList2 = new ArrayList(collectionSizeOrDefault2);
+                Iterator<Integer> it3 = until2.iterator();
+                while (it3.hasNext()) {
+                    int nextInt = ((IntIterator) it3).nextInt();
+                    arrayList2.add(INSTANCE.keyOf(pages.get(max + nextInt), bArr4[nextInt], languages));
+                }
+                final ArrayList arrayList3 = new ArrayList(8);
+                final ArrayList arrayList4 = new ArrayList(8);
+                if (intRef2.element == i6) {
+                    for (int min3 = Math.min(pages.size(), min2 + 8); min2 < min3; min3 = min3) {
+                        PageTranslation pageTranslation = INSTANCE;
+                        byte[] read = pageTranslation.read(pages.get(min2));
+                        if (read == null) {
+                            break;
+                        }
+                        arrayList3.add(pageTranslation.keyOf(pages.get(min2), read, languages));
+                        arrayList4.add(read);
+                        min2++;
+                    }
+                }
+                final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
+                Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
+                final PageTranslation$strip$1$progress$1 pageTranslation$strip$1$progress$1 = new PageTranslation$strip$1$progress$1(ahead, onScreen, isActive, next, howFar, booleanRef2, page);
+                final Ref.BooleanRef booleanRef3 = new Ref.BooleanRef();
+                byte[][] bArr5 = bArr4;
+                Map map = (Map) INSTANCE.withPipeline(new Function0() { // from class: ygi
+                    @Override // kotlin.jvm.functions.Function0
+                    public final Object invoke() {
+                        Map strip$lambda$0$4;
+                        strip$lambda$0$4 = PageTranslation.strip$lambda$0$4(Function0.this, booleanRef, languages, booleanRef3, isPrivate, translator, arrayList2, arrayList, i4, max, intRef, i5, min, intRef2, chapter, pages, pageTranslation$strip$1$progress$1, arrayList3, arrayList4);
+                        return strip$lambda$0$4;
+                    }
+                });
+                if (map != null && (keySet = map.keySet()) != null) {
+                    Set set = keySet;
+                    if (!(set instanceof Collection) || !set.isEmpty()) {
+                        Iterator it4 = set.iterator();
+                        while (it4.hasNext()) {
+                            if (!Intrinsics.areEqual((String) it4.next(), "")) {
+                                z = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                z = false;
+                if (booleanRef.element) {
+                    if (z) {
+                        INSTANCE.answered();
+                    }
+                    return (booleanRef3.element && isActive.invoke().booleanValue()) ? Run.STALE : Run.DROPPED;
+                }
+                if (map != null && !map.isEmpty()) {
+                    boolean containsKey = map.containsKey("");
+                    synchronized (cache) {
+                        try {
+                            int i10 = intRef.element;
+                            int i11 = intRef2.element;
+                            while (i10 < i11) {
+                                String str = (String) arrayList2.get(i10 - intRef.element);
+                                byte[] bArr6 = (byte[]) map.get(str);
+                                if (bArr6 == null) {
+                                    bArr3 = bArr5;
+                                    z3 = z;
+                                } else {
+                                    bArr3 = bArr5;
+                                    PageTranslation$cache$1 pageTranslation$cache$12 = cache;
+                                    z3 = z;
+                                    if (bArr6.length == 0) {
+                                        bArr6 = bArr3[i10];
+                                    }
+                                    pageTranslation$cache$12.put(str, bArr6);
+                                }
+                                i10++;
+                                z = z3;
+                                bArr5 = bArr3;
+                            }
+                            bArr2 = bArr5;
+                            z2 = z;
+                        } finally {
+                        }
+                    }
+                    int i12 = intRef.element;
+                    int i13 = intRef2.element;
+                    while (true) {
+                        i2 = intRef.element;
+                        if (i12 >= i13) {
+                            break;
+                        }
+                        String str2 = (String) arrayList2.get(i12 - i2);
+                        KeptPages keptPages = KeptPages.INSTANCE;
+                        byte[] bArr7 = (byte[]) map.get(str2);
+                        if (bArr7 != null) {
+                            keptPages.put(str2, bArr7, isPrivate);
+                            PageTranslation$partials$1 pageTranslation$partials$1 = partials;
+                            synchronized (pageTranslation$partials$1) {
+                                pageTranslation$partials$1.remove(str2);
+                            }
+                        }
+                        i12++;
+                    }
+                    int i14 = intRef2.element;
+                    while (i2 < i14) {
+                        byte[] bArr8 = (byte[]) map.get(arrayList2.get(i2 - intRef.element));
+                        if (bArr8 != null) {
+                            ReaderPage readerPage = pages.get(max + i2);
+                            INSTANCE.settle(readerPage, !ahead && readerPage == page);
+                            if (fileAs != null && (readerPage != page || asDownloaded)) {
+                                TranslatedPages.INSTANCE.file(fileAs.longValue(), languages.getFolder(), readerPage.getIndex(), bArr2[i2].length, bArr8);
+                            }
+                        }
+                        i2++;
+                    }
+                    if (z2) {
+                        INSTANCE.answered();
+                    }
+                    if (containsKey && map.get(key) == null) {
+                        if (!isActive.invoke().booleanValue()) {
+                            return Run.DROPPED;
+                        }
+                        if (booleanRef2.element) {
+                            return Run.GAVE_WAY;
+                        }
+                    }
+                    return Run.READ;
+                }
+                return isActive.invoke().booleanValue() ? Run.NOT_READ : Run.DROPPED;
+            }
+            return Run.NOT_READ;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Map strip$lambda$0$4(Function0 function0, Ref.BooleanRef booleanRef, Languages languages, Ref.BooleanRef booleanRef2, boolean z, final ReaderHost.PageTranslator pageTranslator, final List list, final List list2, final int i, final int i2, final Ref.IntRef intRef, final int i3, final int i4, final Ref.IntRef intRef2, final String str, final List list3, final PageTranslation$strip$1$progress$1 pageTranslation$strip$1$progress$1, final ArrayList arrayList, final ArrayList arrayList2) {
+        Object createFailure;
+        if (!((Boolean) function0.invoke()).booleanValue()) {
+            booleanRef.element = true;
+            return null;
+        }
+        final PageTranslation pageTranslation = INSTANCE;
+        if (!Intrinsics.areEqual(pageTranslation.languages(), languages)) {
+            booleanRef.element = true;
+            booleanRef2.element = true;
+            return null;
+        }
+        try {
+            createFailure = (Map) ReaderHost.INSTANCE.privately(z, new Function0() { // from class: ehi
+                @Override // kotlin.jvm.functions.Function0
+                public final Object invoke() {
+                    Map strip$lambda$0$4$0$0;
+                    strip$lambda$0$4$0$0 = PageTranslation.strip$lambda$0$4$0$0(ReaderHost.PageTranslator.this, list, list2, i, i2, intRef, i3, i4, intRef2, str, pageTranslation, list3, pageTranslation$strip$1$progress$1, arrayList, arrayList2);
+                    return strip$lambda$0$4$0$0;
+                }
+            });
+        } catch (Throwable th) {
+            createFailure = ResultKt.createFailure(th);
+        }
+        Throwable m47855exceptionOrNullimpl = Result.m47855exceptionOrNullimpl(createFailure);
+        if (m47855exceptionOrNullimpl != null) {
+            PageTranslation pageTranslation2 = INSTANCE;
+            pce pceVar = pce.f71521h;
+            xce.f97293a.getClass();
+            if (wce.m37946b()) {
+                String m4022a = cjt.m4022a(pageTranslation2);
+                CopyOnWriteArrayList copyOnWriteArrayList = wce.f94107b;
+                ArrayList arrayList3 = new ArrayList();
+                Iterator it = copyOnWriteArrayList.iterator();
+                while (it.hasNext()) {
+                    Object next = it.next();
+                    if (((q60) ((xce) next)).m33744a(pceVar)) {
+                        arrayList3.add(next);
+                    }
+                }
+                if (!arrayList3.isEmpty()) {
+                    xce.f97293a.getClass();
+                    wce wceVar = wce.f94106a;
+                    String concat = (StringsKt.isBlank("strip translation failed") ? "strip translation failed" : "strip translation failed\n").concat(lvr.m29262a(m47855exceptionOrNullimpl));
+                    Iterator it2 = arrayList3.iterator();
+                    while (it2.hasNext()) {
+                        ((q60) ((xce) it2.next())).m33745b(pceVar, m4022a, concat);
+                    }
+                }
+            }
+        }
+        Map map = (Map) (Result.m47857isFailureimpl(createFailure) ? null : createFailure);
+        if (!Intrinsics.areEqual(INSTANCE.languages(), languages)) {
+            booleanRef.element = true;
+            booleanRef2.element = true;
+        }
+        return map;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Map strip$lambda$0$4$0$0(ReaderHost.PageTranslator pageTranslator, List list, List list2, int i, int i2, Ref.IntRef intRef, int i3, int i4, Ref.IntRef intRef2, String str, PageTranslation pageTranslation, List list3, PageTranslation$strip$1$progress$1 pageTranslation$strip$1$progress$1, ArrayList arrayList, ArrayList arrayList2) {
+        int i5 = intRef.element;
+        return pageTranslator.translateStrip(list, list2, (i - i2) - i5, Math.max(i3 - i2, i5) - intRef.element, Math.min(i4 - i2, intRef2.element) - intRef.element, str, sourceLang, i2 + intRef.element > 0, i2 + intRef2.element < list3.size(), pageTranslation$strip$1$progress$1, arrayList, arrayList2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ BufferedSource translate$default(PageTranslation pageTranslation, ReaderPage readerPage, BufferedSource bufferedSource, boolean z, boolean z2, Function0 function0, Function0 function02, boolean z3, boolean z4, int i, Object obj) {
+        if ((i & 4) != 0) {
+            z = false;
+        }
+        if ((i & 8) != 0) {
+            z2 = false;
+        }
+        if ((i & 16) != 0) {
+            function0 = new bhi();
+        }
+        if ((i & 32) != 0) {
+            function02 = null;
+        }
+        if ((i & 64) != 0) {
+            z3 = false;
+        }
+        if ((i & 128) != 0) {
+            z4 = ReaderHost.incognito;
+        }
+        return pageTranslation.translate(readerPage, bufferedSource, z, z2, function0, function02, z3, z4);
+    }
+
+    private static final boolean translate$lambda$0() {
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:125:0x02a3, code lost:
+    
+        r2 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x02a4, code lost:
+    
+        if (r29 > 0) goto L162;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:127:0x02a6, code lost:
+    
+        if (r10 == null) goto L213;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:128:0x03be, code lost:
+    
+        if (r0 == false) goto L282;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:130:0x03c6, code lost:
+    
+        if (kotlin.jvm.internal.Intrinsics.areEqual(com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.showing, r13) == false) goto L283;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:131:0x03c8, code lost:
+    
+        r1 = com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadTried;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:132:0x03ca, code lost:
+    
+        monitor-enter(r1);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:134:0x03cb, code lost:
+    
+        r0 = com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadWaits;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x03cd, code lost:
+    
+        if (r0 <= 0) goto L224;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x03cf, code lost:
+    
+        com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadWaits = r0 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:137:0x03d3, code lost:
+    
+        r14 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x03d9, code lost:
+    
+        monitor-exit(r1);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x03da, code lost:
+    
+        if (r14 == false) goto L284;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x03dc, code lost:
+    
+        com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.handler.postDelayed(new p000.vgi(r2), com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.AHEAD_WAIT_MS);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:141:?, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:142:?, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:144:0x03d8, code lost:
+    
+        r14 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:147:?, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:148:?, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:150:0x02ac, code lost:
+    
+        if (r26.isEmpty() == false) goto L165;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:151:0x02ae, code lost:
+    
+        r4 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x02d4, code lost:
+    
+        r3 = com.rlmobile.ascent.reader.app.p016ui.reader.AheadFetches.INSTANCE;
+        r5 = new p000.dhi();
+        r6 = r26;
+        r5.f23656c = r6;
+        r3 = r3.readyRun(r4, r5);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:153:0x02e7, code lost:
+    
+        if (r6.isEmpty() == false) goto L178;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:154:0x02e9, code lost:
+    
+        r6 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:155:0x0317, code lost:
+    
+        if (r3 <= 0) goto L192;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:156:0x0319, code lost:
+    
+        r5 = p000.pxh.m33554i(r16 + 2, r12 + r3, "pages ", "-");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:157:0x0328, code lost:
+    
+        if (r6 <= 0) goto L195;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:158:0x032a, code lost:
+    
+        r6 = p000.vqo.m37478j(r6, ", ", " of the next chapter");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:159:0x0335, code lost:
+    
+        r7 = new java.lang.StringBuilder(r5);
+        r7.append(" ready, ");
+        r7.append(r3);
+        r7.append(" of ");
+        r7.append(r4);
+        r3 = p000.yhv.m46018j(r7, " ahead of page ", r12, r6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0350, code lost:
+    
+        if (r29 <= 0) goto L199;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:161:0x0352, code lost:
+    
+        android.util.Log.i(com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.TAG, "translated ahead of the reader: " + r3 + " (" + r29 + " read now)");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:162:0x0375, code lost:
+    
+        if (r10 == null) goto L213;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:163:0x0377, code lost:
+    
+        r1 = pageId(r10);
+        r4 = com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadTried;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:164:0x037d, code lost:
+    
+        monitor-enter(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:166:0x037e, code lost:
+    
+        r5 = kotlin.jvm.internal.Intrinsics.areEqual(com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadWaitSaid, r1);
+        com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadWaitSaid = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:167:0x0386, code lost:
+    
+        monitor-exit(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:168:0x0387, code lost:
+    
+        if (r5 != false) goto L213;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:169:0x0389, code lost:
+    
+        r4 = r10.getNumber();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:170:0x0397, code lost:
+    
+        if (r10.getChapter() == r23.getChapter()) goto L208;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:171:0x0399, code lost:
+    
+        r5 = " of the next chapter";
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:172:0x039e, code lost:
+    
+        android.util.Log.i(com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.TAG, "read ahead waits for page " + r4 + r5 + " to download: " + r3);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:173:0x039c, code lost:
+    
+        r5 = "";
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:177:0x0333, code lost:
+    
+        r6 = "";
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:178:0x0326, code lost:
+    
+        r5 = "no page";
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:179:0x02eb, code lost:
+    
+        r5 = r6.iterator();
+        r6 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:181:0x02f4, code lost:
+    
+        if (r5.hasNext() == false) goto L269;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:182:0x02f6, code lost:
+    
+        r7 = (com.rlmobile.ascent.reader.app.p016ui.reader.model.ReaderPage) r5.next();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:183:0x0304, code lost:
+    
+        if (r7.getChapter() == r23.getChapter()) goto L273;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:186:0x030c, code lost:
+    
+        if (com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.INSTANCE.cachedQuietly(r7) == false) goto L274;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:188:0x030e, code lost:
+    
+        r6 = r6 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:189:0x0310, code lost:
+    
+        if (r6 < 0) goto L271;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:191:0x0313, code lost:
+    
+        kotlin.collections.CollectionsKt.throwCountOverflow();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:192:0x0316, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:198:0x02b0, code lost:
+    
+        r3 = r26.iterator();
+        r4 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:200:0x02b9, code lost:
+    
+        if (r3.hasNext() == false) goto L277;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:202:0x02c9, code lost:
+    
+        if (((com.rlmobile.ascent.reader.app.p016ui.reader.model.ReaderPage) r3.next()).getChapter() != r23.getChapter()) goto L280;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:204:0x02cb, code lost:
+    
+        r4 = r4 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:205:0x02cd, code lost:
+    
+        if (r4 < 0) goto L278;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:207:0x02d0, code lost:
+    
+        kotlin.collections.CollectionsKt.throwCountOverflow();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:208:0x02d3, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x01ed, code lost:
+    
+        monitor-enter(r15);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x01ee, code lost:
+    
+        r7 = com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.aheadLeftOpen.contains(r11);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x01f4, code lost:
+    
+        monitor-exit(r15);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01f5, code lost:
+    
+        if (r7 != false) goto L127;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:235:0x0296 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:237:0x015a  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0103  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x016e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final void translateAhead() {
+        ReaderPage readerPage;
+        Pair<Long, Integer> pair;
+        Boolean createFailure;
+        List<ReaderPage> pages;
+        int i;
+        ReaderChapter createFailure2;
+        boolean z;
+        ReaderPage readerPage2;
+        ReaderPage readerPage3;
+        Iterator it;
+        ArrayList arrayList;
+        int i2;
+        ReaderPage readerPage4;
+        int i3;
+        ReaderPage readerPage5;
+        boolean contains;
+        boolean z2;
+        ReaderPage readerPage6;
+        ArrayList arrayList2;
+        WeakReference<ReaderPage> weakReference = shownPage;
+        if (weakReference == null || (readerPage = weakReference.get()) == null || (pair = showing) == null || ReaderHost.pageTranslator == null) {
+            return;
+        }
+        try {
+            createFailure = ReaderHost.INSTANCE.getGraph().getReaderPreferences().getTranslatePages().get();
+            createFailure.getClass();
+        } catch (Throwable th) {
+            createFailure = ResultKt.createFailure(th);
+        }
+        Boolean bool = Boolean.FALSE;
+        if (Result.m47857isFailureimpl(createFailure)) {
+            createFailure = bool;
+        }
+        if (!((Boolean) createFailure).booleanValue() || (pages = readerPage.getChapter().getPages()) == null) {
+            return;
+        }
+        Iterator<ReaderPage> it2 = pages.iterator();
+        byte b = 0;
+        int i4 = 0;
+        while (true) {
+            if (!it2.hasNext()) {
+                i = -1;
+                break;
+            } else {
+                if (it2.next() == readerPage) {
+                    i = i4;
+                    break;
+                }
+                i4++;
+            }
+        }
+        if (i < 0) {
+            return;
+        }
+        ArrayList arrayList3 = new ArrayList(getAHEAD_PAGES() + getNEXT_CHAPTER_PAGES());
+        int i5 = i + 1;
+        int min = Math.min(CollectionsKt.getLastIndex(pages), i + getAHEAD_PAGES());
+        if (i5 <= min) {
+            int i6 = i5;
+            while (true) {
+                arrayList3.add(pages.get(i6));
+                if (i6 == min) {
+                    break;
+                } else {
+                    i6++;
+                }
+            }
+        }
+        if (i + getAHEAD_PAGES() >= CollectionsKt.getLastIndex(pages)) {
+            try {
+                Function1<? super ReaderChapter, ReaderChapter> function1 = nextChapterOf;
+                createFailure2 = function1 != null ? function1.invoke(readerPage.getChapter()) : null;
+            } catch (Throwable th2) {
+                createFailure2 = ResultKt.createFailure(th2);
+            }
+            if (Result.m47857isFailureimpl(createFailure2)) {
+                createFailure2 = null;
+            }
+            ReaderChapter readerChapter = (ReaderChapter) createFailure2;
+            List<ReaderPage> pages2 = readerChapter != null ? readerChapter.getPages() : null;
+            if (pages2 != null) {
+                CollectionsKt__MutableCollectionsKt.addAll(arrayList3, CollectionsKt.take(pages2, getNEXT_CHAPTER_PAGES()));
+            } else if (readerChapter != null) {
+                z = true;
+                boolean z3 = viewerStitches;
+                readerPage2 = (ReaderPage) CollectionsKt.lastOrNull((List) arrayList3);
+                if (readerPage2 != null) {
+                    AheadFetches aheadFetches = AheadFetches.INSTANCE;
+                    int index = readerPage2.getIndex();
+                    List<ReaderPage> pages3 = readerPage2.getChapter().getPages();
+                    Integer below = aheadFetches.below(index, pages3 != null ? pages3.size() : 0, z3);
+                    if (below != null) {
+                        int intValue = below.intValue();
+                        List<ReaderPage> pages4 = readerPage2.getChapter().getPages();
+                        readerPage3 = pages4 != null ? (ReaderPage) CollectionsKt.getOrNull(pages4, intValue) : null;
+                        if (readerPage3 != null) {
+                            if (!arrayList3.isEmpty()) {
+                                Iterator it3 = arrayList3.iterator();
+                                while (it3.hasNext()) {
+                                    if (((ReaderPage) it3.next()) == readerPage3) {
+                                    }
+                                }
+                            }
+                            ArrayList m27409L = readerPage3 != null ? CollectionsKt.m27409L(arrayList3, readerPage3) : arrayList3;
+                            letGoOfFetchesBut(m27409L);
+                            boolean z4 = ReaderHost.incognito;
+                            it = arrayList3.iterator();
+                            int i7 = 0;
+                            int i8 = 0;
+                            ReaderPage readerPage7 = null;
+                            while (true) {
+                                if (!it.hasNext()) {
+                                    arrayList = arrayList3;
+                                    i2 = i8;
+                                    readerPage4 = readerPage;
+                                    i3 = i5;
+                                    readerPage5 = readerPage7;
+                                    break;
+                                }
+                                int i9 = i7 + 1;
+                                readerPage5 = (ReaderPage) it.next();
+                                if (!Intrinsics.areEqual(showing, pair)) {
+                                    return;
+                                }
+                                String pageId = pageId(readerPage5);
+                                HashSet<String> hashSet = aheadTried;
+                                synchronized (hashSet) {
+                                    contains = hashSet.contains(pageId);
+                                }
+                                if (contains || isUnsettled(readerPage5) || cachedQuietly(readerPage5)) {
+                                    z2 = z;
+                                    arrayList = arrayList3;
+                                    readerPage6 = readerPage3;
+                                    arrayList2 = m27409L;
+                                    i2 = i8;
+                                } else {
+                                    int i10 = i8;
+                                    byte[] read = read(readerPage5);
+                                    if (read == null) {
+                                        fetchAhead(m27409L, i7);
+                                        watchArrival(readerPage5);
+                                        arrayList = arrayList3;
+                                        z = true;
+                                        i2 = i10;
+                                        readerPage4 = readerPage;
+                                        i3 = i5;
+                                        break;
+                                    }
+                                    if (cached(readerPage5, read, z4) == null) {
+                                        ReaderPage belowOf = z3 ? belowOf(readerPage5) : null;
+                                        byte b2 = (belowOf == null || belowOf.getStream() != null) ? b : (byte) 1;
+                                        if (belowOf == null || b2 == 0 || belowOf != readerPage3) {
+                                            int i11 = i5;
+                                            Buffer buffer = new Buffer();
+                                            buffer.write(read);
+                                            arrayList2 = m27409L;
+                                            chi chiVar = new chi(b);
+                                            chiVar.f9195d = pair;
+                                            arrayList = arrayList3;
+                                            readerPage6 = readerPage3;
+                                            z2 = z;
+                                            readerPage4 = readerPage;
+                                            i3 = i11;
+                                            i2 = i10;
+                                            translate$default(this, readerPage5, buffer, z3, true, chiVar, null, true, z4, 32, null);
+                                            if (cached(readerPage5, read, z4) != null) {
+                                                i8 = i2 + 1;
+                                                i5 = i3;
+                                                i7 = i9;
+                                                readerPage = readerPage4;
+                                                m27409L = arrayList2;
+                                                arrayList3 = arrayList;
+                                                z = z2;
+                                                readerPage3 = readerPage6;
+                                                b = 0;
+                                            } else {
+                                                if (Intrinsics.areEqual(showing, pair)) {
+                                                    if (b2 == 0) {
+                                                        synchronized (hashSet) {
+                                                            hashSet.add(pageId);
+                                                        }
+                                                        readerPage5 = readerPage7;
+                                                        z = false;
+                                                        break;
+                                                    }
+                                                    synchronized (hashSet) {
+                                                        aheadLeftOpen.add(pageId);
+                                                    }
+                                                }
+                                                i5 = i3;
+                                                i7 = i9;
+                                                readerPage = readerPage4;
+                                                m27409L = arrayList2;
+                                                arrayList3 = arrayList;
+                                                z = z2;
+                                                readerPage3 = readerPage6;
+                                                i8 = i2;
+                                                b = 0;
+                                            }
+                                        } else {
+                                            fetchAhead(m27409L, CollectionsKt.getLastIndex(m27409L));
+                                            watchArrival(belowOf);
+                                            readerPage7 = belowOf;
+                                            z = true;
+                                            i7 = i9;
+                                            i8 = i10;
+                                        }
+                                    }
+                                    z2 = z;
+                                    arrayList = arrayList3;
+                                    readerPage6 = readerPage3;
+                                    arrayList2 = m27409L;
+                                    i2 = i10;
+                                }
+                                readerPage4 = readerPage;
+                                i3 = i5;
+                                i5 = i3;
+                                i7 = i9;
+                                readerPage = readerPage4;
+                                m27409L = arrayList2;
+                                arrayList3 = arrayList;
+                                z = z2;
+                                readerPage3 = readerPage6;
+                                i8 = i2;
+                                b = 0;
+                            }
+                        }
+                    }
+                }
+                readerPage3 = null;
+                if (readerPage3 != null) {
+                }
+                letGoOfFetchesBut(m27409L);
+                boolean z42 = ReaderHost.incognito;
+                it = arrayList3.iterator();
+                int i72 = 0;
+                int i82 = 0;
+                ReaderPage readerPage72 = null;
+                while (true) {
+                    if (!it.hasNext()) {
+                    }
+                }
+            }
+        }
+        z = false;
+        boolean z32 = viewerStitches;
+        readerPage2 = (ReaderPage) CollectionsKt.lastOrNull((List) arrayList3);
+        if (readerPage2 != null) {
+        }
+        readerPage3 = null;
+        if (readerPage3 != null) {
+        }
+        letGoOfFetchesBut(m27409L);
+        boolean z422 = ReaderHost.incognito;
+        it = arrayList3.iterator();
+        int i722 = 0;
+        int i822 = 0;
+        ReaderPage readerPage722 = null;
+        while (true) {
+            if (!it.hasNext()) {
+            }
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean translateAhead$lambda$10(ArrayList arrayList, int i) {
+        return INSTANCE.cachedQuietly((ReaderPage) arrayList.get(i));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void translateAhead$lambda$14() {
+        INSTANCE.lookAhead();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean translateAhead$lambda$6(Pair pair) {
+        return Intrinsics.areEqual(showing, pair);
+    }
+
+    private final BufferedSource translateInTurn(ReaderHost.PageTranslator translator, ReaderPage page, byte[] bytes, String key, String chapter, Languages languages, boolean stitch, boolean asDownloaded, Long fileAs, Function0<Boolean> isActive, Function0<float[]> onScreen, AtomicReference<Float> next, Function0<Integer> howFar, boolean ahead, boolean isPrivate) {
+        byte[] bArr;
+        boolean z;
+        boolean z2;
+        byte[] bArr2;
+        byte[] bArr3;
+        byte[] bArr4;
+        byte[] bArr5;
+        ReaderPage readerPage = page;
+        PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+        synchronized (pageTranslation$cache$1) {
+            bArr = pageTranslation$cache$1.get(key);
+        }
+        if (bArr != null) {
+            INSTANCE.settle(readerPage, !ahead);
+            Buffer buffer = new Buffer();
+            buffer.write(bArr);
+            return buffer;
+        }
+        if (stitch) {
+            z2 = isPrivate;
+            Run strip = strip(translator, readerPage, bytes, key, chapter, languages, asDownloaded, fileAs, isActive, onScreen, next, howFar, ahead, z2);
+            readerPage = readerPage;
+            z = ahead;
+            int i = WhenMappings.$EnumSwitchMapping$0[strip.ordinal()];
+            if (i == 1) {
+                return null;
+            }
+            if (i == 2) {
+                synchronized (pageTranslation$cache$1) {
+                    bArr2 = pageTranslation$cache$1.get(key);
+                }
+                if (bArr2 == null) {
+                    unsettle(readerPage, z);
+                } else {
+                    settle(readerPage, !z);
+                }
+                Buffer buffer2 = new Buffer();
+                if (bArr2 == null) {
+                    PageTranslation$partials$1 pageTranslation$partials$1 = partials;
+                    synchronized (pageTranslation$partials$1) {
+                        bArr3 = pageTranslation$partials$1.get(key);
+                    }
+                    if (bArr3 == null) {
+                        bArr2 = bytes;
+                        byte[] filedBefore = filedBefore(readerPage, bArr2, languages, fileAs, asDownloaded, z);
+                        if (filedBefore != null) {
+                            bArr2 = filedBefore;
+                        }
+                    } else {
+                        bArr2 = bArr3;
+                    }
+                }
+                buffer2.write(bArr2);
+                return buffer2;
+            }
+            if (i == 3) {
+                Buffer buffer3 = new Buffer();
+                PageTranslation$partials$1 pageTranslation$partials$12 = partials;
+                synchronized (pageTranslation$partials$12) {
+                    bArr4 = pageTranslation$partials$12.get(key);
+                }
+                if (bArr4 == null) {
+                    bArr4 = bytes;
+                }
+                buffer3.write(bArr4);
+                return buffer3;
+            }
+            if (i == 4) {
+                unsettle(readerPage, z);
+                Buffer buffer4 = new Buffer();
+                PageTranslation$partials$1 pageTranslation$partials$13 = partials;
+                synchronized (pageTranslation$partials$13) {
+                    bArr5 = pageTranslation$partials$13.get(key);
+                }
+                if (bArr5 == null) {
+                    bArr5 = bytes;
+                }
+                buffer4.write(bArr5);
+                return buffer4;
+            }
+            if (i != 5) {
+                khv.m27169a();
+                return null;
+            }
+        } else {
+            z = ahead;
+            z2 = isPrivate;
+        }
+        byte[] bArr6 = bytes;
+        Ref.BooleanRef booleanRef = new Ref.BooleanRef();
+        Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
+        xgi xgiVar = new xgi();
+        xgiVar.f97506c = isActive;
+        xgiVar.f97507d = booleanRef;
+        xgiVar.f97508e = languages;
+        xgiVar.f97509f = booleanRef2;
+        xgiVar.f97510g = z2;
+        xgiVar.f97511h = translator;
+        xgiVar.f97512i = bArr6;
+        xgiVar.f97513j = chapter;
+        byte[] bArr7 = (byte[]) withPipeline(xgiVar);
+        if (booleanRef.element) {
+            if (bArr7 != null) {
+                answered();
+            }
+            if (booleanRef2.element && isActive.invoke().booleanValue()) {
+                unsettle(readerPage, z);
+            }
+            Buffer buffer5 = new Buffer();
+            buffer5.write(bArr6);
+            return buffer5;
+        }
+        if (bArr7 == null) {
+            unsettle(readerPage, z);
+            Buffer buffer6 = new Buffer();
+            byte[] filedBefore2 = filedBefore(readerPage, bArr6, languages, fileAs, asDownloaded, z);
+            if (filedBefore2 == null) {
+                filedBefore2 = bArr6;
+            }
+            buffer6.write(filedBefore2);
+            return buffer6;
+        }
+        synchronized (pageTranslation$cache$1) {
+            pageTranslation$cache$1.put(key, bArr7.length == 0 ? bArr6 : bArr7);
+        }
+        KeptPages.INSTANCE.put(key, bArr7, z2);
+        if (fileAs != null && asDownloaded) {
+            TranslatedPages.INSTANCE.file(fileAs.longValue(), languages.getFolder(), readerPage.getIndex(), bArr6.length, bArr7);
+        }
+        settle(readerPage, !ahead);
+        answered();
+        Buffer buffer7 = new Buffer();
+        if (bArr7.length != 0) {
+            bArr6 = bArr7;
+        }
+        buffer7.write(bArr6);
+        return buffer7;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final byte[] translateInTurn$lambda$6(Function0 function0, Ref.BooleanRef booleanRef, Languages languages, Ref.BooleanRef booleanRef2, boolean z, ReaderHost.PageTranslator pageTranslator, byte[] bArr, String str) {
+        Object createFailure;
+        if (!((Boolean) function0.invoke()).booleanValue()) {
+            booleanRef.element = true;
+            return null;
+        }
+        PageTranslation pageTranslation = INSTANCE;
+        if (!Intrinsics.areEqual(pageTranslation.languages(), languages)) {
+            booleanRef.element = true;
+            booleanRef2.element = true;
+            return null;
+        }
+        try {
+            ReaderHost readerHost = ReaderHost.INSTANCE;
+            tgi tgiVar = new tgi();
+            tgiVar.f85796c = pageTranslator;
+            tgiVar.f85797d = bArr;
+            tgiVar.f85798e = str;
+            tgiVar.f85799f = pageTranslation;
+            createFailure = (byte[]) readerHost.privately(z, tgiVar);
+        } catch (Throwable th) {
+            createFailure = ResultKt.createFailure(th);
+        }
+        Throwable m47855exceptionOrNullimpl = Result.m47855exceptionOrNullimpl(createFailure);
+        if (m47855exceptionOrNullimpl != null) {
+            PageTranslation pageTranslation2 = INSTANCE;
+            pce pceVar = pce.f71521h;
+            xce.f97293a.getClass();
+            if (wce.m37946b()) {
+                String m4022a = cjt.m4022a(pageTranslation2);
+                CopyOnWriteArrayList copyOnWriteArrayList = wce.f94107b;
+                ArrayList arrayList = new ArrayList();
+                Iterator it = copyOnWriteArrayList.iterator();
+                while (it.hasNext()) {
+                    Object next = it.next();
+                    if (((q60) ((xce) next)).m33744a(pceVar)) {
+                        arrayList.add(next);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    xce.f97293a.getClass();
+                    wce wceVar = wce.f94106a;
+                    String concat = (StringsKt.isBlank("page translation failed") ? "page translation failed" : "page translation failed\n").concat(lvr.m29262a(m47855exceptionOrNullimpl));
+                    Iterator it2 = arrayList.iterator();
+                    while (it2.hasNext()) {
+                        ((q60) ((xce) it2.next())).m33745b(pceVar, m4022a, concat);
+                    }
+                }
+            }
+        }
+        byte[] bArr2 = (byte[]) (Result.m47857isFailureimpl(createFailure) ? null : createFailure);
+        if (!Intrinsics.areEqual(INSTANCE.languages(), languages)) {
+            booleanRef.element = true;
+            booleanRef2.element = true;
+        }
+        return bArr2;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final byte[] translateInTurn$lambda$6$0$0(ReaderHost.PageTranslator pageTranslator, byte[] bArr, String str, PageTranslation pageTranslation) {
+        return pageTranslator.translate(bArr, str, sourceLang);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x0143, code lost:
+    
+        r0 = new okio.Buffer();
+        r1 = com.rlmobile.ascent.reader.app.p016ui.reader.PageTranslation.partials;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x014a, code lost:
+    
+        monitor-enter(r1);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x014b, code lost:
+    
+        r19 = r1.get(r9);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x0153, code lost:
+    
+        monitor-exit(r1);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0154, code lost:
+    
+        if (r19 != null) goto L81;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x0159, code lost:
+    
+        r0.write(r7);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x015c, code lost:
+    
+        return r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x0157, code lost:
+    
+        r7 = r19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final BufferedSource translated(ReaderPage page, BufferedSource source, boolean stitch, boolean asDownloaded, Function0<Boolean> isActive, Function0<float[]> onScreen, boolean ahead, boolean isPrivate) {
+        byte[] bArr;
+        byte[] bArr2;
+        Function0 function0;
+        fhi fhiVar;
+        byte[] bArr3;
+        ReaderPage readerPage = page;
+        Function0<float[]> function02 = onScreen;
+        boolean z = isPrivate;
+        Languages languages = languages();
+        if (languages != null) {
+            ReaderHost.PageTranslator pageTranslator = ReaderHost.pageTranslator;
+            Long id = readerPage.getChapter().getChapter().getId();
+            if (id == null || !(readerPage.getChapter().getPageLoader() instanceof DownloadPageLoader)) {
+                id = null;
+            }
+            if (pageTranslator != null || id != null) {
+                byte[] readByteArray = source.readByteArray();
+                byte b = 0;
+                byte b2 = 1;
+                if (id != null) {
+                    bArr3 = r14.get(r15, languages.getFolder(), readerPage.getIndex(), readByteArray, (r20 & 16) != 0 ? TranslatedPages.INSTANCE.askedAfreshAt(id.longValue()) : 0L, (r20 & 32) != 0 ? true : (pageTranslator == null || !asDownloaded || z) ? false : true);
+                    bArr = readByteArray;
+                    if (bArr3 != null) {
+                        if (ahead) {
+                            PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+                            synchronized (pageTranslation$cache$1) {
+                                pageTranslation$cache$1.put(INSTANCE.keyOf(readerPage, bArr, languages), bArr3);
+                            }
+                        }
+                        INSTANCE.settle(readerPage, !ahead);
+                        Buffer buffer = new Buffer();
+                        buffer.write(bArr3);
+                        return buffer;
+                    }
+                } else {
+                    bArr = readByteArray;
+                }
+                if (pageTranslator == null) {
+                    Buffer buffer2 = new Buffer();
+                    buffer2.write(bArr);
+                    return buffer2;
+                }
+                ImageUtil imageUtil = ImageUtil.INSTANCE;
+                Buffer buffer3 = new Buffer();
+                buffer3.write(bArr);
+                if (imageUtil.isAnimatedAndSupported(buffer3)) {
+                    Buffer buffer4 = new Buffer();
+                    buffer4.write(bArr);
+                    return buffer4;
+                }
+                PageTranslation pageTranslation = this;
+                String keyOf = pageTranslation.keyOf(readerPage, bArr, languages);
+                PageTranslation$cache$1 pageTranslation$cache$12 = cache;
+                synchronized (pageTranslation$cache$12) {
+                    bArr2 = pageTranslation$cache$12.get(keyOf);
+                }
+                if (bArr2 != null) {
+                    INSTANCE.settle(readerPage, !ahead);
+                    Buffer buffer5 = new Buffer();
+                    buffer5.write(bArr2);
+                    return buffer5;
+                }
+                byte[] bArr4 = KeptPages.INSTANCE.get(keyOf, z);
+                if (bArr4 != null) {
+                    if (bArr4.length != 0) {
+                        bArr = bArr4;
+                    }
+                    synchronized (pageTranslation$cache$12) {
+                        pageTranslation$cache$12.put(keyOf, bArr);
+                    }
+                    INSTANCE.settle(readerPage, !ahead);
+                    Buffer buffer6 = new Buffer();
+                    buffer6.write(bArr);
+                    return buffer6;
+                }
+                String valueOf = String.valueOf(readerPage.getChapter().getChapter().getId());
+                Long l = (id == null || z) ? null : id;
+                AtomicReference<Float> atomicReference = new AtomicReference<>(null);
+                if (ahead) {
+                    chi chiVar = new chi(b2);
+                    chiVar.f9195d = readerPage;
+                    fhiVar = chiVar;
+                    function0 = new bhi();
+                } else {
+                    fhi fhiVar2 = new fhi();
+                    fhiVar2.f29152c = readerPage;
+                    fhiVar2.f29153d = function02;
+                    fhiVar2.f29154e = atomicReference;
+                    sgi sgiVar = new sgi();
+                    sgiVar.f82601c = readerPage;
+                    sgiVar.f82602d = function02;
+                    fhiVar = fhiVar2;
+                    function0 = sgiVar;
+                }
+                fhi fhiVar3 = fhiVar;
+                Function0 function03 = function0;
+                while (true) {
+                    try {
+                        Turns turns2 = turns;
+                        if (!turns2.enter(fhiVar3, isActive, function03)) {
+                            break;
+                        }
+                        byte b3 = b2;
+                        PageTranslation pageTranslation2 = pageTranslation;
+                        byte[] bArr5 = bArr;
+                        String str = keyOf;
+                        String str2 = valueOf;
+                        try {
+                            BufferedSource translateInTurn = pageTranslation2.translateInTurn(pageTranslator, readerPage, bArr5, str, str2, languages, stitch, asDownloaded, l, isActive, function02, atomicReference, fhiVar3, ahead, z);
+                            bArr = bArr5;
+                            if (translateInTurn != null) {
+                                turns2.leave();
+                                return translateInTurn;
+                            }
+                            turns2.leave();
+                            readerPage = page;
+                            function02 = onScreen;
+                            z = isPrivate;
+                            valueOf = str2;
+                            keyOf = str;
+                            b2 = b3;
+                            pageTranslation = this;
+                        } catch (Throwable th) {
+                            th = th;
+                            b = b3;
+                            if (b != 0) {
+                                turns.leave();
+                            }
+                            throw th;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                }
+            }
+        }
+        return source;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final int translated$lambda$6(ReaderPage readerPage) {
+        return RangesKt.coerceAtMost(INSTANCE.farFromShown(readerPage), 1000000) + 1000000;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final int translated$lambda$7(ReaderPage readerPage, Function0 function0, AtomicReference atomicReference) {
+        return INSTANCE.far(readerPage, function0, (Float) atomicReference.get());
+    }
+
+    private static final boolean translated$lambda$8() {
+        return true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean translated$lambda$9(ReaderPage readerPage, Function0 function0) {
+        return INSTANCE.nearerMayAsk(readerPage, function0);
+    }
+
+    private final void unsettle(ReaderPage page, boolean ahead) {
+        if (ahead) {
+            return;
+        }
+        synchronized (handler) {
+            PageTranslation pageTranslation = INSTANCE;
+            pageTranslation.retryIn(retries.failed(pageTranslation.pageId(page), SystemClock.uptimeMillis()));
+        }
+    }
+
+    public static /* synthetic */ void unsettle$default(PageTranslation pageTranslation, ReaderPage readerPage, boolean z, int i, Object obj) {
+        if ((i & 2) != 0) {
+            z = false;
+        }
+        pageTranslation.unsettle(readerPage, z);
+    }
+
+    private final void watchArrival(ReaderPage page) {
+        Job launch$default;
+        if (Intrinsics.areEqual(page.getStatus(), Page.State.Ready.INSTANCE)) {
+            return;
+        }
+        String concat = pageId(page).concat("#arrival");
+        HashMap<String, Job> hashMap = fetching;
+        synchronized (hashMap) {
+            Job job = hashMap.get(concat);
+            if (job == null || !job.isActive()) {
+                launch$default = BuildersKt__Builders_commonKt.launch$default(fetchScope, null, null, new PageTranslation$watchArrival$1$1(page, null), 3, null);
+                hashMap.put(concat, launch$default);
+            }
+        }
+    }
+
+    public final void again() {
+        Long first;
+        clearCache();
+        KeptPages.INSTANCE.clear();
+        long currentTimeMillis = System.currentTimeMillis();
+        ReaderHost.INSTANCE.keepAskedAfresh$app(currentTimeMillis);
+        Pair<Long, Integer> pair = showing;
+        if (pair != null && (first = pair.getFirst()) != null) {
+            TranslatedPages.INSTANCE.askedAfresh(first.longValue(), currentTimeMillis);
+        }
+        Log.i(TAG, "translate again: kept pages and sentences let go, pages on screen asked for afresh");
+        onSettingsChanged();
+    }
+
+    public final void askedAfresh(ReaderPage page) {
+        synchronized (handler) {
+            retries.afresh(INSTANCE.pageId(page));
+        }
+    }
+
+    public final boolean available() {
+        return ReaderHost.pageTranslator != null;
+    }
+
+    public final byte[] cached(ReaderPage page, byte[] bytes, boolean isPrivate) {
+        byte[] bArr;
+        Languages languages = languages();
+        if (languages == null) {
+            return null;
+        }
+        String keyOf = keyOf(page, bytes, languages);
+        PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+        synchronized (pageTranslation$cache$1) {
+            bArr = pageTranslation$cache$1.get(keyOf);
+        }
+        if (bArr != null) {
+            return bArr;
+        }
+        byte[] bArr2 = KeptPages.INSTANCE.get(keyOf, isPrivate);
+        if (bArr2 == null) {
+            return null;
+        }
+        if (bArr2.length != 0) {
+            bytes = bArr2;
+        }
+        synchronized (pageTranslation$cache$1) {
+            pageTranslation$cache$1.put(keyOf, bytes);
+        }
+        return bytes;
+    }
+
+    public final void clearCache() {
+        PageTranslation$cache$1 pageTranslation$cache$1 = cache;
+        synchronized (pageTranslation$cache$1) {
+            pageTranslation$cache$1.evictAll();
+        }
+        PageTranslation$partials$1 pageTranslation$partials$1 = partials;
+        synchronized (pageTranslation$partials$1) {
+            pageTranslation$partials$1.evictAll();
+        }
+    }
+
+    public final Function1<ReaderChapter, ReaderChapter> getNextChapterOf() {
+        return nextChapterOf;
+    }
+
+    public final Function1<Set<String>, Unit> getOnPagesStale() {
+        return onPagesStale;
+    }
+
+    public final String getSourceLang() {
+        return sourceLang;
+    }
+
+    public final boolean isUnsettled(ReaderPage page) {
+        boolean isUnsettled;
+        synchronized (handler) {
+            isUnsettled = retries.isUnsettled(INSTANCE.pageId(page));
+        }
+        return isUnsettled;
+    }
+
+    public final Languages languages() {
+        ReaderHost.TranslateSettings translateSettings = ReaderHost.translateSettings;
+        if (translateSettings != null) {
+            String targetLanguage = translateSettings.targetLanguage();
+            if (targetLanguage.length() != 0) {
+                String sourceLanguage = translateSettings.sourceLanguage();
+                String str = detectTag;
+                if (str == null) {
+                    Pair pair = (Pair) CollectionsKt.firstOrNull((List) translateSettings.sourceLanguages());
+                    String str2 = pair != null ? (String) pair.getFirst() : null;
+                    str = str2 == null ? "" : str2;
+                    detectTag = str;
+                }
+                String letteringFont = translateSettings.letteringFont();
+                String letteringCase = translateSettings.letteringCase();
+                String m33561p = Intrinsics.areEqual(letteringCase, "original") ? "" : pxh.m33561p("|case ", letteringCase);
+                String letteringColor = translateSettings.letteringColor();
+                return new Languages(sourceLanguage, targetLanguage, sourceLanguage.length() == 0 || Intrinsics.areEqual(sourceLanguage, str), letteringFont + ((Object) m33561p) + ((Object) (letteringColor.length() != 0 ? "|colour ".concat(letteringColor) : "")));
+            }
+        }
+        return null;
+    }
+
+    public final void onChapterOpened() {
+        Object obj;
+        dropRetry();
+        HashSet<String> hashSet = aheadTried;
+        synchronized (hashSet) {
+            hashSet.clear();
+            aheadLeftOpen.clear();
+        }
+        stopFetching$default(this, null, 1, null);
+        fitCachesToPhone();
+        try {
+            Boolean bool = ReaderHost.INSTANCE.getGraph().getReaderPreferences().getTranslatePages().get();
+            bool.booleanValue();
+            obj = bool;
+        } catch (Throwable th) {
+            obj = ResultKt.createFailure(th);
+        }
+        Boolean bool2 = Boolean.FALSE;
+        boolean m47857isFailureimpl = Result.m47857isFailureimpl(obj);
+        Object obj2 = obj;
+        if (m47857isFailureimpl) {
+            obj2 = bool2;
+        }
+        if (((Boolean) obj2).booleanValue()) {
+            try {
+                ReaderHost.PageTranslator pageTranslator = ReaderHost.pageTranslator;
+                if (pageTranslator != null) {
+                    pageTranslator.warm(sourceLang);
+                }
+            } catch (Throwable unused) {
+            }
+        }
+    }
+
+    public final void onPageShown(ReaderPage page) {
+        showing = TuplesKt.m27355to(page.getChapter().getChapter().getId(), Integer.valueOf(page.getIndex()));
+        shownPage = new WeakReference<>(page);
+        synchronized (aheadTried) {
+            aheadWaits = 8;
+            aheadWaitSaid = null;
+        }
+        lookAhead();
+    }
+
+    public final void onReaderClosed() {
+        showing = null;
+        shownPage = null;
+        synchronized (aheadTried) {
+            aheadWaits = 0;
+        }
+    }
+
+    public final void onSettingsChanged() {
+        dropRetry();
+        HashSet<String> hashSet = aheadTried;
+        synchronized (hashSet) {
+            hashSet.clear();
+            aheadLeftOpen.clear();
+        }
+        Function1<? super Set<String>, Unit> function1 = onPagesStale;
+        if (function1 != null) {
+            function1.invoke(null);
+        }
+    }
+
+    public final void onTranslatorStatus(String key, String message) {
+        Handler handler2 = handler;
+        ahi ahiVar = new ahi();
+        ahiVar.f2350c = key;
+        ahiVar.f2351d = message;
+        handler2.post(ahiVar);
+    }
+
+    public final String pageId(ReaderPage page) {
+        return page.getChapter().getChapter().getId() + StringUtils.PROCESS_POSTFIX_DELIMITER + page.getIndex();
+    }
+
+    public final void resetRetryBudget() {
+        synchronized (handler) {
+            retries.restart();
+        }
+    }
+
+    public final boolean retryComing(ReaderPage page) {
+        boolean worthWaiting;
+        synchronized (handler) {
+            worthWaiting = retries.worthWaiting(INSTANCE.pageId(page));
+        }
+        return worthWaiting;
+    }
+
+    public final void setNextChapterOf(Function1<? super ReaderChapter, ReaderChapter> function1) {
+        nextChapterOf = function1;
+    }
+
+    public final void setOnPagesStale(Function1<? super Set<String>, Unit> function1) {
+        onPagesStale = function1;
+    }
+
+    public final void setSourceLang(String str) {
+        sourceLang = str;
+    }
+
+    public final byte[] standing(ReaderPage page, byte[] bytes) {
+        byte[] bArr;
+        byte[] cached$default = cached$default(this, page, bytes, false, 4, null);
+        if (cached$default != null) {
+            return cached$default;
+        }
+        Languages languages = languages();
+        if (languages == null) {
+            return null;
+        }
+        PageTranslation$partials$1 pageTranslation$partials$1 = partials;
+        synchronized (pageTranslation$partials$1) {
+            bArr = pageTranslation$partials$1.get(INSTANCE.keyOf(page, bytes, languages));
+        }
+        return bArr;
+    }
+
+    public final void stopFetching(Long keep) {
+        List list;
+        boolean startsWith$default;
+        HashMap<String, Job> hashMap = fetching;
+        synchronized (hashMap) {
+            try {
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                for (Map.Entry<String, Job> entry : hashMap.entrySet()) {
+                    String key = entry.getKey();
+                    if (keep != null) {
+                        startsWith$default = StringsKt__StringsJVMKt.startsWith$default(key, keep + StringUtils.PROCESS_POSTFIX_DELIMITER, false, 2, null);
+                        if (!startsWith$default) {
+                        }
+                    }
+                    linkedHashMap.put(entry.getKey(), entry.getValue());
+                }
+                Iterator it = linkedHashMap.keySet().iterator();
+                while (it.hasNext()) {
+                    fetching.remove((String) it.next());
+                }
+                list = CollectionsKt.toList(linkedHashMap.values());
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        Iterator it2 = list.iterator();
+        while (it2.hasNext()) {
+            Job.cancel$default((Job) it2.next(), (CancellationException) null, 1, (Object) null);
+        }
+    }
+
+    public final BufferedSource translate(ReaderPage page, BufferedSource source, boolean stitch, boolean asDownloaded, Function0<Boolean> isActive, Function0<float[]> onScreen, boolean ahead, boolean isPrivate) {
+        if (!ahead) {
+            viewerStitches = stitch;
+            viewerShowsFiles = asDownloaded;
+        }
+        try {
+            BufferedSource translated = translated(page, source, stitch, asDownloaded, isActive, onScreen, ahead, isPrivate);
+            if (!ahead) {
+                lookAhead();
+            }
+            return translated;
+        } finally {
+        }
+    }
+
+    public final <T> T withPipeline(Function0<? extends T> block) {
+        T invoke;
+        synchronized (pipelineLock) {
+            invoke = block.invoke();
+        }
+        return invoke;
+    }
+}
