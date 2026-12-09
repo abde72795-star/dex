@@ -80,6 +80,53 @@ jobs:
           cp -a work/analysis-out/native-analysis focused/ 2>/dev/null || true
           tar -czf ascent-v1.0.30-focused-analysis.tar.gz focused
           sha256sum ascent-v1.0.30-focused-analysis.tar.gz > ascent-v1.0.30-focused-analysis.tar.gz.sha256
+      - name: Publish key decompiled source classes for direct inspection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          src = Path("work/analysis-out/jadx/sources")
+          out = Path("source-publish")
+          files = [
+              "p000/woh.java", "p000/a5p.java", "p000/ymh.java",
+              "p000/n9i.java", "p000/znh.java", "p000/plh.java",
+              "p000/e9i.java", "p000/f9i.java", "p000/g9i.java",
+              "p000/p4p.java", "p000/mmh.java",
+              "com/rlmobile/ascent/reader/app/p016ui/reader/PageTranslation.java",
+          ]
+          out.mkdir(exist_ok=True)
+          max_bytes = 650_000
+          for rel in files:
+              p = src / rel
+              if not p.exists(): continue
+              data = p.read_bytes()
+              stem = rel.replace("/", "_").replace("$", "_")
+              for index, start in enumerate(range(0, len(data), max_bytes), 1):
+                  part = data[start:start+max_bytes]
+                  (out / f"{stem}.part{index:02d}.txt").write_bytes(part)
+          print("Prepared", len(list(out.glob("*.txt"))), "source chunks")
+          PY
+          python3 - <<'PY'
+          import base64, json, os, subprocess
+          from pathlib import Path
+          repo = os.environ["GITHUB_REPOSITORY"]
+          for p in sorted(Path("source-publish").glob("*.txt")):
+              remote = f"Ascent_Engine_Extraction/source/{p.name}"
+              payload = {
+                  "message": f"Publish decompiled Ascent source: {p.name}",
+                  "content": base64.b64encode(p.read_bytes()).decode("ascii"),
+                  "branch": "main",
+              }
+              Path("contents-payload.json").write_text(json.dumps(payload))
+              subprocess.run(
+                  ["gh", "api", "--method", "PUT", f"repos/{repo}/contents/{remote}", "--input", "contents-payload.json"],
+                  check=True, stdout=subprocess.DEVNULL
+              )
+              print("Published", remote)
+          PY
       - name: Commit readable source report for code review
         env:
           GH_TOKEN: ${{ github.token }}
