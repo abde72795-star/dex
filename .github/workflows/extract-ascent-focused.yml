@@ -1,0 +1,79 @@
+name: Extract Ascent Algorithm Sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-ascent-focused.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract-focused-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Download verified forensic package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 5 --retry-all-errors \
+            "https://github.com/abde72795-star/dex/releases/download/ascent-forensic-48298173072/ascent-v1.0.30-forensic-extraction.tar.gz" \
+            -o work/ascent.tar.gz
+          echo "46b95fc6c22f4857a4a755a34fab2c002d3448207370ae04b728e0dddc6dfed0  work/ascent.tar.gz" | sha256sum --check
+          tar -tzf work/ascent.tar.gz >/dev/null
+          tar -xzf work/ascent.tar.gz -C work
+      - name: Build focused source report
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots = [Path("work/analysis-out/jadx"), Path("work/analysis-out/apktool")]
+          terms = [
+              "AscentOcrPaddle", "OcrTranslate", "PageTranslator",
+              "plan", "paint", "inpaint", "mask", "erase", "background",
+              "PaddleOCR", "OpenCV", "LaMa", "telea", "lama"
+          ]
+          report = Path("ASCENT-ALGORITHM-REPORT.md")
+          candidates = []
+          for root in roots:
+              if not root.exists(): continue
+              for p in root.rglob("*"):
+                  if not p.is_file() or p.suffix.lower() not in (".java", ".xml", ".smali", ".txt", ".json"): continue
+                  try: lines = p.read_text(errors="replace").splitlines()
+                  except Exception: continue
+                  hits = [i for i,line in enumerate(lines) if any(re.search(r"(?i)"+re.escape(t),line) for t in terms)]
+                  if hits: candidates.append((p,lines,hits))
+          with report.open("w") as w:
+              w.write("# Ascent v1.0.30 algorithm source evidence\n\n")
+              w.write(f"Files with matches: {len(candidates)}\n\n")
+              for p,lines,hits in sorted(candidates,key=lambda x:str(x[0])):
+                  w.write(f"## {p}\n\n")
+                  selected=set()
+                  for i in hits:
+                      selected.update(range(max(0,i-7),min(len(lines),i+13)))
+                  for i in sorted(selected): w.write(f"{i+1}: {lines[i]}\n")
+                  w.write("\n")
+          print(f"Report generated from {len(candidates)} matching files")
+          PY
+          mkdir -p focused
+          cp ASCENT-ALGORITHM-REPORT.md focused/
+          cp work/analysis-out/INVENTORY.txt focused/ 2>/dev/null || true
+          cp -a work/analysis-out/native-analysis focused/ 2>/dev/null || true
+          tar -czf ascent-v1.0.30-focused-analysis.tar.gz focused
+          sha256sum ascent-v1.0.30-focused-analysis.tar.gz > ascent-v1.0.30-focused-analysis.tar.gz.sha256
+      - name: Publish focused analysis report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="ascent-focused-${GITHUB_RUN_ID}"
+          gh release create "$tag" \
+            ascent-v1.0.30-focused-analysis.tar.gz \
+            ascent-v1.0.30-focused-analysis.tar.gz.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Ascent focused algorithm evidence ($GITHUB_RUN_ID)" \
+            --notes "Focused OCR, plan/paint, mask, and inpainting source evidence extracted from the verified Ascent v1.0.30 forensic package."
