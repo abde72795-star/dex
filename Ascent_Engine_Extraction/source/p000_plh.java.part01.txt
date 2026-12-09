@@ -1,0 +1,249 @@
+package p000;
+
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.util.Log;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.atomic.AtomicInteger;
+import kotlin.Pair;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlin.math.MathKt;
+import kotlin.ranges.IntRange;
+import kotlin.ranges.RangesKt;
+import kotlin.text.StringsKt;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import me.zhanghai.android.libarchive.Archive;
+
+/* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* loaded from: /home/runner/work/dex/dex/analysis-out/dex/classes4.dex */
+public final class plh extends SuspendLambda implements Function2 {
+
+    /* renamed from: r */
+    public final /* synthetic */ woh f72136r;
+
+    /* renamed from: s */
+    public final /* synthetic */ Bitmap f72137s;
+
+    /* renamed from: t */
+    public final /* synthetic */ rkh f72138t;
+
+    /* renamed from: u */
+    public final /* synthetic */ n9i f72139u;
+
+    /* renamed from: v */
+    public final /* synthetic */ List f72140v;
+
+    /* renamed from: w */
+    public final /* synthetic */ List f72141w;
+
+    /* renamed from: x */
+    public final /* synthetic */ List f72142x;
+
+    /* renamed from: y */
+    public final /* synthetic */ List f72143y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public plh(woh wohVar, Bitmap bitmap, rkh rkhVar, n9i n9iVar, List list, List list2, List list3, List list4, Continuation continuation) {
+        super(2, continuation);
+        this.f72136r = wohVar;
+        this.f72137s = bitmap;
+        this.f72138t = rkhVar;
+        this.f72139u = n9iVar;
+        this.f72140v = list;
+        this.f72141w = list2;
+        this.f72142x = list3;
+        this.f72143y = list4;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new plh(this.f72136r, this.f72137s, this.f72138t, this.f72139u, this.f72140v, this.f72141w, this.f72142x, this.f72143y, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((plh) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x0262, code lost:
+    
+        continue;
+     */
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        List list;
+        String str;
+        String obj2;
+        IntRange intRange;
+        char c;
+        IntRange intRange2;
+        String str2;
+        Rect rect;
+        Pair pair;
+        char charAt;
+        IntrinsicsKt.m27512b();
+        ResultKt.throwOnFailure(obj);
+        woh wohVar = this.f72136r;
+        Bitmap bitmap = this.f72137s;
+        rkh rkhVar = this.f72138t;
+        n9i n9iVar = this.f72139u;
+        List list2 = this.f72140v;
+        List list3 = this.f72141w;
+        List list4 = this.f72142x;
+        List list5 = this.f72143y;
+        koh kohVar = woh.f94964A1;
+        String[] strArr = new String[list2.size()];
+        Iterator it = list2.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            int i2 = i + 1;
+            int intValue = ((Number) it.next()).intValue();
+            zxk zxkVar = (zxk) CollectionsKt.getOrNull(list5, i);
+            if (zxkVar != null && (str = zxkVar.f122026a) != null && (obj2 = StringsKt.trim(str).toString()) != null) {
+                Rect rect2 = ((pkh) list3.get(intValue)).f72045b;
+                if (rect2.height() > rect2.width() * 1.4f) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= obj2.length()) {
+                            intRange = null;
+                            break;
+                        }
+                        char charAt2 = obj2.charAt(i3);
+                        if (('0' > charAt2 || charAt2 >= ':') && (65296 > charAt2 || charAt2 >= 65306)) {
+                            i3++;
+                        } else {
+                            int i4 = i3;
+                            for (char c2 = AbstractJsonLexerKt.COLON; i4 < obj2.length() && (('0' <= (charAt = obj2.charAt(i4)) && charAt < c2) || (65296 <= charAt && charAt < 65306)); c2 = AbstractJsonLexerKt.COLON) {
+                                i4++;
+                            }
+                            if (i4 - i3 >= 2) {
+                                intRange = RangesKt.until(i3, i4);
+                                break;
+                            }
+                            i3 = i4;
+                        }
+                    }
+                    if (intRange != null) {
+                        Rect rect3 = (Rect) list4.get(i);
+                        if (rect3.width() >= 2 && rect3.height() >= 2) {
+                            try {
+                                try {
+                                    int[] iArr = new int[rect3.width() * rect3.height()];
+                                    int i5 = rect3.left;
+                                    IntRange intRange3 = intRange;
+                                    int[] iArr2 = iArr;
+                                    int i6 = rect3.top;
+                                    int width = rect3.width();
+                                    Rect rect4 = rect3;
+                                    int height = rect4.height();
+                                    if (width <= 0 || height <= 0) {
+                                        c = 1;
+                                        list = list3;
+                                        intRange2 = intRange3;
+                                        str2 = obj2;
+                                        rect = rect2;
+                                    } else {
+                                        int max = Math.max(1, Archive.FORMAT_ISO9660 / width);
+                                        if (max >= height) {
+                                            c = 1;
+                                            list = list3;
+                                            intRange2 = intRange3;
+                                            str2 = obj2;
+                                            rect = rect2;
+                                            try {
+                                                bitmap.getPixels(iArr2, 0, width, i5, i6, width, height);
+                                            } catch (Exception | OutOfMemoryError unused) {
+                                                continue;
+                                            }
+                                        } else {
+                                            c = 1;
+                                            int i7 = height;
+                                            list = list3;
+                                            intRange2 = intRange3;
+                                            str2 = obj2;
+                                            rect = rect2;
+                                            int[] iArr3 = new int[width * max];
+                                            int i8 = 0;
+                                            while (i8 < i7) {
+                                                int min = Math.min(max, i7 - i8);
+                                                int[] iArr4 = iArr2;
+                                                int[] iArr5 = iArr3;
+                                                int i9 = i8;
+                                                bitmap.getPixels(iArr5, 0, width, i5, i6 + i8, width, min);
+                                                System.arraycopy(iArr5, 0, iArr4, i9 * width, width * min);
+                                                i8 = i9 + min;
+                                                iArr3 = iArr5;
+                                                iArr2 = iArr4;
+                                                i7 = i7;
+                                                max = max;
+                                            }
+                                        }
+                                    }
+                                    int[] iArr6 = iArr2;
+                                    String str3 = str2;
+                                    IntRange intRange4 = intRange2;
+                                    Pair m20383d = fdt.m20383d(str3, intRange4, rect4.height());
+                                    Iterator it2 = fdt.m20380a(fdt.m20382c(rect4.width(), rect4.height(), iArr6), rect.width(), ((Number) m20383d.component1()).floatValue(), ((Number) m20383d.component2()).floatValue()).iterator();
+                                    while (true) {
+                                        if (it2.hasNext()) {
+                                            int[] iArr7 = (int[]) it2.next();
+                                            int max2 = Math.max(0, iArr7[0] - 2);
+                                            Rect rect5 = rect4;
+                                            int i10 = i;
+                                            Bitmap createBitmap = Bitmap.createBitmap(bitmap, rect5.left, rect5.top + max2, rect5.width(), Math.min(rect4.height(), iArr7[c] + 2) - max2);
+                                            try {
+                                                synchronized (n9iVar) {
+                                                    AtomicInteger atomicInteger = r4l.f76729a;
+                                                    h9i h9iVar = new h9i();
+                                                    h9iVar.f34453c = n9iVar;
+                                                    h9iVar.f34454d = createBitmap;
+                                                    h9iVar.f34455e = rkhVar;
+                                                    pair = (Pair) r4l.m34341a(h9iVar);
+                                                }
+                                                createBitmap.recycle();
+                                                if (pair == null || !fdt.m20381b((String) pair.getFirst(), ((Number) pair.getSecond()).floatValue())) {
+                                                    i = i10;
+                                                    rect4 = rect5;
+                                                } else {
+                                                    String m20384e = fdt.m20384e(str3, intRange4, (String) pair.getFirst());
+                                                    strArr[i10] = m20384e;
+                                                    if (wohVar.f95108y1) {
+                                                        Log.i("OcrTranslate", "  figures across a column, read upright: " + str3 + " -> " + m20384e + " (" + MathKt.roundToInt(((Number) pair.getSecond()).floatValue() * 100.0f) + ")");
+                                                    }
+                                                }
+                                            } catch (Throwable th) {
+                                                createBitmap.recycle();
+                                                throw th;
+                                            }
+                                        }
+                                    }
+                                } catch (CancellationException e) {
+                                    throw e;
+                                }
+                            } catch (Exception | OutOfMemoryError unused2) {
+                            }
+                            i = i2;
+                            list3 = list;
+                        }
+                    }
+                }
+            }
+            list = list3;
+            i = i2;
+            list3 = list;
+        }
+        return strArr;
+    }
+}
