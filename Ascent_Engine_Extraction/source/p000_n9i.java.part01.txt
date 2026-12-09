@@ -1,0 +1,449 @@
+package p000;
+
+import android.app.ActivityManager;
+import android.content.ComponentCallbacks2;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.os.Process;
+import android.os.SystemClock;
+import android.util.Log;
+import com.applovin.sdk.AppLovinMediationProvider;
+import com.p020rm.browser.ocr.RecogniserShortOfMemory;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import kotlin.Pair;
+import kotlin.Result;
+import kotlin.ResultKt;
+import kotlin.TuplesKt;
+import kotlin.concurrent.ThreadsKt;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.p034io.FilesKt__FileReadWriteKt;
+import kotlin.text.StringsKt__StringsJVMKt;
+import kotlin.text.StringsKt__StringsKt;
+import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+
+/* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* loaded from: /home/runner/work/dex/dex/analysis-out/dex/classes4.dex */
+public final class n9i implements ComponentCallbacks2 {
+
+    /* renamed from: k */
+    public static final j9i f62563k = new j9i();
+
+    /* renamed from: l */
+    public static volatile boolean f62564l;
+
+    /* renamed from: m */
+    public static volatile n9i f62565m;
+
+    /* renamed from: c */
+    public final Context f62566c;
+
+    /* renamed from: d */
+    public final u9i f62567d;
+
+    /* renamed from: e */
+    public final ArrayList f62568e;
+
+    /* renamed from: f */
+    public boolean f62569f;
+
+    /* renamed from: g */
+    public final HashMap f62570g;
+
+    /* renamed from: h */
+    public final iob f62571h;
+
+    /* renamed from: i */
+    public long f62572i;
+
+    /* renamed from: j */
+    public volatile long f62573j;
+
+    public n9i(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        this.f62566c = applicationContext;
+        u9i u9iVar = new u9i();
+        Context applicationContext2 = applicationContext.getApplicationContext();
+        u9iVar.f88301a = applicationContext2;
+        u9iVar.f88302b = new File(applicationContext2.getFilesDir(), "ocr-models");
+        u9iVar.f88303c = new HashSet();
+        u9iVar.f88304d = new HashMap();
+        u9iVar.f88305e = new HashSet();
+        u9iVar.f88306f = new HashMap();
+        p9i p9iVar = new p9i();
+        p9iVar.f71403c = u9iVar;
+        new Thread(p9iVar, "ascent-ocr-tidy").start();
+        this.f62567d = u9iVar;
+        this.f62568e = new ArrayList();
+        this.f62570g = new HashMap();
+        c9i c9iVar = new c9i();
+        c9iVar.f8655c = this;
+        this.f62571h = new iob(180000L, c9iVar);
+        applicationContext.registerComponentCallbacks(this);
+    }
+
+    /* renamed from: a */
+    public static String m30520a(String str) {
+        List split$default;
+        Object obj;
+        String substringAfter$default;
+        boolean startsWith$default;
+        split$default = StringsKt__StringsKt.split$default(a5p.f436s, new char[]{AbstractJsonLexerKt.COMMA}, false, 0, 6, (Object) null);
+        Iterator it = split$default.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                obj = null;
+                break;
+            }
+            obj = it.next();
+            startsWith$default = StringsKt__StringsJVMKt.startsWith$default((String) obj, str.concat("="), false, 2, null);
+            if (startsWith$default) {
+                break;
+            }
+        }
+        String str2 = (String) obj;
+        if (str2 == null) {
+            return null;
+        }
+        substringAfter$default = StringsKt__StringsKt.substringAfter$default(str2, '=', (String) null, 2, (Object) null);
+        return substringAfter$default;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:130:0x0083 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:132:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0088  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0091  */
+    /* renamed from: b */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final b2k m30522b(rkh rkhVar, boolean z, z3l z3lVar) {
+        o9i o9iVar;
+        Pair pair;
+        Iterator it;
+        Object obj;
+        k9i k9iVar;
+        z8i z8iVar;
+        b2k b2kVar;
+        String readText$default;
+        f2k f2kVar;
+        Object obj2;
+        String readText$default2;
+        if (this.f62569f || (o9iVar = (o9i) a9i.f1686c.get(rkhVar)) == null) {
+            return null;
+        }
+        z8i z8iVar2 = o9iVar.f65439a;
+        String m30520a = m30520a("quick");
+        boolean areEqual = m30520a != null ? Intrinsics.areEqual(m30520a, "1") : z && z3lVar != z3l.f119551g;
+        u9i u9iVar = this.f62567d;
+        if (areEqual && rkhVar == rkh.f77875e) {
+            o9i o9iVar2 = a9i.f1685b;
+            File m36501b = u9iVar.m36501b(o9iVar2.f65439a);
+            File m36501b2 = u9iVar.m36501b(o9iVar2.f65440b);
+            if (m36501b != null && m36501b2 != null) {
+                pair = TuplesKt.m27355to(m36501b, m36501b2);
+                String str = "";
+                String m33563r = pxh.m33563r(z8iVar2.f120123a, pair != null ? "" : "+quick", a5p.f436s);
+                ArrayList arrayList = this.f62568e;
+                it = arrayList.iterator();
+                while (true) {
+                    if (it.hasNext()) {
+                        obj = null;
+                        break;
+                    }
+                    obj = it.next();
+                    if (Intrinsics.areEqual(((k9i) obj).f47038b, m33563r)) {
+                        break;
+                    }
+                }
+                k9iVar = (k9i) obj;
+                if (k9iVar == null) {
+                    arrayList.remove(k9iVar);
+                    arrayList.add(k9iVar);
+                    return k9iVar.f47039c;
+                }
+                HashMap hashMap = this.f62570g;
+                l9i l9iVar = (l9i) hashMap.get(m33563r);
+                if (l9iVar != null) {
+                    z8iVar = z8iVar2;
+                    b2kVar = null;
+                    if (SystemClock.elapsedRealtime() < l9iVar.f56689a) {
+                        return null;
+                    }
+                } else {
+                    z8iVar = z8iVar2;
+                    b2kVar = null;
+                }
+                ArrayList arrayList2 = new ArrayList();
+                Iterator it2 = arrayList.iterator();
+                while (it2.hasNext()) {
+                    Object next = it2.next();
+                    if (((k9i) next).f47037a == rkhVar) {
+                        arrayList2.add(next);
+                    }
+                }
+                Iterator it3 = arrayList2.iterator();
+                while (it3.hasNext()) {
+                    k9i k9iVar2 = (k9i) it3.next();
+                    arrayList.remove(k9iVar2);
+                    try {
+                        k9iVar2.f47039c.close();
+                    } catch (Throwable unused) {
+                    }
+                }
+                while (arrayList.size() >= 2) {
+                    k9i k9iVar3 = (k9i) arrayList.remove(0);
+                    Log.i("AscentOcrPaddle", k9iVar3.f47037a + ": let go (another script)");
+                    try {
+                        k9iVar3.f47039c.close();
+                    } catch (Throwable unused2) {
+                    }
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                try {
+                    File m36504e = u9iVar.m36504e(a9i.f1684a);
+                    File m36504e2 = u9iVar.m36504e(z8iVar);
+                    readText$default = FilesKt__FileReadWriteKt.readText$default(u9iVar.m36504e(o9iVar.f65440b), null, 1, null);
+                    ArrayList m35684a = t1k.m35684a(readText$default);
+                    boolean z2 = o9iVar.f65441c;
+                    String m30520a2 = m30520a("threads");
+                    int parseInt = m30520a2 != null ? Integer.parseInt(m30520a2) : zkj.m46817b(this.f62566c);
+                    i2k m30529j = m30529j();
+                    if (pair != null) {
+                        File file = (File) pair.component1();
+                        try {
+                            readText$default2 = FilesKt__FileReadWriteKt.readText$default((File) pair.component2(), null, 1, null);
+                            ArrayList m35684a2 = t1k.m35684a(readText$default2);
+                            String m30520a3 = m30520a("sure");
+                            float parseFloat = m30520a3 != null ? Float.parseFloat(m30520a3) : 0.97f;
+                            f2k f2kVar2 = new f2k();
+                            f2kVar2.f28156a = file;
+                            f2kVar2.f28157b = m35684a2;
+                            f2kVar2.f28158c = parseFloat;
+                            obj2 = f2kVar2;
+                        } catch (Throwable th) {
+                            obj2 = ResultKt.createFailure(th);
+                        }
+                        boolean m47857isFailureimpl = Result.m47857isFailureimpl(obj2);
+                        Object obj3 = obj2;
+                        if (m47857isFailureimpl) {
+                            obj3 = b2kVar;
+                        }
+                        f2kVar = (f2k) obj3;
+                    } else {
+                        f2kVar = b2kVar;
+                    }
+                    b2k b2kVar2 = new b2k(m36504e, m36504e2, m35684a, z2, parseInt, m30529j, f2kVar);
+                    k9i k9iVar4 = new k9i();
+                    k9iVar4.f47037a = rkhVar;
+                    k9iVar4.f47038b = m33563r;
+                    k9iVar4.f47039c = b2kVar2;
+                    arrayList.add(k9iVar4);
+                    hashMap.remove(m33563r);
+                    long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+                    String str2 = pair == null ? "" : ", with the small recogniser first";
+                    String str3 = a5p.f436s;
+                    if (str3.length() != 0) {
+                        str = " (" + str3 + ")";
+                    }
+                    Log.i("AscentOcrPaddle", rkhVar + ": loaded in " + elapsedRealtime2 + " ms" + str2 + ((Object) str));
+                    return b2kVar2;
+                } catch (Exception e) {
+                    l9i l9iVar2 = (l9i) hashMap.get(m33563r);
+                    long min = l9iVar2 != null ? Math.min(l9iVar2.f56690b * 2, 600000L) : 30000L;
+                    long elapsedRealtime3 = SystemClock.elapsedRealtime() + min;
+                    l9i l9iVar3 = new l9i();
+                    l9iVar3.f56689a = elapsedRealtime3;
+                    l9iVar3.f56690b = min;
+                    hashMap.put(m33563r, l9iVar3);
+                    Log.w("AscentOcrPaddle", rkhVar + ": could not be loaded (" + e + "); tried again in " + (min / 1000) + " s");
+                    Iterator it4 = arrayList.iterator();
+                    while (it4.hasNext()) {
+                        try {
+                            ((k9i) it4.next()).f47039c.close();
+                        } catch (Throwable unused3) {
+                        }
+                    }
+                    arrayList.clear();
+                    return b2kVar;
+                } catch (LinkageError e2) {
+                    u3a.m36332A("no recogniser runtime in this build: ", e2.getMessage(), "AscentOcrPaddle");
+                    this.f62569f = true;
+                    return b2kVar;
+                }
+            }
+        }
+        pair = null;
+        String str4 = "";
+        String m33563r2 = pxh.m33563r(z8iVar2.f120123a, pair != null ? "" : "+quick", a5p.f436s);
+        ArrayList arrayList3 = this.f62568e;
+        it = arrayList3.iterator();
+        while (true) {
+            if (it.hasNext()) {
+            }
+        }
+        k9iVar = (k9i) obj;
+        if (k9iVar == null) {
+        }
+    }
+
+    /* renamed from: d */
+    public final synchronized List m30523d(Bitmap bitmap, rkh rkhVar, boolean z, z3l z3lVar) {
+        f9i f9iVar;
+        AtomicInteger atomicInteger = r4l.f76729a;
+        f9iVar = new f9i();
+        f9iVar.f28618c = this;
+        f9iVar.f28619d = bitmap;
+        f9iVar.f28620e = rkhVar;
+        f9iVar.f28621f = z;
+        f9iVar.f28622g = z3lVar;
+        return (List) r4l.m34341a(f9iVar);
+    }
+
+    /* renamed from: e */
+    public final synchronized List m30524e(Bitmap bitmap, rkh rkhVar, ArrayList arrayList) {
+        e9i e9iVar;
+        AtomicInteger atomicInteger = r4l.f76729a;
+        e9iVar = new e9i();
+        e9iVar.f25872c = this;
+        e9iVar.f25873d = rkhVar;
+        e9iVar.f25874e = arrayList;
+        e9iVar.f25875f = bitmap;
+        return (List) r4l.m34341a(e9iVar);
+    }
+
+    /* renamed from: f */
+    public final void m30525f() {
+        this.f62573j = SystemClock.elapsedRealtime();
+        this.f62571h.m25607a();
+    }
+
+    /* renamed from: g */
+    public final synchronized List m30526g(Bitmap bitmap, rkh rkhVar, boolean z, z3l z3lVar, ArrayList arrayList) {
+        g9i g9iVar;
+        AtomicInteger atomicInteger = r4l.f76729a;
+        g9iVar = new g9i();
+        g9iVar.f31642c = this;
+        g9iVar.f31643d = rkhVar;
+        g9iVar.f31644e = z;
+        g9iVar.f31645f = z3lVar;
+        g9iVar.f31646g = bitmap;
+        g9iVar.f31647h = arrayList;
+        return (List) r4l.m34341a(g9iVar);
+    }
+
+    /* renamed from: h */
+    public final synchronized void m30527h(String str) {
+        Iterator it = this.f62568e.iterator();
+        while (it.hasNext()) {
+            k9i k9iVar = (k9i) it.next();
+            Log.i("AscentOcrPaddle", k9iVar.f47037a + ": let go (" + str + ")");
+            try {
+                k9iVar.f47039c.close();
+            } catch (Throwable unused) {
+            }
+        }
+        this.f62568e.clear();
+    }
+
+    /* renamed from: i */
+    public final void m30528i(String str) {
+        b9i b9iVar = new b9i((byte) 1);
+        b9iVar.f5904d = this;
+        b9iVar.f5905e = str;
+        ThreadsKt.thread$default(false, true, null, "ocr-let-go", 0, b9iVar, 21, null);
+    }
+
+    /* renamed from: j */
+    public final i2k m30529j() {
+        ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+        Context context = this.f62566c;
+        Object systemService = context.getSystemService("activity");
+        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
+        if (activityManager != null) {
+            activityManager.getMemoryInfo(memoryInfo);
+        }
+        boolean z = false;
+        boolean z2 = !Process.is64Bit() || memoryInfo.totalMem < 5368709120L;
+        String m30520a = m30520a(AppLovinMediationProvider.MAX);
+        int parseInt = m30520a != null ? Integer.parseInt(m30520a) : z2 ? 700000 : 2000000;
+        String m30520a2 = m30520a("block");
+        if (m30520a2 != null) {
+            z = Intrinsics.areEqual(m30520a2, "1");
+        } else if (!z2) {
+            z = true;
+        }
+        String m30520a3 = m30520a("spin");
+        boolean areEqual = m30520a3 != null ? Intrinsics.areEqual(m30520a3, "1") : true;
+        String m30520a4 = m30520a("lines");
+        int parseInt2 = m30520a4 != null ? Integer.parseInt(m30520a4) : zkj.m46817b(context);
+        d9i d9iVar = new d9i();
+        i2k i2kVar = new i2k();
+        i2kVar.f36824a = parseInt;
+        i2kVar.f36825b = z;
+        i2kVar.f36826c = areEqual;
+        i2kVar.f36827d = parseInt2;
+        i2kVar.f36828e = d9iVar;
+        return i2kVar;
+    }
+
+    /* renamed from: k */
+    public final RecogniserShortOfMemory m30530k(rkh rkhVar, Throwable th) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        List list = RecogniserShortOfMemory.f20025c;
+        long j = this.f62572i;
+        if (j <= 0 || elapsedRealtime - j >= 60000) {
+            this.f62572i = elapsedRealtime;
+            Log.w("AscentOcrPaddle", rkhVar + ": no memory for the picture (" + th + "); what is held let go, read again later");
+            m30527h("memory");
+            try {
+                Runtime.getRuntime().gc();
+            } catch (Throwable unused) {
+            }
+        }
+        return new RecogniserShortOfMemory("the " + rkhVar + " text recogniser had no memory for the picture; read again later", th);
+    }
+
+    /* renamed from: l */
+    public final synchronized m9i m30531l(rkh rkhVar) {
+        boolean z;
+        if (!this.f62569f && a9i.f1686c.containsKey(rkhVar)) {
+            if (this.f62567d.m36506g(rkhVar)) {
+                return m9i.f59622c;
+            }
+            this.f62567d.m36503d(rkhVar);
+            u9i u9iVar = this.f62567d;
+            synchronized (u9iVar) {
+                t9i t9iVar = (t9i) u9iVar.f88304d.get(rkhVar);
+                z = (t9iVar != null ? t9iVar.f85401a : 0) >= 3;
+            }
+            return z ? m9i.f59624e : m9i.f59623d;
+        }
+        return m9i.f59625f;
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onLowMemory() {
+        m30528i("memory");
+    }
+
+    @Override // android.content.ComponentCallbacks2
+    public final void onTrimMemory(int i) {
+        if (i >= 40 || i == 15 || (i == 10 && SystemClock.elapsedRealtime() - this.f62573j > 30000)) {
+            m30528i("memory");
+        }
+    }
+}
