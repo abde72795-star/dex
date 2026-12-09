@@ -5,8 +5,7 @@ on:
       - ".github/workflows/analyze-ascent.yml"
   workflow_dispatch:
 permissions:
-  contents: read
-  actions: write
+  contents: write
 jobs:
   extract-and-decompile:
     runs-on: ubuntu-latest
@@ -103,10 +102,24 @@ jobs:
               strings -a "$f" | grep -Ei 'ocr|paddle|lama|opencv|inpaint|mask|paint|plan|text|detect|rotate|angle|onnx|model|erase|fill|background|telea|ns' | head -n 20000 || true
             } > "$out"
           done < <(find analysis-out/native -type f -name '*.so' -print0)
-      - name: Upload forensic package
-        uses: actions/upload-artifact@v4
-        with:
-          name: ascent-v1.0.30-forensic-extraction
-          path: analysis-out/
-          if-no-files-found: error
-          retention-days: 7
+      - name: Package forensic results
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -czf ascent-v1.0.30-forensic-extraction.tar.gz analysis-out
+          ls -lh ascent-v1.0.30-forensic-extraction.tar.gz
+          sha256sum ascent-v1.0.30-forensic-extraction.tar.gz > ascent-v1.0.30-forensic-extraction.tar.gz.sha256
+      - name: Publish forensic package as a GitHub Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="ascent-forensic-${GITHUB_RUN_ID}"
+          gh release create "$tag" \
+            ascent-v1.0.30-forensic-extraction.tar.gz \
+            ascent-v1.0.30-forensic-extraction.tar.gz.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Ascent v1.0.30 forensic extraction ($GITHUB_RUN_ID)" \
+            --notes "Automated APK extraction package. Original APK SHA-256: 3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1. Includes JADX output, JADX diagnostics, Apktool decode, DEX files, native libraries, native symbol/string indexes, and asset inventory."
