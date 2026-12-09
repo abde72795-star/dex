@@ -69,6 +69,25 @@ jobs:
           cp -a work/analysis-out/native-analysis focused/ 2>/dev/null || true
           tar -czf ascent-v1.0.30-focused-analysis.tar.gz focused
           sha256sum ascent-v1.0.30-focused-analysis.tar.gz > ascent-v1.0.30-focused-analysis.tar.gz.sha256
+      - name: Commit readable source report for code review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p Ascent_Engine_Extraction
+          cp ASCENT-ALGORITHM-REPORT.md "Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md"
+          size=$(wc -c < "Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md")
+          echo "Report size: $size bytes"
+          if [ "$size" -le 900000 ]; then
+            content=$(base64 -w0 "Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md")
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md" \
+              -f message="Publish Ascent algorithm source evidence report" \
+              -f content="$content" \
+              -f branch=main
+          else
+            echo "Report exceeds GitHub Contents API size limit; keeping it in the focused release asset."
+          fi
       - name: Publish focused analysis report
         env:
           GH_TOKEN: ${{ github.token }}
