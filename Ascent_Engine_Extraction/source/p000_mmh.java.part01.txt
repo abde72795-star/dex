@@ -1,0 +1,249 @@
+package p000;
+
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.CollectionsKt__IterablesKt;
+import kotlin.collections.CollectionsKt__MutableCollectionsKt;
+import kotlin.collections.MapsKt;
+import kotlin.comparisons.ComparisonsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.Ref;
+import kotlin.ranges.IntRange;
+import kotlinx.coroutines.CoroutineScope;
+
+/* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* loaded from: /home/runner/work/dex/dex/analysis-out/dex/classes4.dex */
+public final class mmh extends SuspendLambda implements Function2 {
+
+    /* renamed from: r */
+    public final /* synthetic */ woh f60621r;
+
+    /* renamed from: s */
+    public final /* synthetic */ Ref.ObjectRef f60622s;
+
+    /* renamed from: t */
+    public final /* synthetic */ Bitmap f60623t;
+
+    /* renamed from: u */
+    public final /* synthetic */ List f60624u;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mmh(woh wohVar, Ref.ObjectRef objectRef, Bitmap bitmap, List list, Continuation continuation) {
+        super(2, continuation);
+        this.f60621r = wohVar;
+        this.f60622s = objectRef;
+        this.f60623t = bitmap;
+        this.f60624u = list;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new mmh(this.f60621r, this.f60622s, this.f60623t, this.f60624u, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((mmh) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0100 A[LOOP:2: B:22:0x00fe->B:23:0x0100, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0114  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x011e  */
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        int collectionSizeOrDefault;
+        int[] iArr;
+        int size;
+        int i;
+        int size2;
+        long uptimeMillis;
+        StringBuilder sb;
+        IntrinsicsKt.m27512b();
+        ResultKt.throwOnFailure(obj);
+        List list = (List) this.f60622s.element;
+        koh kohVar = woh.f94964A1;
+        woh wohVar = this.f60621r;
+        wohVar.getClass();
+        List list2 = list;
+        collectionSizeOrDefault = CollectionsKt__IterablesKt.collectionSizeOrDefault(list2, 10);
+        ArrayList arrayList = new ArrayList(collectionSizeOrDefault);
+        Iterator it = list2.iterator();
+        while (it.hasNext()) {
+            Rect rect = ((yjh) it.next()).f117930b;
+            arrayList.add(new int[]{rect.left, rect.top, rect.right, rect.bottom});
+        }
+        int size3 = list.size();
+        boolean[] zArr = new boolean[size3];
+        for (int i2 = 0; i2 < size3; i2++) {
+            zArr[i2] = ((yjh) list.get(i2)).f117937i;
+        }
+        boolean z = wohVar.f95061j == rkh.f77877g;
+        if (list.size() > 1 && q4l.m33717b(zArr, list.size(), z)) {
+            long uptimeMillis2 = SystemClock.uptimeMillis();
+            Bitmap bitmap = this.f60623t;
+            List list3 = this.f60624u;
+            if (list3 == null) {
+                try {
+                    list3 = CollectionsKt.listOf(new int[]{0, bitmap.getHeight()});
+                } catch (IllegalArgumentException unused) {
+                    uptimeMillis = SystemClock.uptimeMillis() - uptimeMillis2;
+                    sb = new StringBuilder("reading order: panels looked for in ");
+                    sb.append(uptimeMillis);
+                    sb.append(" ms");
+                    Log.i("OcrTranslate", sb.toString());
+                    iArr = null;
+                    size = list.size();
+                    int[] iArr2 = new int[size];
+                    while (i < size) {
+                    }
+                    size2 = arrayList.size();
+                    char c = 2;
+                    if (size2 < 2) {
+                    }
+                } catch (IllegalStateException unused2) {
+                    uptimeMillis = SystemClock.uptimeMillis() - uptimeMillis2;
+                    sb = new StringBuilder("reading order: panels looked for in ");
+                    sb.append(uptimeMillis);
+                    sb.append(" ms");
+                    Log.i("OcrTranslate", sb.toString());
+                    iArr = null;
+                    size = list.size();
+                    int[] iArr22 = new int[size];
+                    while (i < size) {
+                    }
+                    size2 = arrayList.size();
+                    char c2 = 2;
+                    if (size2 < 2) {
+                    }
+                } catch (OutOfMemoryError unused3) {
+                    uptimeMillis = SystemClock.uptimeMillis() - uptimeMillis2;
+                    sb = new StringBuilder("reading order: panels looked for in ");
+                    sb.append(uptimeMillis);
+                    sb.append(" ms");
+                    Log.i("OcrTranslate", sb.toString());
+                    iArr = null;
+                    size = list.size();
+                    int[] iArr222 = new int[size];
+                    while (i < size) {
+                    }
+                    size2 = arrayList.size();
+                    char c22 = 2;
+                    if (size2 < 2) {
+                    }
+                } catch (Throwable th) {
+                    Log.i("OcrTranslate", "reading order: panels looked for in " + (SystemClock.uptimeMillis() - uptimeMillis2) + " ms");
+                    throw th;
+                }
+            }
+            iArr = woh.m38294Y0(arrayList, bitmap, list3);
+            Log.i("OcrTranslate", "reading order: panels looked for in " + (SystemClock.uptimeMillis() - uptimeMillis2) + " ms");
+            size = list.size();
+            int[] iArr2222 = new int[size];
+            for (i = 0; i < size; i++) {
+                iArr2222[i] = ((yjh) list.get(i)).f117936h;
+            }
+            size2 = arrayList.size();
+            char c222 = 2;
+            if (size2 < 2) {
+                return CollectionsKt.toList(CollectionsKt.getIndices(arrayList));
+            }
+            if (q4l.m33717b(zArr, size2, z)) {
+                if (iArr == null || iArr.length < size2) {
+                    return q4l.m33716a(CollectionsKt.toList(CollectionsKt.getIndices(arrayList)), arrayList);
+                }
+                IntRange indices = CollectionsKt.getIndices(arrayList);
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                for (Integer num : indices) {
+                    Integer valueOf = Integer.valueOf(iArr[num.intValue()]);
+                    Object obj2 = linkedHashMap.get(valueOf);
+                    if (obj2 == null) {
+                        obj2 = new ArrayList();
+                        linkedHashMap.put(valueOf, obj2);
+                    }
+                    ((List) obj2).add(num);
+                }
+                Collection values = MapsKt.m27468l(linkedHashMap).values();
+                ArrayList arrayList2 = new ArrayList();
+                Iterator it2 = values.iterator();
+                while (it2.hasNext()) {
+                    CollectionsKt__MutableCollectionsKt.addAll(arrayList2, q4l.m33716a((List) it2.next(), arrayList));
+                }
+                return arrayList2;
+            }
+            IntRange indices2 = CollectionsKt.getIndices(arrayList);
+            o4l o4lVar = new o4l((byte) 2);
+            o4lVar.f65042d = arrayList;
+            int i3 = 3;
+            o4l o4lVar2 = new o4l((byte) 3);
+            o4lVar2.f65042d = arrayList;
+            List sortedWith = CollectionsKt.sortedWith(indices2, ComparisonsKt.m27504a(o4lVar, o4lVar2));
+            ArrayList arrayList3 = new ArrayList();
+            Iterator it3 = sortedWith.iterator();
+            while (it3.hasNext()) {
+                int intValue = ((Number) it3.next()).intValue();
+                int[] iArr3 = (int[]) arrayList.get(intValue);
+                List list4 = null;
+                for (List list5 : arrayList3.subList(Math.max(0, arrayList3.size() - i3), arrayList3.size())) {
+                    int[] iArr4 = (int[]) arrayList.get(((Number) list5.get(0)).intValue());
+                    int i4 = iArr3[i3] - iArr3[1];
+                    int i5 = iArr4[i3] - iArr4[1];
+                    char c3 = c222;
+                    int max = Math.max(1, Math.min(i4, i5));
+                    int max2 = Math.max(i4, i5);
+                    int i6 = i3;
+                    if ((Math.min(iArr3[i3], iArr4[i6]) - Math.max(iArr3[1], iArr4[1])) * 2 < max || max2 > max * 3) {
+                        c222 = c3;
+                        i3 = i6;
+                    } else {
+                        c222 = c3;
+                        i3 = i6;
+                        list4 = list5;
+                    }
+                }
+                char c4 = c222;
+                int i7 = i3;
+                if (list4 == null) {
+                    arrayList3.add(CollectionsKt.m27405H(Integer.valueOf(intValue)));
+                } else {
+                    list4.add(Integer.valueOf(intValue));
+                }
+                c222 = c4;
+                i3 = i7;
+            }
+            ArrayList arrayList4 = new ArrayList();
+            Iterator it4 = arrayList3.iterator();
+            while (it4.hasNext()) {
+                List list6 = (List) it4.next();
+                p4l p4lVar = new p4l((byte) 1);
+                p4lVar.f70691d = arrayList;
+                CollectionsKt__MutableCollectionsKt.addAll(arrayList4, CollectionsKt.sortedWith(list6, p4lVar));
+            }
+            return arrayList4;
+        }
+        iArr = null;
+        size = list.size();
+        int[] iArr22222 = new int[size];
+        while (i < size) {
+        }
+        size2 = arrayList.size();
+        char c2222 = 2;
+        if (size2 < 2) {
+        }
+    }
+}
