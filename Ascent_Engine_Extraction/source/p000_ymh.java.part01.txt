@@ -1,0 +1,494 @@
+package p000;
+
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Rect;
+import android.util.Log;
+import com.unity3d.services.UnityAdsConstants;
+import com.vungle.ads.internal.protos.Sdk;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.ArraysKt;
+import kotlin.collections.IntIterator;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlin.math.MathKt;
+import kotlin.ranges.RangesKt;
+import kotlin.text.StringsKt;
+import kotlin.text.StringsKt__StringsJVMKt;
+import kotlinx.coroutines.CoroutineScope;
+import me.zhanghai.android.libarchive.Archive;
+
+/* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* loaded from: /home/runner/work/dex/dex/analysis-out/dex/classes4.dex */
+public final class ymh extends SuspendLambda implements Function2 {
+
+    /* renamed from: r */
+    public final /* synthetic */ byte f118205r;
+
+    /* renamed from: s */
+    public final /* synthetic */ Object f118206s;
+
+    /* renamed from: t */
+    public final /* synthetic */ Object f118207t;
+
+    /* renamed from: u */
+    public final /* synthetic */ Object f118208u;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ymh(Object obj, Object obj2, Object obj3, Continuation continuation, byte b) {
+        super(2, continuation);
+        this.f118205r = b;
+        this.f118206s = obj;
+        this.f118207t = obj2;
+        this.f118208u = obj3;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        byte b = this.f118205r;
+        Object obj2 = this.f118208u;
+        Object obj3 = this.f118207t;
+        Object obj4 = this.f118206s;
+        switch (b) {
+            case 0:
+                return new ymh((woh) obj4, (String) obj3, (byte[]) obj2, continuation, (byte) 0);
+            case 1:
+                return new ymh((woh) obj4, (Bitmap) obj3, (List) obj2, continuation, (byte) 1);
+            default:
+                return new ymh((ggi) obj4, (Bitmap) obj3, (Bitmap) obj2, continuation, (byte) 2);
+        }
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        CoroutineScope coroutineScope = (CoroutineScope) obj;
+        Continuation continuation = (Continuation) obj2;
+        switch (this.f118205r) {
+        }
+        return ((ymh) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0385, code lost:
+    
+        if (r3 <= (r17 * 0.3f)) goto L149;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x017c A[LOOP:1: B:34:0x017a->B:35:0x017c, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x033b  */
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Iterator it;
+        List list;
+        int i;
+        ArrayList arrayList;
+        Bitmap bitmap;
+        Rect rect;
+        int height;
+        String str;
+        woh wohVar;
+        boolean z;
+        Rect rect2;
+        String str2;
+        float f;
+        int i2;
+        int i3;
+        int i4;
+        pkh pkhVar;
+        int i5;
+        int[] iArr;
+        int i6;
+        int i7;
+        int i8;
+        zid zidVar;
+        boolean startsWith$default;
+        boolean startsWith$default2;
+        boolean startsWith$default3;
+        boolean startsWith$default4;
+        boolean startsWith$default5;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        byte b = this.f118205r;
+        Object obj2 = this.f118208u;
+        Object obj3 = this.f118207t;
+        Object obj4 = this.f118206s;
+        IntrinsicsKt.m27512b();
+        switch (b) {
+            case 0:
+                ResultKt.throwOnFailure(obj);
+                koh kohVar = woh.f94964A1;
+                ((woh) obj4).m38368L().m4112b((String) obj3, (byte[]) obj2);
+                return Unit.INSTANCE;
+            case 1:
+                ResultKt.throwOnFailure(obj);
+                woh wohVar2 = (woh) obj4;
+                Bitmap bitmap2 = (Bitmap) obj3;
+                List list2 = (List) obj2;
+                koh kohVar2 = woh.f94964A1;
+                Iterator it2 = list2.iterator();
+                int i13 = 0;
+                int i14 = 0;
+                int i15 = 0;
+                ArrayList arrayList2 = null;
+                while (it2.hasNext()) {
+                    int i16 = i15 + 1;
+                    pkh pkhVar2 = (pkh) it2.next();
+                    xxr xxrVar = pkhVar2.f72047d;
+                    String str3 = pkhVar2.f72044a;
+                    if (xxrVar != null || (height = (rect = pkhVar2.f72045b).height()) < 8 || height > rect.width() * 2) {
+                        it = it2;
+                    } else {
+                        float f2 = height;
+                        int roundToInt = MathKt.roundToInt(0.7f * f2);
+                        int roundToInt2 = MathKt.roundToInt(0.4f * f2);
+                        int max = Math.max(i13, rect.left - roundToInt);
+                        int i17 = rect.top - roundToInt2;
+                        int i18 = rect.bottom + roundToInt2;
+                        it = it2;
+                        if (rect.left - max >= 2 && i17 >= 0 && i18 <= bitmap2.getHeight() && rect.left <= bitmap2.getWidth()) {
+                            int i19 = rect.left - max;
+                            int i20 = i18 - i17;
+                            int i21 = i19 * i20;
+                            pkh pkhVar3 = pkhVar2;
+                            int[] iArr2 = new int[i21];
+                            if (i19 <= 0 || i20 <= 0) {
+                                str = "OcrTranslate";
+                                wohVar = wohVar2;
+                                list = list2;
+                                z = true;
+                                rect2 = rect;
+                                str2 = str3;
+                                f = f2;
+                                i2 = max;
+                                i = i14;
+                                i3 = i19;
+                                i4 = i20;
+                                pkhVar = pkhVar3;
+                                i5 = roundToInt2;
+                                arrayList = arrayList2;
+                            } else {
+                                int max2 = Math.max(1, Archive.FORMAT_ISO9660 / i19);
+                                if (max2 >= i20) {
+                                    i2 = max;
+                                    f = f2;
+                                    i5 = roundToInt2;
+                                    arrayList = arrayList2;
+                                    list = list2;
+                                    rect2 = rect;
+                                    i3 = i19;
+                                    i = i14;
+                                    bitmap2.getPixels(iArr2, 0, i3, i2, i17, i19, i20);
+                                    wohVar = wohVar2;
+                                    str2 = str3;
+                                    i4 = i20;
+                                    str = "OcrTranslate";
+                                    pkhVar = pkhVar3;
+                                    z = true;
+                                } else {
+                                    f = f2;
+                                    String str4 = str3;
+                                    i2 = max;
+                                    boolean z2 = true;
+                                    int[] iArr3 = iArr2;
+                                    int i22 = i20;
+                                    i5 = roundToInt2;
+                                    arrayList = arrayList2;
+                                    String str5 = "OcrTranslate";
+                                    list = list2;
+                                    rect2 = rect;
+                                    i3 = i19;
+                                    i = i14;
+                                    int[] iArr4 = new int[i3 * max2];
+                                    int i23 = 0;
+                                    while (i23 < i22) {
+                                        int min = Math.min(max2, i22 - i23);
+                                        int[] iArr5 = iArr3;
+                                        int i24 = i22;
+                                        int[] iArr6 = iArr4;
+                                        int i25 = max2;
+                                        pkh pkhVar4 = pkhVar3;
+                                        int i26 = i23;
+                                        bitmap2.getPixels(iArr6, 0, i3, i2, i17 + i23, i3, min);
+                                        System.arraycopy(iArr6, 0, iArr5, i26 * i3, i3 * min);
+                                        int i27 = i26 + min;
+                                        z2 = true;
+                                        pkhVar3 = pkhVar4;
+                                        iArr4 = iArr6;
+                                        i22 = i24;
+                                        wohVar2 = wohVar2;
+                                        str4 = str4;
+                                        max2 = i25;
+                                        i23 = i27;
+                                        iArr3 = iArr5;
+                                        str5 = str5;
+                                    }
+                                    wohVar = wohVar2;
+                                    i4 = i22;
+                                    str2 = str4;
+                                    z = z2;
+                                    str = str5;
+                                    pkhVar = pkhVar3;
+                                    iArr = iArr3;
+                                    int[] iArr7 = new int[i21];
+                                    for (i6 = 0; i6 < i21; i6++) {
+                                        int i28 = iArr[i6];
+                                        iArr7[i6] = ((Color.blue(i28) * Sdk.SDKError.Reason.ASSET_WRITE_ERROR_VALUE) + ((Color.green(i28) * 587) + (Color.red(i28) * 299))) / 1000;
+                                    }
+                                    int i29 = i4 - i5;
+                                    i7 = i29 - i5;
+                                    if (i7 >= 8 || i3 < 2 || i5 < 0) {
+                                        bitmap = bitmap2;
+                                    } else {
+                                        int i30 = i3 * i7;
+                                        int[] iArr8 = new int[i30];
+                                        for (int i31 = 0; i31 < i30; i31++) {
+                                            iArr8[i31] = iArr7[(i31 % i3) + (((i31 / i3) + i5) * i3)];
+                                        }
+                                        ArraysKt.sort(iArr8);
+                                        int i32 = iArr8[i30 / 2];
+                                        boolean z3 = i32 >= 128 ? z : false;
+                                        boolean[] zArr = new boolean[i3];
+                                        int i33 = 0;
+                                        while (i33 < i3) {
+                                            Bitmap bitmap3 = bitmap2;
+                                            int i34 = i5;
+                                            int i35 = 0;
+                                            while (i34 < i29) {
+                                                int i36 = i34;
+                                                if (ajd.m815a(i32, iArr7[(i34 * i3) + i33], z3)) {
+                                                    i35++;
+                                                }
+                                                i34 = i36 + 1;
+                                            }
+                                            zArr[i33] = ((float) i35) >= ((float) i7) * 0.6f;
+                                            i33++;
+                                            bitmap2 = bitmap3;
+                                        }
+                                        bitmap = bitmap2;
+                                        int i37 = i3 - 1;
+                                        int i38 = i37;
+                                        while (true) {
+                                            if (i38 >= 0) {
+                                                if (zArr[i38]) {
+                                                    int i39 = i38;
+                                                    while (i39 > 0 && zArr[i39 - 1]) {
+                                                        i39--;
+                                                    }
+                                                    int i40 = i38 - i39;
+                                                    float f3 = i7;
+                                                    if (i40 + 1 <= 0.35f * f3) {
+                                                        int max3 = Math.max(1, MathKt.roundToInt(0.2f * f3));
+                                                        int i41 = i39 - max3;
+                                                        int max4 = Math.max(0, i41);
+                                                        while (true) {
+                                                            if (max4 < i39) {
+                                                                int i42 = max4;
+                                                                Iterable until = RangesKt.until(i5, i29);
+                                                                i8 = i2;
+                                                                if (!(until instanceof Collection) || !((Collection) until).isEmpty()) {
+                                                                    Iterator it3 = until.iterator();
+                                                                    while (it3.hasNext()) {
+                                                                        if (ajd.m815a(i32, iArr7[(((IntIterator) it3).nextInt() * i3) + i42], z3)) {
+                                                                            i9 = i42;
+                                                                        }
+                                                                    }
+                                                                }
+                                                                max4 = i42 + 1;
+                                                                i2 = i8;
+                                                            } else {
+                                                                i8 = i2;
+                                                                i9 = i39;
+                                                            }
+                                                        }
+                                                        int i43 = i39;
+                                                        int i44 = 0;
+                                                        int i45 = 0;
+                                                        int i46 = 0;
+                                                        while (i44 < i3) {
+                                                            int i47 = i3;
+                                                            if (i44 > i38 + max3 || i41 > i44) {
+                                                                int i48 = i5;
+                                                                while (i48 < i29) {
+                                                                    i45++;
+                                                                    int i49 = i41;
+                                                                    if (ajd.m815a(i32, iArr7[(i48 * i47) + i44], z3)) {
+                                                                        i46++;
+                                                                    }
+                                                                    i48++;
+                                                                    i41 = i49;
+                                                                }
+                                                            }
+                                                            i44++;
+                                                            i3 = i47;
+                                                            i41 = i41;
+                                                        }
+                                                        int i50 = i3;
+                                                        if (i45 <= 0 || i46 <= i45 * 0.08f) {
+                                                            int max5 = Math.max(1, (i40 + 2) / 2);
+                                                            int i51 = 0;
+                                                            int i52 = 0;
+                                                            while (i51 < i4) {
+                                                                if (i5 > i51 || i51 >= i29) {
+                                                                    int max6 = Math.max(0, i43 - 1);
+                                                                    int min2 = Math.min(i37, i38 + 1);
+                                                                    i10 = i37;
+                                                                    if (max6 <= min2) {
+                                                                        int i53 = max6;
+                                                                        i12 = 0;
+                                                                        while (true) {
+                                                                            i11 = i29;
+                                                                            if (ajd.m815a(i32, iArr7[(i51 * i50) + i53], z3)) {
+                                                                                i12++;
+                                                                            }
+                                                                            if (i53 != min2) {
+                                                                                i53++;
+                                                                                i29 = i11;
+                                                                            }
+                                                                        }
+                                                                    } else {
+                                                                        i11 = i29;
+                                                                        i12 = 0;
+                                                                    }
+                                                                    if (i12 >= max5) {
+                                                                        i52++;
+                                                                    }
+                                                                } else {
+                                                                    i10 = i37;
+                                                                    i11 = i29;
+                                                                }
+                                                                i51++;
+                                                                i37 = i10;
+                                                                i29 = i11;
+                                                            }
+                                                            if (i52 <= f3 * 0.15f) {
+                                                                zidVar = new zid();
+                                                                zidVar.f120857a = i9;
+                                                                zidVar.f120858b = i38;
+                                                            }
+                                                        }
+                                                    }
+                                                } else {
+                                                    i38--;
+                                                }
+                                            }
+                                        }
+                                        if (zidVar != null) {
+                                            int i54 = i8 + zidVar.f120857a;
+                                            int i55 = rect2.left - ((i8 + zidVar.f120858b) + 1);
+                                            String obj5 = StringsKt.trimStart(str2).toString();
+                                            startsWith$default = StringsKt__StringsJVMKt.startsWith$default(obj5, "I", false, 2, null);
+                                            if (!startsWith$default) {
+                                                startsWith$default2 = StringsKt__StringsJVMKt.startsWith$default(obj5, "|", false, 2, null);
+                                                if (!startsWith$default2) {
+                                                    startsWith$default3 = StringsKt__StringsJVMKt.startsWith$default(obj5, "1", false, 2, null);
+                                                    if (!startsWith$default3) {
+                                                        startsWith$default4 = StringsKt__StringsJVMKt.startsWith$default(obj5, "'", false, 2, null);
+                                                        if (!startsWith$default4) {
+                                                            startsWith$default5 = StringsKt__StringsJVMKt.startsWith$default(obj5, "’", false, 2, null);
+                                                            if (!startsWith$default5) {
+                                                                break;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            arrayList2 = arrayList == null ? new ArrayList(list) : arrayList;
+                                            arrayList2.set(i15, new pkh(pkhVar.f72044a, new Rect(i54 - 1, rect2.top, rect2.right, rect2.bottom), pkhVar.f72046c, (xxr) null, false, UnityAdsConstants.SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT, (String) null, UnityAdsConstants.SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT, false, 1008));
+                                            i14 = i + 1;
+                                            wohVar2 = wohVar;
+                                            if (wohVar2.f95108y1) {
+                                                AbstractC3680d2.m17817x(dm4.m18443p((rect2.left - i54) + 1, "  leading stroke ", " px left of ", woh.m38313k(rect2), ": "), str2, str);
+                                            }
+                                            list2 = list;
+                                            i15 = i16;
+                                            it2 = it;
+                                            bitmap2 = bitmap;
+                                            i13 = 0;
+                                        }
+                                        wohVar2 = wohVar;
+                                        list2 = list;
+                                        i15 = i16;
+                                        it2 = it;
+                                        bitmap2 = bitmap;
+                                        arrayList2 = arrayList;
+                                        i14 = i;
+                                        i13 = 0;
+                                    }
+                                    i8 = i2;
+                                    zidVar = null;
+                                    if (zidVar != null) {
+                                    }
+                                    wohVar2 = wohVar;
+                                    list2 = list;
+                                    i15 = i16;
+                                    it2 = it;
+                                    bitmap2 = bitmap;
+                                    arrayList2 = arrayList;
+                                    i14 = i;
+                                    i13 = 0;
+                                }
+                            }
+                            iArr = iArr2;
+                            int[] iArr72 = new int[i21];
+                            while (i6 < i21) {
+                            }
+                            int i292 = i4 - i5;
+                            i7 = i292 - i5;
+                            if (i7 >= 8) {
+                            }
+                            bitmap = bitmap2;
+                            i8 = i2;
+                            zidVar = null;
+                            if (zidVar != null) {
+                            }
+                            wohVar2 = wohVar;
+                            list2 = list;
+                            i15 = i16;
+                            it2 = it;
+                            bitmap2 = bitmap;
+                            arrayList2 = arrayList;
+                            i14 = i;
+                            i13 = 0;
+                        }
+                    }
+                    list = list2;
+                    bitmap = bitmap2;
+                    i = i14;
+                    arrayList = arrayList2;
+                    list2 = list;
+                    i15 = i16;
+                    it2 = it;
+                    bitmap2 = bitmap;
+                    arrayList2 = arrayList;
+                    i14 = i;
+                    i13 = 0;
+                }
+                List list3 = list2;
+                int i56 = i14;
+                ArrayList arrayList3 = arrayList2;
+                if (i56 > 0) {
+                    Log.i("OcrTranslate", "leading strokes: " + i56 + " line box(es) widened over one");
+                }
+                return arrayList3 != null ? arrayList3 : list3;
+            default:
+                ResultKt.throwOnFailure(obj);
+                AtomicInteger atomicInteger = r4l.f76729a;
+                rjh rjhVar = new rjh();
+                rjhVar.f77764d = (ggi) obj4;
+                rjhVar.f77765e = (Bitmap) obj3;
+                rjhVar.f77766f = (Bitmap) obj2;
+                return r4l.m34341a(rjhVar);
+        }
+    }
+}
