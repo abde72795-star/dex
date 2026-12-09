@@ -36,32 +36,43 @@ jobs:
           from pathlib import Path
           import re
           roots = [Path("work/analysis-out/jadx"), Path("work/analysis-out/apktool")]
-          terms = [
-              "AscentOcrPaddle", "OcrTranslate", "PageTranslator",
-              "plan", "paint", "inpaint", "mask", "erase", "background",
-              "PaddleOCR", "OpenCV", "LaMa", "telea", "lama"
-          ]
+          core = re.compile(r"AscentOcrPaddle|OcrTranslate|PageTranslator", re.I)
+          related = re.compile(r"paddle|ocr|inpaint|mask|paint|plan|background|erase|lama|opencv", re.I)
           report = Path("ASCENT-ALGORITHM-REPORT.md")
-          candidates = []
+          allfiles = []
+          selected = []
           for root in roots:
               if not root.exists(): continue
               for p in root.rglob("*"):
                   if not p.is_file() or p.suffix.lower() not in (".java", ".xml", ".smali", ".txt", ".json"): continue
                   try: lines = p.read_text(errors="replace").splitlines()
                   except Exception: continue
-                  hits = [i for i,line in enumerate(lines) if any(re.search(r"(?i)"+re.escape(t),line) for t in terms)]
-                  if hits: candidates.append((p,lines,hits))
+                  joined = "\\n".join(lines)
+                  if related.search(str(p)) or core.search(joined):
+                      allfiles.append((p, lines, core.search(joined) is not None))
+          # Prioritize exact class-name references, then relevant implementation files with strong term density.
+          exact = [x for x in allfiles if x[2]]
+          secondary = []
+          for p, lines, _ in allfiles:
+              if core.search("\\n".join(lines)): continue
+              hits = [i for i,line in enumerate(lines) if re.search(r"(?i)inpaint|mask|paint|plan|background|erase|paddle|opencv|lama",line)]
+              if len(hits) >= 3 and re.search(r"(?i)ocr|paddle|translate|ascent|image|background|reader",str(p)):
+                  secondary.append((p,lines,False))
+          selected = exact + secondary[:80]
           with report.open("w") as w:
-              w.write("# Ascent v1.0.30 algorithm source evidence\n\n")
-              w.write(f"Files with matches: {len(candidates)}\n\n")
-              for p,lines,hits in sorted(candidates,key=lambda x:str(x[0])):
-                  w.write(f"## {p}\n\n")
-                  selected=set()
-                  for i in hits:
-                      selected.update(range(max(0,i-7),min(len(lines),i+13)))
-                  for i in sorted(selected): w.write(f"{i+1}: {lines[i]}\n")
-                  w.write("\n")
-          print(f"Report generated from {len(candidates)} matching files")
+              w.write("# Ascent v1.0.30 — focused OCR / plan / paint / inpainting evidence\\n\\n")
+              w.write(f"Relevant files indexed: {len(allfiles)}\\nExact named-class matches: {len(exact)}\\nFocused implementation candidates: {len(selected)}\\n\\n")
+              w.write("## Relevant file index\\n")
+              for p,lines,is_exact in sorted(allfiles,key=lambda x:str(x[0])):
+                  w.write(f"- {'EXACT' if is_exact else 'candidate'}: {p} ({len(lines)} lines)\\n")
+              for p,lines,is_exact in selected:
+                  w.write(f"\\n## {'EXACT CLASS' if is_exact else 'IMPLEMENTATION CANDIDATE'}: {p}\\n\\n")
+                  hits = [i for i,line in enumerate(lines) if core.search(line) or re.search(r"(?i)inpaint|mask|paint|plan|background|erase|paddle|opencv|lama",line)]
+                  chosen=set()
+                  for i in hits[:120]:
+                      chosen.update(range(max(0,i-3),min(len(lines),i+7)))
+                  for i in sorted(chosen): w.write(f"{i+1}: {lines[i]}\\n")
+          print(f"Indexed {len(allfiles)} related files; exact class matches {len(exact)}; report bytes {report.stat().st_size}")
           PY
           mkdir -p focused
           cp ASCENT-ALGORITHM-REPORT.md focused/
