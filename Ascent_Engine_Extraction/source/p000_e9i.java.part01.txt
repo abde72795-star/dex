@@ -1,0 +1,161 @@
+package p000;
+
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.util.Log;
+import com.p020rm.browser.ocr.RecogniserShortOfMemory;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.CollectionsKt__IterablesKt;
+import kotlin.jvm.functions.Function0;
+import kotlin.text.StringsKt;
+import me.zhanghai.android.libarchive.Archive;
+
+/* compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* loaded from: /home/runner/work/dex/dex/analysis-out/dex/classes4.dex */
+public final /* synthetic */ class e9i implements Function0 {
+
+    /* renamed from: c */
+    public /* synthetic */ n9i f25872c;
+
+    /* renamed from: d */
+    public /* synthetic */ rkh f25873d;
+
+    /* renamed from: e */
+    public /* synthetic */ ArrayList f25874e;
+
+    /* renamed from: f */
+    public /* synthetic */ Bitmap f25875f;
+
+    @Override // kotlin.jvm.functions.Function0
+    public final Object invoke() {
+        b2k m30522b;
+        int collectionSizeOrDefault;
+        int collectionSizeOrDefault2;
+        zxk zxkVar;
+        ArrayList arrayList;
+        Rect rect;
+        n9i n9iVar = this.f25872c;
+        rkh rkhVar = this.f25873d;
+        ArrayList arrayList2 = this.f25874e;
+        Bitmap bitmap = this.f25875f;
+        m30522b = n9iVar.m30522b(rkhVar, false, z3l.f119550f);
+        if (m30522b == null) {
+            return null;
+        }
+        m30522b.f5419m = 2.0f;
+        n9iVar.f62571h.m25607a();
+        try {
+            try {
+                ArrayList arrayList3 = new ArrayList(arrayList2.size());
+                collectionSizeOrDefault = CollectionsKt__IterablesKt.collectionSizeOrDefault(arrayList2, 10);
+                ArrayList arrayList4 = new ArrayList(collectionSizeOrDefault);
+                Iterator it = arrayList2.iterator();
+                while (it.hasNext()) {
+                    Rect rect2 = new Rect((Rect) it.next());
+                    if (!rect2.intersect(0, 0, bitmap.getWidth(), bitmap.getHeight()) || rect2.width() < 1 || rect2.height() < 1) {
+                        arrayList = arrayList2;
+                        rect = null;
+                    } else {
+                        int[] iArr = new int[rect2.width() * rect2.height()];
+                        int i = rect2.left;
+                        int i2 = rect2.top;
+                        int width = rect2.width();
+                        int height = rect2.height();
+                        if (width > 0 && height > 0) {
+                            int max = Math.max(1, Archive.FORMAT_ISO9660 / width);
+                            if (max >= height) {
+                                bitmap.getPixels(iArr, 0, width, i, i2, width, height);
+                            } else {
+                                int i3 = height;
+                                int[] iArr2 = new int[width * max];
+                                int i4 = 0;
+                                while (i4 < i3) {
+                                    int min = Math.min(max, i3 - i4);
+                                    int[] iArr3 = iArr;
+                                    int[] iArr4 = iArr2;
+                                    int i5 = i4;
+                                    bitmap.getPixels(iArr4, 0, width, i, i2 + i4, width, min);
+                                    System.arraycopy(iArr4, 0, iArr3, i5 * width, width * min);
+                                    i4 = i5 + min;
+                                    iArr2 = iArr4;
+                                    i3 = i3;
+                                    max = max;
+                                    iArr = iArr3;
+                                    arrayList2 = arrayList2;
+                                }
+                            }
+                        }
+                        arrayList = arrayList2;
+                        int[] iArr5 = iArr;
+                        int width2 = rect2.width();
+                        int height2 = rect2.height();
+                        a2k a2kVar = new a2k();
+                        a2kVar.f163a = iArr5;
+                        a2kVar.f164b = width2;
+                        a2kVar.f165c = height2;
+                        arrayList3.add(a2kVar);
+                        rect = rect2;
+                    }
+                    arrayList4.add(rect);
+                    arrayList2 = arrayList;
+                }
+                ArrayList arrayList5 = arrayList2;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                ArrayList m2362h = m30522b.m2362h(arrayList3);
+                int size = arrayList5.size();
+                long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+                long j = 0;
+                for (Iterator it2 = arrayList3.iterator(); it2.hasNext(); it2 = it2) {
+                    a2k a2kVar2 = (a2k) it2.next();
+                    j += a2kVar2.f164b * a2kVar2.f165c;
+                }
+                Log.i("AscentOcrPaddle", rkhVar + ": " + size + " line(s) read again in " + elapsedRealtime2 + " ms, " + j + " pixels");
+                collectionSizeOrDefault2 = CollectionsKt__IterablesKt.collectionSizeOrDefault(arrayList4, 10);
+                ArrayList arrayList6 = new ArrayList(collectionSizeOrDefault2);
+                Iterator it3 = arrayList4.iterator();
+                int i6 = 0;
+                while (it3.hasNext()) {
+                    if (((Rect) it3.next()) == null) {
+                        zxkVar = null;
+                    } else {
+                        int i7 = i6 + 1;
+                        u1k u1kVar = (u1k) CollectionsKt.getOrNull(m2362h, i6);
+                        if (u1kVar != null) {
+                            if (StringsKt.isBlank(u1kVar.f87565a)) {
+                                u1kVar = null;
+                            }
+                            if (u1kVar != null) {
+                                float[] fArr = new float[8];
+                                for (int i8 = 0; i8 < 8; i8++) {
+                                    fArr[i8] = u1kVar.f87567c[i8] + (i8 % 2 == 0 ? r5.left : r5.top);
+                                }
+                                zxkVar = j9i.m26109a(new u1k(u1kVar.f87565a, u1kVar.f87566b, fArr), rkhVar.m34626b());
+                                i6 = i7;
+                            }
+                        }
+                        zxkVar = null;
+                        i6 = i7;
+                    }
+                    arrayList6.add(zxkVar);
+                }
+                n9iVar.m30525f();
+                return arrayList6;
+            } catch (Exception e) {
+                List list = RecogniserShortOfMemory.f20025c;
+                if (z8l.m46621a(e)) {
+                    throw n9iVar.m30530k(rkhVar, e);
+                }
+                throw e;
+            } catch (OutOfMemoryError e2) {
+                throw n9iVar.m30530k(rkhVar, e2);
+            }
+        } catch (Throwable th) {
+            n9iVar.m30525f();
+            throw th;
+        }
+    }
+}
