@@ -107,7 +107,25 @@ jobs:
               for index, start in enumerate(range(0, len(data), max_bytes), 1):
                   part = data[start:start+max_bytes]
                   (out / f"{stem}.part{index:02d}.txt").write_bytes(part)
-          print("Prepared", len(list(out.glob("*.txt"))), "source chunks")
+          # Build a compact audit of every extracted native library's symbol/string index.
+          native_root = Path("work/analysis-out/native-analysis")
+          audit = out / "ASCENT-NATIVE-ENGINE-AUDIT.txt"
+          terms = ("opencv", "inpaint", "lama", "paddle", "onnx", "mask", "erase", "background", "paint", "plan")
+          with audit.open("w") as w:
+              w.write("Ascent v1.0.30 native library keyword audit\\n")
+              w.write("This indexes extracted ELF symbol/string reports; absence of a string is not proof of absent functionality.\\n\\n")
+              if native_root.exists():
+                  for p in sorted(native_root.rglob("*.txt")):
+                      data = p.read_text(errors="replace")
+                      matches = [line.strip() for line in data.splitlines() if any(term in line.lower() for term in terms)]
+                      w.write(f"## {p.name}\\n")
+                      w.write(f"matched lines: {len(matches)}\\n")
+                      for line in matches[:500]:
+                          w.write(line[:500] + "\\n")
+                      w.write("\\n")
+              else:
+                  w.write("No native-analysis directory found.\\n")
+          print("Prepared", len(list(out.glob("*.txt"))), "source chunks and native audit")
           PY
           python3 - <<'PY'
           import base64, json, os, subprocess
