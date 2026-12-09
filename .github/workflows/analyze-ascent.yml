@@ -1,0 +1,95 @@
+name: Analyze Ascent APK
+on:
+  push:
+    paths:
+      - ".github/workflows/analyze-ascent.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  extract-and-decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Download the exact Ascent release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 5 --retry-all-errors \
+            -H "Accept: application/octet-stream" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/abde72795-star/dex/releases/assets/802067360" \
+            -o work/Ascent.apk
+          echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  work/Ascent.apk" | sha256sum --check
+          unzip -t work/Ascent.apk
+      - name: Extract APK structure and native assets
+        run: |
+          set -euo pipefail
+          mkdir -p analysis-out/apk-structure analysis-out/dex analysis-out/native analysis-out/assets
+          unzip -q work/Ascent.apk -d analysis-out/apk-structure
+          find analysis-out/apk-structure -maxdepth 1 -type f -name 'classes*.dex' -exec cp {} analysis-out/dex/ \;
+          if [ -d analysis-out/apk-structure/lib ]; then cp -a analysis-out/apk-structure/lib/. analysis-out/native/; fi
+          if [ -d analysis-out/apk-structure/assets ]; then cp -a analysis-out/apk-structure/assets/. analysis-out/assets/; fi
+          {
+            echo "APK SHA256:"
+            sha256sum work/Ascent.apk
+            echo
+            echo "DEX files:"
+            find analysis-out/dex -type f -printf '%p %s bytes\n' | sort
+            echo
+            echo "Native libraries:"
+            find analysis-out/native -type f -printf '%p %s bytes\n' | sort
+            echo
+            echo "Model and data assets:"
+            find analysis-out/assets -type f -printf '%p %s bytes\n' | sort
+          } > analysis-out/INVENTORY.txt
+      - name: Decompile DEX with JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip \
+            -o /tmp/jadx.zip
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+          /tmp/jadx/bin/jadx --show-bad-code --deobf \
+            -d analysis-out/jadx analysis-out/dex/*.dex
+      - name: Decode Android manifest and resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar \
+            -o /tmp/apktool.jar
+          java -jar /tmp/apktool.jar d -f -s work/Ascent.apk -o analysis-out/apktool
+      - name: Generate native symbol and string indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p analysis-out/native-analysis
+          while IFS= read -r -d '' f; do
+            rel="${f#analysis-out/native/}"
+            out="analysis-out/native-analysis/${rel}.txt"
+            mkdir -p "$(dirname "$out")"
+            {
+              echo "FILE: $rel"
+              file "$f"
+              readelf -h "$f" 2>&1 || true
+              echo "=== DYNAMIC SYMBOLS ==="
+              readelf -Ws "$f" 2>&1 || true
+              echo "=== STRINGS (filtered) ==="
+              strings -a "$f" | grep -Ei 'ocr|paddle|lama|opencv|inpaint|mask|paint|plan|text|detect|rotate|angle|onnx|model|erase|fill|background|telea|ns' | head -n 20000 || true
+            } > "$out"
+          done < <(find analysis-out/native -type f -name '*.so' -print0)
+      - name: Upload forensic package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ascent-v1.0.30-forensic-extraction
+          path: analysis-out/
+          if-no-files-found: error
+          retention-days: 7
