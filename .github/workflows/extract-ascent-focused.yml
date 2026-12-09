@@ -91,11 +91,14 @@ jobs:
           size=$(wc -c < "Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md")
           echo "Report size: $size bytes"
           if [ "$size" -le 900000 ]; then
-            content=$(base64 -w0 "Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md")
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md" \
-              -f message="Publish Ascent algorithm source evidence report" \
-              -f content="$content" \
-              -f branch=main
+            python3 - <<'PY'
+          import base64, json, os
+          path = f"Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-{os.environ['GITHUB_RUN_ID']}.md"
+          content = base64.b64encode(open(path, "rb").read()).decode("ascii")
+          with open("contents-payload.json", "w") as f:
+              json.dump({"message": "Publish Ascent algorithm source evidence report", "content": content, "branch": "main"}, f)
+          PY
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/Ascent_Engine_Extraction/ASCENT-ALGORITHM-REPORT-${GITHUB_RUN_ID}.md" --input contents-payload.json
           else
             echo "Report exceeds GitHub Contents API size limit; keeping it in the focused release asset."
           fi
