@@ -213,3 +213,17 @@ Detailed evidence and the explicit source gap are recorded in [ascent-ocr-b2k-pa
 Directly verified from `n9i.smali` and `g9i.smali`: `n9i` constructs `b2k` from detector file, selected model file, parsed model metadata, a profile boolean, thread count, `i2k` runtime configuration, and optional `f2k` quick-recognizer configuration. `g9i` converts the Bitmap to `int[]` via `lpj.a`, calls `b2k.j(pixels,width,height,i9i callback)`, reads timing slots from `b2k.u`, and reads the ML-Kit-unread box count from `b2k.n`. Timing log labels slots 0/1 detector, 2 boxes, and 4 recognizer; slot 3 remains unknown.
 
 The actual `b2k.smali` body is absent from the committed recursive tree (637 entries) and no indexed code-search result was found. Consequently preprocessing, tensor shapes, ONNX API, detector decoding/NMS, crop batching, dictionary decoding, and reading order remain unverified. No claim is made that the internal `b2k` implementation has been reconstructed. See the dedicated report for exact evidence and extraction targets.
+
+
+## Original DEX recovery — b2k code items (2026-12-11)
+
+The original uploaded archive was re-opened and parsed directly. This resolves the earlier evidence gap: `b2k` is present in `base.apk/classes4.dex`, with a constructor and eight virtual methods, each pointing to a non-zero DEX code item. See [b2k original DEX code-item analysis](ascent-ocr-b2k-original-dex-codeitem-analysis-2026-12-11.md).
+
+Verified structural facts:
+- Three fields are typed `ai/onnxruntime/OrtSession`; one is `OrtEnvironment`.
+- Other fields include `FloatBuffer`, `ThreadLocal`, `ExecutorService`, two `AtomicInteger` references, a `long[]`, and volatile float/int fields.
+- The DEX method-ID table contains session creation, session run, input-name lookup, tensor creation from FloatBuffer, result retrieval, tensor shape access, and session close.
+- b2k methods `g(File,int,boolean,boolean,boolean)` and `o(OrtSession,String,ArrayList,c2k)` have direct method references involving OrtSession.
+- Code-item offsets and sizes are recorded in the dedicated report. The largest method is `j` (2,343 16-bit code units), followed by `f` (910) and `o` (644).
+
+Important correction: the earlier report's statement that the committed decoded-source directory lacked `b2k.smali` was accurate for that directory, but must not be generalized to the original APK. The original APK contains b2k; full instruction-level decoding remains the next task. No semantic assignments are yet made for the three session fields.
