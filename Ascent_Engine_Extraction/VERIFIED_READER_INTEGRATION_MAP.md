@@ -101,8 +101,9 @@ The expanded audit scanned all decoded Smali files, not only the reader package.
 - Direct writes to `ReaderHost.pageTranslator` (`sput-object` / `iput-object`): **0 found**.
 - The audit found seven references to the field: its declaration/metadata and guarded reads from `PageTranslation` and `DownloadTranslation`.
 - `PageTranslation` checks the field for null before invoking the translator. The decoded APK therefore contains the reader-side interface and call sites, but no statically identifiable implementation or assignment.
+- A second targeted scan found zero PageTranslator-specific dynamic-proxy, ServiceLoader, or class-loader references. The only InvocationHandler candidate extracted (`yoh`) delegates to Unity's `OfferwallAdapterBridge`, unrelated to reader translation.
 
-This does not mathematically rule out runtime injection from code loaded outside the decoded APK or native code. No such PageTranslator injection path has been verified. Do not patch a guessed implementation.
+This does not mathematically rule out code supplied by a separate installed package or native runtime injection, but neither path is evidenced in this APK. Do not patch a guessed implementation.
 
 Audit file:
 `diagnostic-output/PAGETRANSLATOR-OCR-CALLER-AUDIT.md`
