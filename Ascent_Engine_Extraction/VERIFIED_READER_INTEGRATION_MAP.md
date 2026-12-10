@@ -91,3 +91,44 @@ Only after this trace should Smali hooks be applied. A modified APK must then pa
 - No diagnostic toggle has yet been added to the APK.
 - No OCR, inpainting, translation or rendering values have yet been captured at runtime.
 - Original APK and original branch remain untouched.
+
+
+## 8. Full-APK PageTranslator assignment audit (preflight run 14)
+
+The expanded audit scanned all decoded Smali files, not only the reader package.
+
+- Direct classes declaring `.implements ReaderHost$PageTranslator`: **0 found**.
+- Direct writes to `ReaderHost.pageTranslator` (`sput-object` / `iput-object`): **0 found**.
+- The audit found seven references to the field: its declaration/metadata and guarded reads from `PageTranslation` and `DownloadTranslation`.
+- `PageTranslation` checks the field for null before invoking the translator. The decoded APK therefore contains the reader-side interface and call sites, but no statically identifiable implementation or assignment.
+
+This does not mathematically rule out runtime injection from code loaded outside the decoded APK or native code. No such PageTranslator injection path has been verified. Do not patch a guessed implementation.
+
+Audit file:
+`diagnostic-output/PAGETRANSLATOR-OCR-CALLER-AUDIT.md`
+
+## 9. OCR / bitmap pipeline candidate — separate from the reader interface
+
+A separate obfuscated component was identified:
+
+- `a5p` constructs and owns a `woh` instance.
+- `woh` contains the OCR/recognition processing methods and OCR-related state.
+- `a5p.o(...)` batches image strips and delegates to `a5p.r(...)`; `a5p.z(byte[], sourceLang, targetLang)` decodes input bytes and runs the image-processing coroutine.
+- `a5p.j(...)` composites bitmaps with `Canvas.drawBitmap`; `a5p.c(...)` decodes image regions and draws bitmap/rectangle content.
+- `csb` contains text-layout and geometry operations using `TextPaint`, `StaticLayout`, and rectangle calculations.
+
+Important boundary: `a5p` does **not** implement `ReaderHost.PageTranslator`, and the audit has not established a call path from `PageTranslation` to `a5p`. Treat `a5p/woh/csb` as a real OCR/bitmap pipeline candidate, but not yet as the reader's active OCR pipeline. Likewise, `ReadService` and `DecodeService` remain unlinked to the reader path.
+
+## 10. Compose toolbar callback wiring
+
+- `ReaderActivity.AppBars` calls `ReaderAppBarsKt.ReaderAppBars`.
+- The composable uses generated callback-forwarding classes `dzk` and `ezk`; they capture and forward many existing toolbar callbacks and state values.
+- Adding a separate diagnostic control therefore requires a coordinated change to the composable and its callback forwarding/call site. Reusing the translation click or long-click callback would change existing behavior and is not acceptable.
+- The reader toolbar remains the correct UI location; no diagnostic control has been added yet.
+
+## 11. Current implementation status after preflight run 14
+
+- Expanded extraction and full-APK audit completed successfully.
+- Release bundle: `ascent-diagnostic-preflight-48473942220`.
+- No diagnostic recorder, toolbar toggle, OCR hooks, inpainting hooks, render hooks, or modified APK have been produced.
+- Next safe step is to resolve where/how the runtime PageTranslator is supplied. Only then can the instrumentation be placed on the actual reader pipeline and built without guessing.
