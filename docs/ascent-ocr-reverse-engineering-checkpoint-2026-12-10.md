@@ -568,3 +568,85 @@ Inspect these files next to resolve enum labels, descriptor fields, and file dow
 - `defpackage/z8i.java`
 
 No model integration or application changes are implied by this reverse-engineering checkpoint.
+
+
+## Update — 2026-12-10: Descriptor classes inspected; language enum command needs rerun
+
+### A. `o9i.java` — recognition-language entry descriptor
+
+The user supplied the complete decompiled source of:
+`~/ascent-ocr/classes4-only/sources/defpackage/o9i.java`
+
+Observed class structure:
+- `public final class o9i`
+- Three public final fields:
+  - `a`: `z8i` — first model-file descriptor.
+  - `b`: `z8i` — second model-file descriptor.
+  - `c`: `boolean` — registry flag.
+- Constructor:
+  `o9i(z8i z8iVar, z8i z8iVar2, boolean z)`
+  assigns the arguments directly to fields `a`, `b`, and `c`.
+
+Cross-reference with `a9i.java`:
+- The first `z8i` is the recognition ONNX model descriptor.
+- The second `z8i` is the corresponding YAML/dictionary descriptor.
+- The boolean is passed by `n9i.b(...)` into the fourth argument of `b2k(...)`, where it is stored in field `c`. Its actual downstream meaning is not yet proven.
+- The Arabic registry entry was observed with this boolean set to `true`; do not assign a semantic label to that flag until its uses are traced.
+
+### B. `z8i.java` — individual model-file descriptor
+
+The user supplied the complete decompiled source of:
+`~/ascent-ocr/classes4-only/sources/defpackage/z8i.java`
+
+Observed class structure:
+- `public final class z8i`
+- Four public final fields:
+  - `a`: `String` — filename.
+  - `b`: `String` — download URL.
+  - `c`: `int` — expected file size in bytes.
+  - `d`: `String` — expected SHA-256 string.
+- Constructor:
+  `z8i(long j, String str, String str2, String str3)`
+  assigns:
+  - `a = str`
+  - `b = str2`
+  - `c = (int) j`
+  - `d = str3`
+
+Important precision:
+- Although the constructor accepts a `long`, the stored size field is explicitly narrowed to `int`.
+- The inspected registry's model sizes are within the positive 32-bit integer range.
+- This class only establishes the descriptor's data layout. It does not itself prove that the downloader verifies either the expected byte size or SHA-256; that behavior must be traced in the file manager/downloader implementation.
+
+### C. Attempt to inspect `rkh.java` — no enum output yet
+
+The user attempted a grep command intended to locate enum declarations and `rkh` constants. The shell returned:
+`grep: Unmatched ( or \\\\\ (`
+The command's quoting/regular-expression syntax was malformed, and no source lines from `rkh.java` were produced.
+
+Therefore:
+- The symbolic names `rkh.e` through `rkh.o` are still only known from the registry map in `a9i.java`.
+- The language-to-model mapping already recorded above remains verified as a mapping of those symbols to descriptors, but the actual enum declaration/order/names have not been independently inspected.
+- Do not treat the failed grep as evidence that `rkh.java` is empty or that the type is not an enum.
+
+### D. Current state and next exact command
+
+The descriptor classes `o9i` and `z8i` are now inspected. The immediate next task is to inspect `rkh.java` with simpler commands that avoid regex escaping:
+
+```bash
+D=~/ascent-ocr/classes4-only/sources/defpackage
+echo "===== rkh.java ====="
+cat "$D/rkh.java"
+```
+
+If the file is long or the output is awkward, use:
+
+```bash
+nl -ba "$D/rkh.java" | head -160
+```
+
+After that, inspect the model file manager and downloader to establish whether size/hash verification is actually performed. Do not modify APK/application code during this documentation phase.
+
+### E. Evidence provenance
+
+This update is based only on the terminal output pasted by the user in this conversation. The full contents of `o9i.java` and `z8i.java` were supplied; `rkh.java` was not successfully displayed. No runtime execution, model download, hash verification, or APK modification is claimed.
