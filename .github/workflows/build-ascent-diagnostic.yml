@@ -1,0 +1,36 @@
+name: Build diagnostic APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ascent-diagnostic-experiment]
+    paths:
+      - "diagnostic-source/**"
+      - ".github/workflows/build-ascent-diagnostic.yml"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Prepare Android tools
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "build-tools;35.0.0" "platforms;android-35"
+      - name: Download original package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          curl -L --fail -H "Accept: application/octet-stream" -H "Authorization: Bearer ${GH_TOKEN}" https://api.github.com/repos/abde72795-star/dex/releases/assets/802067360 -o work/base.apk
+          echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  work/base.apk" | sha256sum -c -
+      - name: Decode and validate source
+        run: |
+          curl -L --fail https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          java -jar apktool.jar d -f work/base.apk -o work/base
+          test -d diagnostic-source/smali_classes5
+          test -f work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
