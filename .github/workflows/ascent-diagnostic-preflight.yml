@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   decode-and-index:
@@ -48,40 +48,39 @@ jobs:
       - name: Build diagnostic source index
         run: |
           set -euo pipefail
-          mkdir -p diagnostic-output/relevant-smali
+          mkdir -p diagnostic-output
           MANIFEST=work/ascent-smali/AndroidManifest.xml
+          SMALI_COUNT=$(find work/ascent-smali -type f -name '*.smali' | wc -l)
+          SO_COUNT=$(find work/ascent-smali/lib -type f -name '*.so' 2>/dev/null | wc -l)
           {
-            echo "# Ascent v1.0.30 — diagnostic preflight"
-            echo
-            echo "- Original APK SHA-256: 3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1"
-            echo "- Decoding: Apktool 2.11.1, Smali enabled (no `-s` flag)"
-            echo "- Decoded Smali files: $(find work/ascent-smali -type f -name '*.smali' | wc -l)"
-            echo "- Native libraries: $(find work/ascent-smali/lib -type f -name '*.so' 2>/dev/null | wc -l)"
-            echo
-            echo "## Manifest identity"
+            printf '%s\n' "# Ascent v1.0.30 — diagnostic preflight"
+            printf '\n- Original APK SHA-256: 3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1\n'
+            printf '%s\n' "- Decoding: Apktool 2.11.1, Smali enabled; no code-skip flags"
+            printf '%s\n' "- Decoded Smali files: ${SMALI_COUNT}"
+            printf '%s\n' "- Native libraries: ${SO_COUNT}"
+            printf '\n%s\n' "## Manifest identity"
             grep -oE 'package="[^"]+"' "$MANIFEST" | head -1 || true
             grep -oE 'android:version(Name|Code)="[^"]+"' "$MANIFEST" | head -4 || true
-            echo
-            echo "## OCR / image processing source candidates"
+            printf '\n%s\n' "## OCR / image processing source candidates"
             grep -RIlE 'TextRecognizer|TextRecognition|MLKit|opencv|OpenCV|inpaint|Inpaint|PaddleOCR|OCR|ImageProcessing|Bitmap' \
               work/ascent-smali/smali* 2>/dev/null | sort > diagnostic-output/candidate-files.txt || true
             cat diagnostic-output/candidate-files.txt
           } > diagnostic-output/PREFLIGHT-REPORT.md
-
-          while IFS= read -r f; do
-            [ -f "$f" ] || continue
-            dest="diagnostic-output/relevant-smali/${f#work/ascent-smali/}"
-            mkdir -p "$(dirname "$dest")"
-            cp "$f" "$dest"
-          done < diagnostic-output/candidate-files.txt
-
           cp "$MANIFEST" diagnostic-output/AndroidManifest.xml
-          find work/ascent-smali -maxdepth 2 -type f \( -name '*.apk' -o -name '*.so' \) -print > diagnostic-output/native-and-package-files.txt
+          find work/ascent-smali/lib -type f -name '*.so' -print 2>/dev/null | sort > diagnostic-output/native-libraries.txt || true
+          grep -RInE 'TextRecognizer|TextRecognition|MLKit|opencv|OpenCV|inpaint|Inpaint|PaddleOCR|OCR|ImageProcessing' \
+            work/ascent-smali/smali* 2>/dev/null > diagnostic-output/ocr-smali-hits.txt || true
+          tar -czf ascent-smali-candidates.tar.gz -C work/ascent-smali .
+          tar -czf ascent-diagnostic-report.tar.gz -C diagnostic-output .
 
-      - name: Upload diagnostic source index
-        uses: actions/upload-artifact@v4
-        with:
-          name: ascent-diagnostic-preflight
-          path: diagnostic-output/
-          if-no-files-found: error
-          retention-days: 14
+      - name: Publish diagnostic bundle as GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="ascent-diagnostic-preflight-${GITHUB_RUN_ID}"
+          gh release create "$TAG" \
+            ascent-diagnostic-report.tar.gz \
+            ascent-smali-candidates.tar.gz \
+            --title "Ascent Diagnostic Preflight ${GITHUB_RUN_NUMBER}" \
+            --notes "Verified original Ascent APK decoded with Apktool 2.11.1 and Smali enabled. This source bundle is for inspection; it is not a modified or installable APK."
