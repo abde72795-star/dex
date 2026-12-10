@@ -285,9 +285,9 @@ jobs:
           targets = {
               "Lwoh;", "Lgbc;", "Ltrb;", "Lznh;", "Lehl;", "Lvzf;",
               "Lcom/rm/browser/ocr/read/ReadService;", "Lcom/rm/browser/ocr/decode/DecodeService;",
-              "Lcsb;", "Ln9i;", "Lj9i;"
+              "Lcsb;", "Ln9i;", "Lj9i;", "La5p;"
           }
-          impls, field_refs, helper_calls = [], [], []
+          impls, field_refs, field_writes, helper_calls, proxy_refs = [], [], [], [], []
           selected = set()
           for srname in os.listdir(root):
               if not srname.startswith("smali"):
@@ -304,9 +304,9 @@ jobs:
                           continue
                       rel = os.path.relpath(p, root)
                       lines = data.splitlines()
-                      cls = re.search(r"^\\.class .*? (L[^;]+;)", data, re.M)
+                      cls = re.search(r"^\.class .*? (L[^;]+;)", data, re.M)
                       desc = cls.group(1) if cls else "unknown"
-                      if re.search(r"^\\.implements " + re.escape(translator) + r"$", data, re.M):
+                      if re.search(r"^\.implements " + re.escape(translator) + r"$", data, re.M):
                           impls.append((rel, desc))
                           selected.add(p)
                       if field in data or "pageTranslator" in data:
@@ -314,7 +314,13 @@ jobs:
                               if field in line or "pageTranslator" in line:
                                   nearby = " | ".join(lines[max(0,i-2):min(len(lines),i+3)])
                                   field_refs.append((rel, i+1, nearby))
+                                  if field in line and ("sput-object" in line or "iput-object" in line):
+                                      field_writes.append((rel, i+1, line.strip()))
                           selected.add(p)
+                      if "Proxy;->newProxyInstance" in data or "InvocationHandler" in data or "ServiceLoader" in data:
+                          for i, line in enumerate(lines):
+                              if "Proxy;->newProxyInstance" in line or "InvocationHandler" in line or "ServiceLoader" in line:
+                                  proxy_refs.append((rel, i+1, line.strip()))
                       hits = []
                       current_method = "(class scope)"
                       for i, line in enumerate(lines):
@@ -334,7 +340,7 @@ jobs:
                   "com/rlmobile/ascent/reader/app/presentation/reader/appbars/ReaderAppBarsKt.smali",
                   "com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali",
                   "com/rlmobile/ascent/reader/app/ui/reader/PageTranslation.smali",
-                  "csb.smali", "n9i.smali", "j9i.smali", "woh.smali", "gbc.smali", "trb.smali",
+                  "csb.smali", "n9i.smali", "j9i.smali", "woh.smali", "gbc.smali", "trb.smali", "a5p.smali", "dzk.smali", "ezk.smali",
                   "znh.smali", "ehl.smali", "vzf.smali"
               ]:
                   p = os.path.join(root, srname, rel)
@@ -350,8 +356,14 @@ jobs:
               lines += [f"- {rel} — {desc}" for rel, desc in sorted(impls)]
           else:
               lines.append("- No class with a direct .implements PageTranslator declaration was found.")
-          lines += ["", "## pageTranslator field references and writes", f"Count: {len(field_refs)}"]
+          lines += ["", "## pageTranslator field references", f"Count: {len(field_refs)}"]
           for rel, line_no, snippet in field_refs:
+              lines.append(f"- {rel}:{line_no} — {snippet}")
+          lines += ["", "## Direct pageTranslator field writes", f"Count: {len(field_writes)}"]
+          for rel, line_no, snippet in field_writes:
+              lines.append(f"- {rel}:{line_no} — {snippet}")
+          lines += ["", "## Dynamic proxy / service-loader references", f"Count: {len(proxy_refs)}"]
+          for rel, line_no, snippet in proxy_refs:
               lines.append(f"- {rel}:{line_no} — {snippet}")
           lines += ["", "## OCR / inpainting helper call sites", ""]
           for rel, desc, hits in sorted(helper_calls):
@@ -363,7 +375,7 @@ jobs:
               dest = os.path.join(outdir, rel)
               os.makedirs(os.path.dirname(dest), exist_ok=True)
               shutil.copy2(p, dest)
-          open("diagnostic-output/PAGETRANSLATOR-OCR-CALLER-AUDIT.md", "w", encoding="utf-8").write("\\n".join(lines) + "\\n")
+          open("diagnostic-output/PAGETRANSLATOR-OCR-CALLER-AUDIT.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
           print(f"Direct PageTranslator implementations: {len(impls)}; field references: {len(field_refs)}; OCR/helper caller classes: {len(helper_calls)}; extracted files: {len(selected)}")
           PY
           tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md
