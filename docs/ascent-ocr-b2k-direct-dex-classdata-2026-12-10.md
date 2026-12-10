@@ -21,7 +21,7 @@ The following signatures were decoded from the DEX method_ids and class_data enc
 |---|---|
 | `<init>` | `(Ljava/io/File;Ljava/io/File;Ljava/util/ArrayList;ZILi2k;Lf2k;)V` |
 | `close` | `()V` |
-| `f` | `([II I[IZ)Lu1k;` |
+| `f` | `([III[IZ)Lu1k;` |
 | `g` | `(Ljava/io/File;IZZZ)Lai/onnxruntime/OrtSession;` |
 | `h` | `(Ljava/util/ArrayList;)Ljava/util/ArrayList;` |
 | `i` | `(II[I)Lj2k;` |
