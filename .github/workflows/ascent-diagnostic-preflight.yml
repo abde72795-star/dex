@@ -273,6 +273,101 @@ jobs:
           PY
           tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md
 
+      - name: Verify PageTranslator assignment and trace OCR helper callers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, shutil
+          root = "work/ascent-smali"
+          outdir = "diagnostic-output/reader-source"
+          translator = "Lcom/rlmobile/ascent/reader/app/ReaderHost$PageTranslator;"
+          field = "Lcom/rlmobile/ascent/reader/app/ReaderHost;->pageTranslator:"
+          targets = {
+              "Lwoh;", "Lgbc;", "Ltrb;", "Lznh;", "Lehl;", "Lvzf;",
+              "Lcom/rm/browser/ocr/read/ReadService;", "Lcom/rm/browser/ocr/decode/DecodeService;",
+              "Lcsb;", "Ln9i;", "Lj9i;"
+          }
+          impls, field_refs, helper_calls = [], [], []
+          selected = set()
+          for srname in os.listdir(root):
+              if not srname.startswith("smali"):
+                  continue
+              sr = os.path.join(root, srname)
+              for base, _, files in os.walk(sr):
+                  for fn in files:
+                      if not fn.endswith(".smali"):
+                          continue
+                      p = os.path.join(base, fn)
+                      try:
+                          data = open(p, encoding="utf-8", errors="ignore").read()
+                      except OSError:
+                          continue
+                      rel = os.path.relpath(p, root)
+                      lines = data.splitlines()
+                      cls = re.search(r"^\\.class .*? (L[^;]+;)", data, re.M)
+                      desc = cls.group(1) if cls else "unknown"
+                      if re.search(r"^\\.implements " + re.escape(translator) + r"$", data, re.M):
+                          impls.append((rel, desc))
+                          selected.add(p)
+                      if field in data or "pageTranslator" in data:
+                          for i, line in enumerate(lines):
+                              if field in line or "pageTranslator" in line:
+                                  nearby = " | ".join(lines[max(0,i-2):min(len(lines),i+3)])
+                                  field_refs.append((rel, i+1, nearby))
+                          selected.add(p)
+                      hits = []
+                      current_method = "(class scope)"
+                      for i, line in enumerate(lines):
+                          if line.startswith(".method "):
+                              current_method = line.strip()
+                          if "invoke-" in line and any((t + "->") in line for t in targets):
+                              hits.append((i+1, current_method, line.strip()))
+                      if hits:
+                          helper_calls.append((rel, desc, hits))
+                          selected.add(p)
+          for srname in os.listdir(root):
+              if not srname.startswith("smali"):
+                  continue
+              for rel in [
+                  "com/rlmobile/ascent/reader/app/ReaderHost.smali",
+                  "com/rlmobile/ascent/reader/app/ReaderHost$PageTranslator.smali",
+                  "com/rlmobile/ascent/reader/app/presentation/reader/appbars/ReaderAppBarsKt.smali",
+                  "com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali",
+                  "com/rlmobile/ascent/reader/app/ui/reader/PageTranslation.smali",
+                  "csb.smali", "n9i.smali", "j9i.smali", "woh.smali", "gbc.smali", "trb.smali",
+                  "znh.smali", "ehl.smali", "vzf.smali"
+              ]:
+                  p = os.path.join(root, srname, rel)
+                  if os.path.isfile(p):
+                      selected.add(p)
+          lines = [
+              "# PageTranslator assignment and OCR helper caller audit", "",
+              "This audit scans every decoded Smali file, not just the selected reader package.", "",
+              "## Direct PageTranslator implementations", "",
+              f"Count: {len(impls)}"
+          ]
+          if impls:
+              lines += [f"- {rel} — {desc}" for rel, desc in sorted(impls)]
+          else:
+              lines.append("- No class with a direct .implements PageTranslator declaration was found.")
+          lines += ["", "## pageTranslator field references and writes", f"Count: {len(field_refs)}"]
+          for rel, line_no, snippet in field_refs:
+              lines.append(f"- {rel}:{line_no} — {snippet}")
+          lines += ["", "## OCR / inpainting helper call sites", ""]
+          for rel, desc, hits in sorted(helper_calls):
+              lines += [f"### {rel} — {desc}"]
+              lines += [f"- line {n}, method {method}: {call}" for n, method, call in hits[:100]]
+              lines.append("")
+          for p in sorted(selected):
+              rel = os.path.relpath(p, root)
+              dest = os.path.join(outdir, rel)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              shutil.copy2(p, dest)
+          open("diagnostic-output/PAGETRANSLATOR-OCR-CALLER-AUDIT.md", "w", encoding="utf-8").write("\\n".join(lines) + "\\n")
+          print(f"Direct PageTranslator implementations: {len(impls)}; field references: {len(field_refs)}; OCR/helper caller classes: {len(helper_calls)}; extracted files: {len(selected)}")
+          PY
+          tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md
+
       - name: Commit readable diagnostic inventory to experiment branch
         run: |
           set -euo pipefail
