@@ -179,3 +179,19 @@ New verified additions:
 5. The PageTranslation interface call is confirmed, but the full decoded-Smali audit found zero direct PageTranslator implementations. The bridge to `com.rm.browser.ocr` remains unproven. The `m1c` and `ehl` inventory is confirmed for focused classes4, not yet exhaustive for all DEX files.
 
 Investigation state remains static-only. No APK or stable Shinbo/Kodomo baseline was modified.
+
+
+## Recognizer factory / Paddle model manager follow-up — 2026-12-10
+
+Detailed evidence is recorded in [ascent-ocr-recognizer-factory-paddle-manager-2026-12-10.md](ascent-ocr-recognizer-factory-paddle-manager-2026-12-10.md).
+
+New verified findings from p000_n9i.java.part01.txt:
+- n9i owns an app-private ocr-models directory through u9i and starts ascent-ocr-tidy housekeeping.
+- n9i.m30522b selects a model descriptor from a9i.f1686c using rkh; reads internal quick, threads and sure options from a5p.f436s.
+- An optional small recognizer can run first for one specific enum value (rkh.f77875e); exact enum label remains unknown.
+- Runtime objects are cached by key in a small list: same-enum runtimes are closed before replacement, and the oldest entry is evicted when two entries are already retained.
+- Memory pressure triggers cleanup through onTrimMemory; transient failures have a cooldown map.
+
+Dispatcher correction/confirmation from p000_woh: ehl is selected only when g5l.f31357e == null, g5l.f31354b.f26124m is false, and readproc is not in a5p.f435r. Otherwise bjh.invoke() is called directly. Enum ordinals 2/3/4 map to slots 1/2/3; all others map to slot 0.
+
+Unresolved: bjh.invoke() bridge, rkh enum names, a9i descriptors, u9i file/model semantics, b2k inference implementation, z3l mode labels, and the g5l/edk/ReadService protocol. The extraction directory currently lacks standalone source slices for bjh, rkh, g5l and edk, so these are explicitly not guessed.
