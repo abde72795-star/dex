@@ -227,3 +227,12 @@ Verified structural facts:
 - Code-item offsets and sizes are recorded in the dedicated report. The largest method is `j` (2,343 16-bit code units), followed by `f` (910) and `o` (644).
 
 Important correction: the earlier report's statement that the committed decoded-source directory lacked `b2k.smali` was accurate for that directory, but must not be generalized to the original APK. The original APK contains b2k; full instruction-level decoding remains the next task. No semantic assignments are yet made for the three session fields.
+
+
+## b2k instruction-reference pass — 2026-12-11
+
+New report: [Original DEX b2k instruction reference pass](ascent-ocr-b2k-original-dex-instruction-reference-pass-2026-12-11.md).
+
+Direct instruction-reference evidence now confirms: constructor provisions ONNX sessions, native-order direct FloatBuffer, ThreadLocal, fixed executor and atomic counters; `g` configures ONNX sessions and explicitly sets `session.intra_op.allow_spinning=0` and `mlas.disable_kleidiai=1`; `h` and `j` use `ExecutorService.invokeAll/Future.get`; `j` creates/runs ONNX tensors, reads output shape/buffers, builds and sorts geometry records, calls the `i9i` callback, dispatches region work and aggregates `u1k`; `o` is a FloatBuffer-backed ONNX inference primitive; `f` contains geometric calculations plus string reversal and mirrored bracket mapping for `()[]{}<>«»`.
+
+These are instruction-reference-level findings, not yet a complete Dalvik control-flow reconstruction. Tensor dimensions, session-to-model mapping, normalization constants, detection decode/NMS, crop policy, dictionary decode and exact ordering predicates remain unresolved. Do not claim complete Arabic bidi or vertical reading support from the reversal/bracket logic alone.
