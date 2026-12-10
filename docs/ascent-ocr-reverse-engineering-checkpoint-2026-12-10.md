@@ -735,3 +735,101 @@ Not established:
 ### 5. Next step
 
 The requested `rkh.java` inspection is now complete. Do not ask the user to rerun it. Next, trace the callers of `rkh.a()` and `rkh.b()` and inspect the model file manager/download verification path. Keep this reverse-engineering phase read-only.
+
+
+## Update — 2026-12-10: Call sites of rkh.a() and rkh.b() inspected
+
+### Evidence supplied from Termux
+
+The user ran recursive searches in:
+
+`~/ascent-ocr/classes4-only/sources/defpackage`
+
+Commands:
+
+```sh
+grep -RInE 'rkhVar\\.a\\(\\)|rkh\\.[a-z]\\.a\\(\\)' "$D" --include='*.java'
+grep -RInE 'rkhVar\\.b\\(\\)|rkh\\.[a-z]\\.b\\(\\)' "$D" --include='*.java'
+```
+
+The pasted terminal output returned the following matches.
+
+### 1. Caller of rkh.a()
+
+Exactly one match was shown:
+
+- `defpackage/znh.java:161`
+- Decompiled expression:
+  ```java
+  if (this.x || rkhVar.a()) {
+  ```
+
+Cross-reference with the already inspected `rkh.java`:
+- `rkh.a()` returns `ordinal() >= 5`.
+- Therefore this predicate is true for CYRILLIC, GREEK, ARABIC, DEVANAGARI, THAI, TAMIL, and TELUGU, and false for AUTO, LATIN, CHINESE, JAPANESE, and KOREAN.
+- The condition also becomes true when `this.x` is true, regardless of the predicate result.
+
+**Not yet established:** what the branch in `znh.java` actually controls. The single-line match is insufficient to label it as RTL handling, orientation handling, language routing, or any other specific behavior. Inspect surrounding lines in `znh.java` before interpreting it.
+
+### 2. Callers of rkh.b()
+
+Three matches were shown:
+
+- `defpackage/f9i.java:116`
+  ```java
+  arrayList3.add(j9i.a((u1k) it.next(), rkhVar.b()));
+  ```
+- `defpackage/e9i.java:123`
+  ```java
+  zxkVarA = j9i.a(new u1k(u1kVar.a, u1kVar.b, fArr), rkhVar.b());
+  ```
+- `defpackage/g9i.java:73`
+  ```java
+  arrayList4.add(j9i.a((u1k) it.next(), rkhVar.b()));
+  ```
+
+Cross-reference with `rkh.java`:
+- `rkh.b()` returns true only for CHINESE, JAPANESE, and KOREAN.
+- All three call sites pass this boolean as the second argument to `j9i.a(...)`.
+- This confirms that the CJK/Korean language classification influences a shared helper called `j9i.a` from three OCR processing paths.
+
+**Not yet established:** what `j9i.a` does with the boolean. It may affect geometry, ordering, cropping, or another transformation, but none of those interpretations is proven until `j9i.java` is inspected.
+
+### 3. Interpretation and confidence
+
+Verified from the supplied decompiled output:
+1. One discovered caller of `rkh.a()` is the conditional at `znh.java:161`.
+2. Three discovered callers of `rkh.b()` pass its boolean result into `j9i.a`.
+3. The predicate values and language groups are grounded in the previously supplied `rkh.java` source.
+
+Caution:
+- A recursive grep result is evidence of textual call sites in the searched decompiled Java tree; it is not proof that no additional indirect, differently named, or bytecode-only callers exist.
+- No surrounding method bodies for `znh.java`, `f9i.java`, `e9i.java`, `g9i.java`, or `j9i.java` were supplied in this step.
+- No conclusion about RTL correction or vertical-text reading order should be made from these call sites alone.
+
+### 4. Next focused inspection
+
+Inspect the shared helper first, then the caller context:
+
+```sh
+D=~/ascent-ocr/classes4-only/sources/defpackage
+
+echo "===== J9I CLASS ====="
+cat "$D/j9i.java"
+
+echo "===== ZNH CALLER CONTEXT ====="
+nl -ba "$D/znh.java" | sed -n '125,190p'
+
+echo "===== F9I CALLER CONTEXT ====="
+nl -ba "$D/f9i.java" | sed -n '90,135p'
+
+echo "===== E9I CALLER CONTEXT ====="
+nl -ba "$D/e9i.java" | sed -n '100,140p'
+
+echo "===== G9I CALLER CONTEXT ====="
+nl -ba "$D/g9i.java" | sed -n '50,90p'
+```
+
+Send the complete output before moving to another inspection. The immediate priority is to establish the exact behavior of `j9i.a(u1k, boolean)` and determine why its boolean parameter is true for CHINESE/JAPANESE/KOREAN only.
+
+This update records static decompilation evidence only. No APK, extracted application source, or Shinbo/Kodomo baseline files were modified.
