@@ -866,3 +866,89 @@ At lines 155-180, language is taken from `wohVar5.j`, defaulting to `rkh.e` (Lat
 - Confirmed: `j9i.a` constructs the output geometry object `zxk` and conditionally normalizes near-vertical quadrilaterals.
 - Confirmed: three inspected OCR result paths call it with `rkh.b()`.
 - Not yet established: why Chinese/Japanese/Korean need this normalization, what `MIN_JITTER_PCT` means in this context, and what downstream behavior is controlled by `znh` local variable `i`.
+
+
+## Update — 2026-12-10: znh branch continuation and MIN_JITTER_PCT search
+
+### Evidence supplied from Termux
+
+The user supplied output from three read-only inspections in:
+`~/ascent-ocr/classes4-only/sources/defpackage`.
+
+### 1. Full relevant continuation of `znh.java` (lines 180–270)
+
+Observed control flow:
+
+- The local integer `i` is set in the earlier language/flag branch and tested at line 182: `if (i != 0)`.
+- When nonzero, the coroutine calls `wohVar6.u1(bitmap, rkhVar, z2, this)` (line 192), storing the language and mode in coroutine fields first.
+- If this call throws an exception other than the explicitly excluded `RecogniserClosed`, and the exception message does not indicate an "optional module" issue, the code sets the global/static `n9i.l = true` and logs: `ML Kit cannot be had here; PP-OCR reads from now on (...)`.
+- The exception path then obtains the PP-OCR manager via `j9iVar.b(this.w.f)`, asks it for the recogniser state for the language, and may call `n9iVarB.d(bitmap, language, ...)` to obtain OCR results.
+- If the recogniser is resting or fetching and the language predicate `rkhVar2.a()` is true, the code throws the corresponding recogniser status exception rather than silently proceeding through the same fallback path.
+- The later excerpt begins a retry/alternate route and continues beyond the supplied range; its complete behavior is not yet established.
+
+### 2. Refined interpretation of `rkh.a()` in `znh.java`
+
+Earlier evidence established:
+- `rkh.a()` is true when `ordinal() >= 5`.
+- Thus it is true for CYRILLIC, GREEK, ARABIC, DEVANAGARI, THAI, TAMIL, and TELUGU; false for AUTO, LATIN, CHINESE, JAPANESE, and KOREAN.
+
+Combined with lines 161–192:
+- If `this.x` is true **or** `rkhVar.a()` is true, local `i` is set to zero.
+- The first `woh.u1(...)` call is guarded by `i != 0`, so that first call is skipped for those languages/conditions.
+- For languages where the predicate is false and other conditions permit it, `i` can become 1 and the first `u1` call is attempted.
+- The exception text explicitly associates failure of this first route with ML Kit unavailability and says PP-OCR will read from then on. This strongly suggests that the guarded first route is the ML Kit path, but the implementation of `woh.u1` itself has not yet been inspected here; retain this as a strong inference, not a fully proven method identity.
+
+**Important consequence:** Arabic is in the `ordinal() >= 5` group. The shown controller logic therefore bypasses the guarded first `u1` route for Arabic even when `this.x` is false. This is language-routing behavior, not evidence of RTL text reordering.
+
+### 3. Search for `MIN_JITTER_PCT` did not resolve its numeric value
+
+The user searched all decompiled classes4 Java sources for:
+`MIN_JITTER_PCT`.
+
+The search returned many unrelated usages of the same aliased constant, including UI alpha/animation values, numeric clamping, and other SDK-related code. It did **not** reveal the declaration or numeric value of the constant.
+
+Therefore:
+- The earlier `j9i.a` observation remains: the near-vertical CJK branch passes this constant as the `zxk` angle argument.
+- Do not call it zero, 0.5, or any other numeric value yet.
+- The symbol is decompiler-resolved through `UnityAdsConstants.SafeGuards.InitRequestRetryPolicy`; the exact constant definition must be found in the packaged Unity Ads SDK classes or DEX before interpreting its numeric value.
+- A public Unity Ads API documentation search did not establish this internal constant's value; no value is recorded from that web search.
+
+### 4. What this adds to the OCR architecture map
+
+Verified from supplied source output:
+1. The controller has a language-dependent gate before its first `woh.u1(...)` OCR route.
+2. The predicate group includes Arabic and several other scripts.
+3. A failure in the first route can mark ML Kit unavailable globally and switch subsequent processing toward PP-OCR.
+4. PP-OCR manager state and loading status are checked in the fallback logic.
+5. The numeric value behind `MIN_JITTER_PCT` remains unresolved.
+
+Not yet proven:
+- The full implementation and exact identity of `woh.u1` (inspect its declaration/body).
+- Whether the first route is always ML Kit or can dispatch internally based on additional settings.
+- The remainder of `znh.java` after line 270, including the complete retry/fallback state machine.
+- Any RTL text-order correction or vertical-column reading-order algorithm.
+- The numeric value of `MIN_JITTER_PCT`.
+
+### 5. Next focused inspection
+
+Do not repeat the previous grep or re-run the same excerpts. Next inspect:
+- `woh.u1(...)` declaration and implementation, including overloads/callers if needed.
+- `znh.java` lines 240–380 and 540–590 to complete the coroutine state machine and resumed-state behavior.
+- The actual Unity Ads class containing `SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT`, if present in the extracted DEX/decompiled sources.
+
+Suggested commands for the next step:
+
+```sh
+D=~/ascent-ocr/classes4-only/sources/defpackage
+
+echo "===== woh.u1 DECLARATION / IMPLEMENTATION ====="
+grep -RInE 'u1\(' "$D/woh.java" "$D" --include='*.java' | head -80
+
+echo "===== ZNH FALLBACK CONTINUATION ====="
+nl -ba "$D/znh.java" | sed -n '240,380p'
+
+echo "===== ZNH RESUMED STATE ====="
+nl -ba "$D/znh.java" | sed -n '540,590p'
+```
+
+Keep the investigation read-only. No APK, extracted application source, or Shinbo/Kodomo baseline files were modified by this checkpoint update.
