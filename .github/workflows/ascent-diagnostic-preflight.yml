@@ -449,6 +449,31 @@ jobs:
           PY
           tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md OCR-ENGINE-CALLGRAPH.md OCR-ENGINE-CALLGRAPH.json
 
+      - name: Inspect native libraries for OCR bridge and PageTranslator JNI symbols
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-output/native-audit
+          : > diagnostic-output/native-audit/OCR-JNI-STRING-HITS.txt
+          : > diagnostic-output/native-audit/OCR-JNI-SYMBOL-HITS.txt
+          find work/ascent-smali/lib -type f -name '*.so' -print0 2>/dev/null | while IFS= read -r -d '' so; do
+            echo "### $so" >> diagnostic-output/native-audit/OCR-JNI-STRING-HITS.txt
+            strings "$so" | grep -iE 'PageTranslator|com/rlmobile/ascent/reader|com\.rm\.browser\.ocr|OcrTranslate|PaddleOCR|ML Kit|translateStrip|inpaint' | head -200 >> diagnostic-output/native-audit/OCR-JNI-STRING-HITS.txt || true
+            echo "### $so" >> diagnostic-output/native-audit/OCR-JNI-SYMBOL-HITS.txt
+            readelf -Ws "$so" 2>/dev/null | grep -iE 'JNI_OnLoad|Java_.*(translate|ocr|reader|inpaint)|PageTranslator|OcrTranslate' | head -100 >> diagnostic-output/native-audit/OCR-JNI-SYMBOL-HITS.txt || true
+          done
+          {
+            echo "# Native OCR / PageTranslator bridge audit"
+            echo
+            echo "Scans strings and exported/imported ELF symbols from bundled native libraries. Absence of matches does not exclude obfuscated or dynamically resolved JNI."
+            echo
+            echo "## String matches"
+            cat diagnostic-output/native-audit/OCR-JNI-STRING-HITS.txt
+            echo
+            echo "## JNI / symbol matches"
+            cat diagnostic-output/native-audit/OCR-JNI-SYMBOL-HITS.txt
+          } > diagnostic-output/NATIVE-OCR-JNI-AUDIT.md
+          tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md OCR-ENGINE-CALLGRAPH.md OCR-ENGINE-CALLGRAPH.json NATIVE-OCR-JNI-AUDIT.md native-audit
+
       - name: Commit readable diagnostic inventory to experiment branch
         run: |
           set -euo pipefail
