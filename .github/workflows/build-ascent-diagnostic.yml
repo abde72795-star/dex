@@ -10,7 +10,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -18,16 +18,20 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Configure preinstalled Android SDK
+      - name: Locate preinstalled Android build tools
         run: |
           set -euo pipefail
-          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
-          echo "/usr/local/lib/android/sdk/cmdline-tools/16.0/bin" >> "$GITHUB_PATH"
-          echo "/usr/local/lib/android/sdk/platform-tools" >> "$GITHUB_PATH"
-          echo "/usr/local/lib/android/sdk/build-tools/35.0.0" >> "$GITHUB_PATH"
-          test -x /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager
-          yes | /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager --licenses >/dev/null || true
-          /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager "build-tools;35.0.0" "platforms;android-35"
+          SDK=/usr/local/lib/android/sdk
+          test -d "$SDK"
+          BT="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          test -n "$BT"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_BUILD_TOOLS=$BT" >> "$GITHUB_ENV"
+          echo "$BT" >> "$GITHUB_PATH"
+          test -x "$BT/zipalign"
+          test -x "$BT/apksigner"
+          test -x "$BT/aapt"
+          ls "$SDK/platforms"
       - name: Download original APK
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,13 +59,13 @@ jobs:
         run: |
           set -euo pipefail
           java -jar work-apktool.jar b work/base -o work/diagnostic-unsigned.apk
-          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f -p 4 work/diagnostic-unsigned.apk work/diagnostic-aligned.apk
+          "$ANDROID_BUILD_TOOLS/zipalign" -f -p 4 work/diagnostic-unsigned.apk work/diagnostic-aligned.apk
       - name: Sign side-by-side package
         run: |
           set -euo pipefail
           keytool -genkeypair -v -keystore work/diagnostic.jks -storepass test-pass-123 -keypass test-pass-123 -alias diagnostic -dname "CN=Ascent Diagnostic, O=Experimental, C=DZ" -keyalg RSA -keysize 2048 -validity 10000
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks work/diagnostic.jks --ks-key-alias diagnostic --ks-pass pass:test-pass-123 --key-pass pass:test-pass-123 --out work/Ascent-Diagnostic.apk work/diagnostic-aligned.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose work/Ascent-Diagnostic.apk
+          "$ANDROID_BUILD_TOOLS/apksigner" sign --ks work/diagnostic.jks --ks-key-alias diagnostic --ks-pass pass:test-pass-123 --key-pass pass:test-pass-123 --out work/Ascent-Diagnostic.apk work/diagnostic-aligned.apk
+          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose work/Ascent-Diagnostic.apk
           sha256sum work/Ascent-Diagnostic.apk > work/Ascent-Diagnostic.apk.sha256
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
