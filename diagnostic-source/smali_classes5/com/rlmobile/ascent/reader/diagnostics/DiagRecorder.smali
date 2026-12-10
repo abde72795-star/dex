@@ -108,3 +108,5 @@
     invoke-virtual {v2}, Landroid/widget/Toast;->show()V
     return-void
 .end method
+
+# rebuild trigger: API-37 resources are preserved by apktool --no-res build mode
