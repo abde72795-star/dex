@@ -952,3 +952,28 @@ nl -ba "$D/znh.java" | sed -n '540,590p'
 ```
 
 Keep the investigation read-only. No APK, extracted application source, or Shinbo/Kodomo baseline files were modified by this checkpoint update.
+
+
+## 2026-12-10 — woh.u1 implementation and znh fallback continuation
+
+### Directly observed from the user's decompiled output
+
+- `woh.java:26692` declares `public final Object u1(Bitmap bitmap, rkh rkhVar, boolean z, ContinuationImpl continuationImpl) throws Throwable`. This confirms the exact implementation entry point exists in the decompiled `woh` class, but its body has not yet been inspected.
+- Call sites found: `snh.java:25` passes null bitmap/language and false; `znh.java:192`, `:258`, and `:404` call it with the current bitmap, language, and flags.
+- In `znh.java:240-243`, the path returns an empty list immediately when `rkhVar2.a()` is true at that point.
+- At `:244-343`, exceptions from the `u1` attempt are classified. `RecogniserClosed` is rethrown. A special optional-module timing branch consults `vzf.a` and `INIT_TIMEOUT_MS`. When `this.x` is false, recognizer state can result in `RecogniserResting`, `RecogniserFetching`, `RecogniserUnavailable`, an empty list, or return of the coroutine state.
+- When `this.x` is true, the fallback consults the PP-OCR recognizer manager: `n9iVarB2.l(rkhVar2).ordinal()`. For ordinal 0, it logs that ML Kit recognizers cannot be used and PP-OCR recognizers worked, then calls `n9iVarB2.d(this.z, rkhVar2, this.w.V(), z3lVar)` and returns its non-null result.
+- Other recognizer-state ordinals branch to empty results, coroutine return, or `RecogniserUnavailable`; the decompiled control flow around lines 332-343 is compact/possibly imperfect, so do not over-interpret those ordinal branches.
+- The resumed-state excerpt at `:540-570` repeats the PP-OCR fallback shape: inspect recognizer state, log the ML Kit-unavailable message, invoke `n9i.d(...)`, return a non-null list, otherwise rethrow the caught exception.
+- The user's pasted decompilation contains a suspicious condition at `:270`: `message2 == null && StringsKt.contains(message2, "optional module", true)`. Since the second operand would receive null when the first is true, this may be a decompiler/control-flow reconstruction artifact or a source-level oddity. Treat it as unresolved; do not silently rewrite it as OR.
+
+### Interpretation / confidence
+
+- Strongly supported: `woh.u1` is the first OCR attempt path and the controller has an explicit PP-OCR fallback path mediated by `n9i`.
+- The earlier interpretation that the first path is ML Kit is strengthened by the explicit fallback log text, but the actual `woh.u1` body still must be inspected before asserting its implementation details.
+- This output still does not demonstrate RTL reading-order correction or Arabic text-order handling. The `rkh.a()` language gate remains routing logic, not proof of text-order normalization.
+- The excerpt does not establish the meaning of the boolean `z` passed to `u1`, nor the full coroutine state machine.
+
+### Next inspection target
+
+Inspect `woh.java` around lines 26640–26880 (and any helper methods called by `u1`) to identify the actual recognizer API, language mapping, result conversion, and whether it performs any ordering/geometry transformations.
