@@ -89,7 +89,10 @@ jobs:
           # Apktool's bundled aapt2 does not know Android 17 manifest attributes.
           # Drop only these optional platform attributes; retain all manifest components.
           s = re.sub(r'\s+android:(?:zygotePreloadNativeLib|nativeService)="[^"]*"', '', s)
-          p.write_text(s)
+         # Use a normal, bounded version code instead of the signed-int maximum.
+         s = re.sub(r'android:versionCode="[^"]+"', 'android:versionCode="1031"', s, count=1)
+         s = re.sub(r'android:versionName="[^"]+"', 'android:versionName="1.0.30-diagnostic"', s, count=1)
+         p.write_text(s)
           PY
           grep -q 'DiagMenu;->show' work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
       - name: Rebuild and align
@@ -104,6 +107,25 @@ jobs:
           "$ANDROID_BUILD_TOOLS/apksigner" sign --ks work/diagnostic.jks --ks-key-alias diagnostic --ks-pass pass:test-pass-123 --key-pass pass:test-pass-123 --out work/Ascent-Diagnostic.apk work/diagnostic-aligned.apk
           "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose work/Ascent-Diagnostic.apk
           sha256sum work/Ascent-Diagnostic.apk > work/Ascent-Diagnostic.apk.sha256
+      - name: Validate APK compatibility for Android 15 ARM64 devices
+        run: |
+          set -euo pipefail
+          APK=work/Ascent-Diagnostic.apk
+          echo "=== APK archive integrity ==="
+          unzip -t "$APK" | tail -2
+          echo "=== Package metadata ==="
+          "$ANDROID_BUILD_TOOLS/aapt" dump badging "$APK" | tee work/badging.txt
+          grep -F "package: name='com.rlmobile.ascent.diagnostic'" work/badging.txt
+          echo "=== Native ABI directories ==="
+          unzip -Z1 "$APK" | awk -F/ '$1=="lib" && NF>=3 {print $2}' | sort -u | tee work/abis.txt
+          grep -qx "arm64-v8a" work/abis.txt || { echo "ERROR: arm64-v8a native libraries missing"; exit 1; }
+          echo "=== SDK and hardware feature declarations ==="
+          "$ANDROID_BUILD_TOOLS/aapt" dump xmltree "$APK" AndroidManifest.xml | grep -E 'uses-sdk|sdkVersion|minSdkVersion|targetSdkVersion|maxSdkVersion|uses-feature|glEsVersion|name=' | head -100 || true
+          echo "=== APK size and digest ==="
+          ls -lh "$APK"
+          sha256sum "$APK"
+          echo "=== Signature verification ==="
+          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
       - name: Verify package identity and publish APK release
         env:
           GH_TOKEN: ${{ github.token }}
