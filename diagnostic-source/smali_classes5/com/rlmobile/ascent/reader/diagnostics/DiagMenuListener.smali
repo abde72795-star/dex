@@ -21,7 +21,7 @@
     iget-object v0, p0, Lcom/rlmobile/ascent/reader/diagnostics/DiagMenuListener;->activity:Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;
     iget-object v1, p0, Lcom/rlmobile/ascent/reader/diagnostics/DiagMenuListener;->settings:Lcom/rlmobile/ascent/reader/app/ReaderHost$TranslateSettings;
     iget-object v2, p0, Lcom/rlmobile/ascent/reader/diagnostics/DiagMenuListener;->composer:Lckg;
-    invoke-static {v0, v1, v2}, Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;->AppBars$lambda$26$0$original(Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;Lcom/rlmobile/ascent/reader/app/ReaderHost$TranslateSettings;Lckg;)Lkotlin/Unit;
+    invoke-static {v0, v1, v2}, Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;->AppBars$lambda$26$0(Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;Lcom/rlmobile/ascent/reader/app/ReaderHost$TranslateSettings;Lckg;)Lkotlin/Unit;
     return-void
 
     :item_one
