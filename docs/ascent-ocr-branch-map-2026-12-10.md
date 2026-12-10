@@ -204,3 +204,12 @@ Detailed record: [ascent-ocr-model-registry-a9i-smali-2026-12-10.md](ascent-ocr-
 New direct Smali finding: a9i declares a pinned PP-OCRv6 tiny detector (det.onnx), a separate PP-OCRv6 tiny quick recognizer (quick.onnx + quick.yml), and maps rkh constants to recognizers: e→detector; f/g→same Latin PP-OCRv5 mobile descriptor; h→PP-OCRv6 small Han; i→PP-OCRv5 Cyrillic; j→Greek; k→Korean; l→Arabic; m→Devanagari; n→Thai; o→Tamil; p→Telugu. Each z8i model descriptor embeds expected byte length, filename, immutable Hugging Face revision URL and SHA-256. Hash verification itself remains to be proven in u9i.
 
 This confirms an Arabic-specific recognizer model exists, but does not establish Arabic RTL ordering behavior. It also shows a separate detector descriptor and quick recognizer. The enum declaration order/names still require rkh.smali; do not conflate the a9i field letters with verified semantic enum names.
+
+
+## b2k runtime caller investigation — 2026-12-10
+
+Detailed evidence and the explicit source gap are recorded in [ascent-ocr-b2k-paddle-runtime-investigation-2026-12-10.md](ascent-ocr-b2k-paddle-runtime-investigation-2026-12-10.md).
+
+Directly verified from `n9i.smali` and `g9i.smali`: `n9i` constructs `b2k` from detector file, selected model file, parsed model metadata, a profile boolean, thread count, `i2k` runtime configuration, and optional `f2k` quick-recognizer configuration. `g9i` converts the Bitmap to `int[]` via `lpj.a`, calls `b2k.j(pixels,width,height,i9i callback)`, reads timing slots from `b2k.u`, and reads the ML-Kit-unread box count from `b2k.n`. Timing log labels slots 0/1 detector, 2 boxes, and 4 recognizer; slot 3 remains unknown.
+
+The actual `b2k.smali` body is absent from the committed recursive tree (637 entries) and no indexed code-search result was found. Consequently preprocessing, tensor shapes, ONNX API, detector decoding/NMS, crop batching, dictionary decoding, and reading order remain unverified. No claim is made that the internal `b2k` implementation has been reconstructed. See the dedicated report for exact evidence and extraction targets.
