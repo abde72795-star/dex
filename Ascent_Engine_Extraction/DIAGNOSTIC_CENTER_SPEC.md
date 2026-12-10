@@ -120,3 +120,27 @@ For every transformation:
 8. Exported report contains no credentials, auth headers, or private filesystem paths.
 9. The experimental APK has a distinct package ID and test signing key, passes APK signature verification, and installs alongside the original.
 10. Original APK hash and original branch remain unchanged.
+
+
+## Reader-toolbar entry and master switch (user-requested requirement)
+
+### Placement
+- Add the Diagnostic Center entry directly inside the existing in-reader controls/reader toolbar, beside the existing reader tools.
+- Do not place it on the home screen, in the app drawer, in global settings, or as a floating system overlay.
+- It must be reachable quickly while a page is open, without leaving the reader.
+
+### Single-point enable/disable
+- The reader-toolbar control is the only place that can enable or disable diagnostic capture.
+- Default state is OFF after installation and after each fresh app process unless a safe persisted preference is deliberately implemented and verified.
+- Tap once to turn diagnostics ON; tap again to turn diagnostics OFF and close the active capture session.
+- OFF means no diagnostic tracing, no stage-image capture, no diagnostic network/file export, and no extra pipeline work beyond the minimum state check needed by the control.
+- ON records only the reader processing pipeline and page(s) processed while ON. It must not start OCR or translation by itself and must not alter normal reader behavior.
+- Show an unmistakable visual state: neutral icon when OFF, highlighted/active icon when ON. Include accessible content descriptions and Arabic UI strings where the app's localization supports them.
+- If the user leaves the reader while ON, stop capture automatically; do not keep collecting in the background.
+- Opening the diagnostic details/report must be reachable from the same reader-toolbar control while capture is ON. Turning capture OFF must remain possible without opening a separate screen.
+
+### Implementation constraints
+- First identify the actual reader activity/view and the control-construction path in the decoded Smali. Do not guess a class or inject into Chromium/browser controls merely because those classes are present in the APK.
+- Reuse the reader's existing toolbar layout and lifecycle. Avoid a persistent overlay or a new permission.
+- Keep diagnostic UI and recorder isolated behind one master enabled flag. Every instrumentation hook must fast-return when OFF.
+- Do not claim this UI is implemented until a rebuilt APK is installed/tested and the toggle is verified in the reader.
