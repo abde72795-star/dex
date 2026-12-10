@@ -17,9 +17,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
       - name: Prepare Android tools
         run: |
-          yes | sdkmanager --licenses
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
           sdkmanager "build-tools;35.0.0" "platforms;android-35"
       - name: Download original package
         env:
@@ -34,3 +37,25 @@ jobs:
           java -jar apktool.jar d -f work/base.apk -o work/base
           test -d diagnostic-source/smali_classes5
           test -f work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
+
+      - name: Validate Smali sources
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path("diagnostic-source/smali_classes5")
+          files=list(root.rglob("*.smali"))
+          assert len(files)>=3, f"Expected diagnostic Smali files, got {len(files)}"
+          for p in files:
+              s=p.read_text()
+              assert s.count(".method ")==s.count(".end method"), f"Method block mismatch: {p}"
+              assert s.count(".class ")==1, f"Class declaration mismatch: {p}"
+          print("Validated",len(files),"Smali source files")
+          PY
+      - name: Upload decoded baseline and diagnostics as validation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-source-validation
+          path: |
+            diagnostic-source/
+            work/base/AndroidManifest.xml
