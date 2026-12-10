@@ -381,6 +381,74 @@ jobs:
           PY
           tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md
 
+      - name: Build full OCR engine caller graph and translation endpoint inventory
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, json
+          root = "work/ascent-smali"
+          targets = {
+              "La5p;": "image_pipeline_a5p",
+              "Lwoh;": "ocr_translation_coordinator_woh",
+              "Lznh;": "mlkit_paddle_fallback_znh",
+              "La9i;": "paddle_model_registry_a9i",
+              "Ltrb;": "inpainting_trb",
+              "Lgbc;": "inpainting_gbc",
+              "Lvzf;": "ocr_status_vzf",
+              "Lehl;": "ocr_status_ehl",
+              "Lcom/rm/browser/ocr/read/ReadService;": "ocr_read_service",
+              "Lcom/rm/browser/ocr/decode/DecodeService;": "ocr_decode_service",
+              "Lcom/rlmobile/ascent/reader/app/ReaderHost$PageTranslator;": "reader_page_translator",
+          }
+          rows = []
+          translation = []
+          network = re.compile(r'https?://[^\\s\"<>]+|translate\\.google|translation\\.google|googleapis|deepl|mymemory|yandex|microsofttranslator', re.I)
+          invoke = re.compile(r'^\\s*(invoke-\\S+)\\s+\\{[^}]*\\},\\s*(L[^;]+;)->([^ (]+)\\(([^)]*)\\)([^\\s,]+)?')
+          for srname in os.listdir(root):
+              if not srname.startswith("smali"):
+                  continue
+              sr = os.path.join(root, srname)
+              for base, _, files in os.walk(sr):
+                  for fn in files:
+                      if not fn.endswith(".smali"):
+                          continue
+                      p = os.path.join(base, fn)
+                      try:
+                          data = open(p, encoding="utf-8", errors="ignore").read()
+                      except OSError:
+                          continue
+                      rel = os.path.relpath(p, root)
+                      current = "(class scope)"
+                      for n, line in enumerate(data.splitlines(), 1):
+                          if line.startswith(".method "):
+                              current = line.strip()
+                          for desc, label in targets.items():
+                              if desc in line and ("invoke-" in line or ".field " in line or ".annotation" in line):
+                                  rows.append({"file": rel, "line": n, "method": current, "target": label, "code": line.strip()[:500]})
+                          if network.search(line):
+                              translation.append({"file": rel, "line": n, "method": current, "code": line.strip()[:500]})
+          rows.sort(key=lambda x:(x["target"],x["file"],x["line"]))
+          translation.sort(key=lambda x:(x["file"],x["line"]))
+          os.makedirs("diagnostic-output", exist_ok=True)
+          with open("diagnostic-output/OCR-ENGINE-CALLGRAPH.json","w",encoding="utf-8") as f:
+              json.dump({"targets":targets,"references":rows,"translation_endpoint_candidates":translation},f,ensure_ascii=False,indent=2)
+          out = ["# Full OCR engine caller graph and translation endpoint candidates","",
+                 "Generated from all decoded Smali files. A reference is static evidence, not proof that the path runs in the reader.","",
+                 "## OCR component references",""]
+          for label in targets.values():
+              found=[x for x in rows if x["target"]==label]
+              out += [f"### {label} — {len(found)} references"]
+              for x in found[:180]:
+                  out.append(f"- {x['file']}:{x['line']} — {x['method']} — {x['code']}")
+              out.append("")
+          out += ["## Translation/network endpoint candidates", ""]
+          for x in translation[:500]:
+              out.append(f"- {x['file']}:{x['line']} — {x['method']} — {x['code']}")
+          open("diagnostic-output/OCR-ENGINE-CALLGRAPH.md","w",encoding="utf-8").write("\\n".join(out)+"\\n")
+          print(f"Recorded {len(rows)} OCR component references and {len(translation)} endpoint candidates")
+          PY
+          tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md OCR-ENGINE-CALLGRAPH.md OCR-ENGINE-CALLGRAPH.json
+
       - name: Commit readable diagnostic inventory to experiment branch
         run: |
           set -euo pipefail
