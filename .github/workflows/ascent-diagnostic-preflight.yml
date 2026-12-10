@@ -209,6 +209,70 @@ jobs:
           print(f"Selected {len(selected)} Smali files for reader/OCR inspection")
           PY
           tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md
+      - name: Trace concrete translator, OCR, inpainting and render call sites
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, shutil
+          root = "work/ascent-smali"
+          outdir = "diagnostic-output/reader-source"
+          os.makedirs(outdir, exist_ok=True)
+          roots = [os.path.join(root, d) for d in os.listdir(root) if d.startswith("smali")]
+          translator_desc = "Lcom/rlmobile/ascent/reader/app/ReaderHost$PageTranslator;"
+          selected = set()
+          evidence = []
+          patterns = re.compile(r"translateStrip|PageTranslator|Inpainter|PP-OCR|PaddleOCR|opencv|OpenCV|inpaint", re.I)
+          for sr in roots:
+              for base, _, files in os.walk(sr):
+                  for fn in files:
+                      if not fn.endswith(".smali"):
+                          continue
+                      p = os.path.join(base, fn)
+                      try:
+                          data = open(p, encoding="utf-8", errors="ignore").read()
+                      except OSError:
+                          continue
+                      rel = os.path.relpath(p, root)
+                      cls = re.search(r"^\.class .*? (L[^;]+;)", data, re.M)
+                      desc = cls.group(1) if cls else "descriptor unavailable"
+                      implements = re.findall(r"^\.implements (L[^;]+;)", data, re.M)
+                      methods = re.findall(r"^\.method .*? ([^ (]+)\(([^)]*)\)([^ ]*)", data, re.M)
+                      translator_impl = translator_desc in implements
+                      has_translator_ref = translator_desc in data or "translateStrip(" in data or "->translateStrip" in data
+                      has_ocr_marker = bool(patterns.search(data))
+                      named_required = (
+                          rel.endswith("/com/rlmobile/ascent/reader/app/ReaderHost.smali")
+                          or rel.endswith("/com/rlmobile/ascent/reader/app/presentation/reader/appbars/ReaderAppBarsKt.smali")
+                          or rel.endswith("/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali")
+                          or rel.endswith("/com/rlmobile/ascent/reader/app/ui/reader/PageTranslation.smali")
+                      )
+                      if translator_impl or has_translator_ref or named_required or has_ocr_marker:
+                          selected.add(p)
+                      if translator_impl or has_translator_ref or (has_ocr_marker and re.search(r"Inpainter|PP-OCR|PaddleOCR|inpaint", data, re.I)):
+                          evidence.append((rel, desc, translator_impl, has_translator_ref,
+                                           [m[0] + "(" + m[1] + ")" + m[2] for m in methods if re.search(r"translateStrip|translate|ocr|read|decode|inpaint|render|draw|compose", m[0], re.I)][:80]))
+          lines = [
+              "# Concrete pipeline trace candidates", "",
+              "Generated from the verified decoded APK. A class is a confirmed implementation only when it explicitly implements PageTranslator; references alone are call-site evidence, not proof of runtime reachability.", "",
+              "## Translator implementation and call-site evidence", ""
+          ]
+          for rel, desc, impl, ref, methods in sorted(evidence):
+              lines += [f"### {rel}", f"- Class: `{desc}`", f"- Implements PageTranslator: {'YES' if impl else 'NO'}", f"- References PageTranslator/translateStrip: {'YES' if ref else 'NO'}"]
+              if methods:
+                  lines += ["- Relevant methods:"] + ["  - `" + m + "`" for m in methods]
+              lines.append("")
+          lines += ["## Extracted source files", ""]
+          for p in sorted(selected):
+              rel = os.path.relpath(p, root)
+              dest = os.path.join(outdir, rel)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              shutil.copy2(p, dest)
+              lines.append("- " + rel)
+          open("diagnostic-output/PIPELINE-CALLGRAPH-CANDIDATES.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          print(f"Extracted {len(selected)} candidate source files; {len(evidence)} translator/OCR evidence files")
+          PY
+          tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md
+
       - name: Commit readable diagnostic inventory to experiment branch
         run: |
           set -euo pipefail
