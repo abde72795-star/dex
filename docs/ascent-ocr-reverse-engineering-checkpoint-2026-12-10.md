@@ -977,3 +977,56 @@ Keep the investigation read-only. No APK, extracted application source, or Shinb
 ### Next inspection target
 
 Inspect `woh.java` around lines 26640–26880 (and any helper methods called by `u1`) to identify the actual recognizer API, language mapping, result conversion, and whether it performs any ordering/geometry transformations.
+
+
+## Update — 2026-12-10: woh.u1 entry point inspected
+
+### Directly observed from the supplied Termux/JADX output
+
+File:
+`~/ascent-ocr/classes4-only/sources/defpackage/woh.java`
+
+Method:
+`u1(Bitmap bitmap, rkh rkhVar, boolean z, ContinuationImpl continuationImpl)`
+
+- The method maintains a reusable recognizer instance in `this.Q`.
+- It searches `this.w1` for a cached recognizer associated with the exact same language object (`rkhVar)); when found, it removes and reuses that instance.
+- If no cached instance is reused, it creates one through `D1(rkhVar)`.
+- When `z` is false, it closes the other recognizers held in `w1` and clears that cache list.
+- For input bitmaps with width or height below 32 pixels, it creates a temporary bitmap at least 32×32, fills it white, and draws the original bitmap onto it.
+- It dispatches the worker block `ymh` using `withContext(Dispatchers.IO, ...)`, so that work runs on the Kotlin IO dispatcher.
+- After successful processing, it converts the result to a list, recycles the temporary bitmap when one was created, and clears the language's optional-module timing entry when applicable.
+- The method has explicit handling for `ReadingProcessDied`, `RecogniserClosed`, and exceptions whose messages mention an optional module. In the optional-module case it updates the timing tracker before rethrowing.
+
+### What this establishes
+
+- `woh.u1` is a recognizer lifecycle/cache and dispatch entry point.
+- The actual work is delegated to `ymh`; the inspected `u1` body does not itself reveal the OCR inference implementation or text-order correction.
+- `D1(rkhVar)` is the recognizer factory that must be traced to identify the concrete recognizer selected for each language.
+- The exact behavior of the `ymh` worker remains unverified until its source is inspected.
+
+### Important limits
+
+- This inspection does not prove that `u1` itself performs RTL reordering, vertical-column ordering, or OCR recognition.
+- It does not establish the meaning of the boolean parameter `z`.
+- It does not yet prove the precise implementation selected by `D1(rkhVar)`.
+- No APK, extracted application files, or Shinbo/Kodomo baseline files were modified.
+
+### Next focused inspection
+
+Inspect `ymh.java` and its call sites to trace the actual worker operation:
+
+```sh
+D=~/ascent-ocr/classes4-only/sources/defpackage
+
+echo "===== YMH SOURCE ====="
+cat "$D/ymh.java"
+
+echo "===== YMH CLASS DECLARATION ====="
+grep -nE 'class ymh|invokeSuspend|invoke\\(|Bitmap|rkh|ggi|List' "$D/ymh.java"
+
+echo "===== YMH CALLERS ====="
+grep -RIn 'new ymh' "$D" --include='*.java'
+```
+
+After that, inspect `D1(rkhVar)` and trace any recognizer methods called by `ymh`. Keep the investigation read-only.
