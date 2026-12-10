@@ -52,9 +52,43 @@ jobs:
           mkdir -p work/base/smali_classes5
           cp -R diagnostic-source/smali_classes5/com work/base/smali_classes5/
           test -f work/base/smali_classes5/com/rlmobile/ascent/reader/diagnostics/DiagRecorder.smali
-          # Do not hijack the normal translate click path. Keep original reader behavior intact.
-          # Entry-point integration is added only after verifying the actual Compose long-press callback.
-          grep -q 'PageTranslation' work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
+          # Route the existing reader translate-toolbar callback through the diagnostic menu.
+          # The first menu item invokes the original translation callback unchanged.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali")
+          s = p.read_text()
+          start = ".method public static synthetic t0(Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;Lcom/rlmobile/ascent/reader/app/ReaderHost$TranslateSettings;Lckg;)Lkotlin/Unit;"
+          end = ".end method"
+          i = s.find(start)
+          if i < 0:
+              raise SystemExit("Reader translate callback t0 not found; refusing unsafe patch")
+          j = s.find(end, i)
+          if j < 0:
+              raise SystemExit("Reader translate callback end not found")
+          j += len(end)
+          method = """ .method public static synthetic t0(Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;Lcom/rlmobile/ascent/reader/app/ReaderHost$TranslateSettings;Lckg;)Lkotlin/Unit;
+              .locals 0
+              invoke-static {p0, p1, p2}, Lcom/rlmobile/ascent/reader/diagnostics/DiagMenu;->show(Lcom/rlmobile/ascent/reader/app/ui/reader/ReaderActivity;Lcom/rlmobile/ascent/reader/app/ReaderHost$TranslateSettings;Lckg;)V
+              sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+              return-object p0
+          .end method"""
+          s = s[:i] + method + s[j:]
+          p.write_text(s)
+          PY
+          # Make the experiment install alongside the original app.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("work/base/AndroidManifest.xml")
+          s = p.read_text()
+          if 'package="com.rlmobile.ascent"' not in s:
+              raise SystemExit("Unexpected original package id; refusing to continue")
+          s = s.replace('package="com.rlmobile.ascent"', 'package="com.rlmobile.ascent.diagnostic"', 1)
+          s = re.sub(r'(android:authorities="[^"]*)com\\.rlmobile\\.ascent', r'\\1com.rlmobile.ascent.diagnostic', s)
+          p.write_text(s)
+          PY
+          grep -q 'DiagMenu;->show' work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
       - name: Rebuild and align
         run: |
           set -euo pipefail
