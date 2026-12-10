@@ -195,3 +195,12 @@ New verified findings from p000_n9i.java.part01.txt:
 Dispatcher correction/confirmation from p000_woh: ehl is selected only when g5l.f31357e == null, g5l.f31354b.f26124m is false, and readproc is not in a5p.f435r. Otherwise bjh.invoke() is called directly. Enum ordinals 2/3/4 map to slots 1/2/3; all others map to slot 0.
 
 Unresolved: bjh.invoke() bridge, rkh enum names, a9i descriptors, u9i file/model semantics, b2k inference implementation, z3l mode labels, and the g5l/edk/ReadService protocol. The extraction directory currently lacks standalone source slices for bjh, rkh, g5l and edk, so these are explicitly not guessed.
+
+
+## Model registry decoded from a9i.smali — 2026-12-10
+
+Detailed record: [ascent-ocr-model-registry-a9i-smali-2026-12-10.md](ascent-ocr-model-registry-a9i-smali-2026-12-10.md).
+
+New direct Smali finding: a9i declares a pinned PP-OCRv6 tiny detector (det.onnx), a separate PP-OCRv6 tiny quick recognizer (quick.onnx + quick.yml), and maps rkh constants to recognizers: e→detector; f/g→same Latin PP-OCRv5 mobile descriptor; h→PP-OCRv6 small Han; i→PP-OCRv5 Cyrillic; j→Greek; k→Korean; l→Arabic; m→Devanagari; n→Thai; o→Tamil; p→Telugu. Each z8i model descriptor embeds expected byte length, filename, immutable Hugging Face revision URL and SHA-256. Hash verification itself remains to be proven in u9i.
+
+This confirms an Arabic-specific recognizer model exists, but does not establish Arabic RTL ordering behavior. It also shows a separate detector descriptor and quick recognizer. The enum declaration order/names still require rkh.smali; do not conflate the a9i field letters with verified semantic enum names.
