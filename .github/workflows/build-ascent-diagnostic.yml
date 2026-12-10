@@ -85,7 +85,10 @@ jobs:
           if 'package="com.rlmobile.ascent"' not in s:
               raise SystemExit("Unexpected original package id; refusing to continue")
           s = s.replace('package="com.rlmobile.ascent"', 'package="com.rlmobile.ascent.diagnostic"', 1)
-          s = re.sub(r'(android:authorities="[^"]*)com\\.rlmobile\\.ascent', r'\\1com.rlmobile.ascent.diagnostic', s)
+          s = re.sub(r'(android:authorities="[^"]*)com\.rlmobile\.ascent', r'\1com.rlmobile.ascent.diagnostic', s)
+          # Apktool's bundled aapt2 does not know Android 17 manifest attributes.
+          # Drop only these optional platform attributes; retain all manifest components.
+          s = re.sub(r'\s+android:(?:zygotePreloadNativeLib|nativeService)="[^"]*"', '', s)
           p.write_text(s)
           PY
           grep -q 'DiagMenu;->show' work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
