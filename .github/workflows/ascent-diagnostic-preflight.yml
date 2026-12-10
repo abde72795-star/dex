@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - ascent-diagnostic-experiment
+    paths-ignore:
+      - "diagnostic-output/**"
   workflow_dispatch:
 
 permissions:
@@ -72,6 +74,17 @@ jobs:
             work/ascent-smali/smali* 2>/dev/null > diagnostic-output/ocr-smali-hits.txt || true
           tar -czf ascent-smali-candidates.tar.gz -C work/ascent-smali .
           tar -czf ascent-diagnostic-report.tar.gz -C diagnostic-output .
+
+      - name: Commit readable diagnostic inventory to experiment branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diagnostic-output/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated Ascent diagnostic inventory"
+            git push origin HEAD:ascent-diagnostic-experiment
+          fi
 
       - name: Publish diagnostic bundle as GitHub Release
         env:
