@@ -144,6 +144,71 @@ jobs:
           open("diagnostic-output/READER-UI-INTEGRATION-MAP.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
           PY
 
+      - name: Extract app-owned reader and OCR integration sources
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-output/reader-source
+          python3 - <<'PY'
+          import os, re, shutil
+          root = "work/ascent-smali"
+          outdir = "diagnostic-output/reader-source"
+          os.makedirs(outdir, exist_ok=True)
+          roots = [os.path.join(root, d) for d in os.listdir(root) if d.startswith("smali")]
+          selected = set()
+          for sr in roots:
+              reader = os.path.join(sr, "com/rlmobile/ascent/reader/app/ui/reader")
+              if os.path.isdir(reader):
+                  for base, _, files in os.walk(reader):
+                      for fn in files:
+                          if fn.endswith(".smali"):
+                              selected.add(os.path.join(base, fn))
+              for rel in [
+                  "com/rlmobile/ascent/reader/app/ui/main/MainActivity.smali",
+                  "com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali",
+                  "com/rlmobile/ascent/reader/app/ui/reader/PageTranslation.smali",
+                  "com/rm/browser/ocr/read/ReadService.smali",
+                  "com/rm/browser/ocr/decode/DecodeService.smali",
+              ]:
+                  p = os.path.join(sr, rel)
+                  if os.path.isfile(p):
+                      selected.add(p)
+              # Inpainter/PP-OCR integration classes are obfuscated; include exact classes containing these markers.
+              for base, _, files in os.walk(sr):
+                  for fn in files:
+                      if not fn.endswith(".smali"):
+                          continue
+                      p = os.path.join(base, fn)
+                      try:
+                          data = open(p, encoding="utf-8", errors="ignore").read()
+                      except OSError:
+                          continue
+                      if re.search(r'Inpainter|PP-OCR finds|PP-OCR reads|PaddleOCR', data, re.I):
+                          selected.add(p)
+          lines = ["# Reader and OCR source index", "",
+                   "These are decoded sources selected for static inspection. Method presence does not prove runtime invocation.", ""]
+          method_re = re.compile(r'^\.method .*? ([^ (]+)\(([^)]*)\)([^ ]*)', re.M)
+          ref_re = re.compile(r'^\s*invoke-\S+ \{[^}]*\}, (L[^;]+;)->([^ (]+)\(([^)]*)\)([^ ]*)', re.M)
+          for p in sorted(selected):
+              rel = os.path.relpath(p, root)
+              dest = os.path.join(outdir, rel)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              shutil.copy2(p, dest)
+              data = open(p, encoding="utf-8", errors="ignore").read()
+              methods = method_re.findall(data)
+              lines += [f"## {rel}", "", f"- Methods: {len(methods)}"]
+              for name, args, ret in methods[:120]:
+                  lines.append(f"  - {name}({args}){ret}")
+              refs = ref_re.findall(data)
+              relevant = [x for x in refs if re.search(r'reader|ocr|translate|inpaint|bitmap|image|canvas|compose', x[0] + x[1], re.I)]
+              if relevant:
+                  lines.append("- Relevant invoke references:")
+                  for cls, name, args, ret in relevant[:100]:
+                      lines.append(f"  - {cls}->{name}({args}){ret}")
+              lines.append("")
+          open("diagnostic-output/READER-CLASS-INDEX.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          print(f"Selected {len(selected)} Smali files for reader/OCR inspection")
+          PY
+          tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md
       - name: Commit readable diagnostic inventory to experiment branch
         run: |
           set -euo pipefail
