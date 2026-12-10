@@ -18,11 +18,20 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
-      - name: Install Android build tools
+      - name: Locate and prepare preinstalled Android SDK
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "build-tools;35.0.0" "platforms;android-35"
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK"
+          test -d "$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          find "$SDK" -name sdkmanager -type f | head -5
+          SDKMANAGER="$(find "$SDK" -name sdkmanager -type f | head -1)"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null || true
+            "$SDKMANAGER" "build-tools;35.0.0" "platforms;android-35"
+          fi
+          ls "$SDK/build-tools"
       - name: Download original APK
         env:
           GH_TOKEN: ${{ github.token }}
