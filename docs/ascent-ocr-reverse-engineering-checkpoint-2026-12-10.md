@@ -366,3 +366,101 @@ Send the complete output. Use it to trace the model session, input name, and cha
 ### Scope and provenance
 
 All findings in this update are based on terminal output pasted by the user in this conversation. No claim is made that the APK was executed or that the model was independently validated.
+
+
+## Checkpoint update — OCR model selection and loader tracing (2026-12-10)
+
+### Newly inspected caller: defpackage/n9i.java
+
+The user supplied JADX output for the class header, constructor, and method b(rkh rkhVar, boolean z, z3l z3lVar), including the model-loading block around line 188.
+
+#### Manager initialization — observed
+
+- n9i implements ComponentCallbacks2.
+- Its constructor obtains the application context and creates a u9i model/file manager.
+- The model directory is initialized as new File(applicationContext2.getFilesDir(), "ocr-models").
+- It initializes sets/maps used by the manager and starts a background thread named ascent-ocr-tidy using p9i.
+- It maintains an ArrayList of loaded recognisers and a HashMap for per-key load-failure/backoff state.
+- It registers itself through registerComponentCallbacks.
+- Static helper a(String) parses comma-separated key/value settings from a5p.s. Exact setting values and complete semantics require further tracing.
+
+#### Recogniser lookup and selection — observed
+
+- If the manager is disabled (this.f) or a9i.c.get(rkhVar) returns no registry entry, method b returns null.
+- The selected registry entry is an o9i obtained from a9i.c, keyed by rkhVar.
+- z8iVar = o9iVar.a is the selected recognition-model descriptor.
+- The method reads a setting named quick and computes a boolean expression involving that value, argument z, and z3lVar. Its complete meaning is unknown.
+- The method also reads settings named threads and, in the optional-recogniser path, sure.
+- Thread count is parsed from threads when present; otherwise it falls back to zkj.b(this.c).
+- Do not infer the exact meaning of quick or rkhVar values until their definitions and call sites are inspected.
+
+#### Model files and vocabulary passed to b2k — observed
+
+The code around line 188 performs these operations:
+
+    File fileE = u9iVar.e(a9i.a);
+    File fileE2 = u9iVar.e(z8iVar);
+    ArrayList arrayListA = t1k.a(FilesKt.h(u9iVar.e(o9iVar.b)));
+    boolean z2 = o9iVar.c;
+    // ...
+    b2k b2kVar2 = new b2k(fileE, fileE2, arrayListA, z2,
+        i, i2kVarJ, f2kVar);
+
+This establishes:
+
+- fileE: resolved file for descriptor a9i.a. Earlier inspection of a9i.java identified a9i.a as the PP-OCRv6 tiny detector descriptor, det.onnx.
+- fileE2: resolved file for z8iVar, which is o9iVar.a, the recognition model selected from the a9i.c registry using rkhVar.
+- arrayListA: parsed from the file described by o9iVar.b; this is the character/token dictionary supplied to the primary recogniser in b2k.
+- z2: copied from o9iVar.c and passed as the fourth constructor argument. Its exact effect is not established; b2k stores it in field c.
+- f2kVar: optional third-model configuration. When local pair is non-null, its first component is treated as a model file and its second component is parsed by t1k.a into a second dictionary. Setting sure supplies a float, defaulting to 0.97f. Its exact model role and threshold semantics remain unverified.
+- i2kVarJ: configuration returned by method j(); its fields and defaults have not yet been inspected.
+
+#### Cache, lifecycle, and failure handling — observed
+
+- A previously loaded matching recogniser is moved to the end of the in-memory list and reused.
+- If a previous load failure for the same key is still within its retry window, the method returns null rather than immediately retrying.
+- Before loading a new model, existing recognisers for the same rkhVar are closed.
+- The in-memory recogniser list is capped at two entries; oldest entries are closed when the cap is exceeded.
+- On successful loading, the new b2k instance is cached and the failure record for its key is removed.
+- On ordinary Exception, the manager records a retry deadline. The delay doubles on repeated failures, capped at 600,000 ms (10 minutes); the first delay comes from Downloader.WARNING_NOTIF_TIMEOUT_MS.
+- On LinkageError, it logs that no recogniser runtime is available in the build, sets this.f = true, and returns null.
+
+### Cross-check against b2k.java — stronger model-role mapping
+
+- fileE is passed as the first model file and initializes session field f.
+- The inspected inference code for this.f consumes an image tensor and produces a probability map that is thresholded to locate text regions. This supports identifying fileE / a9i.a as the detector.
+- fileE2 initializes session field g, the primary recognition-model session according to constructor structure. The precise call chain connecting the recognition method to field g should still be verified.
+- Optional f2kVar supplies a third file, dictionary, and float to b2k; b2k attempts to create session field j from that file. Its runtime selection/use remains unknown.
+
+### Correction to earlier uncertainty
+
+The caller proves that the first model passed to b2k is the shared registry descriptor a9i.a, already identified as det.onnx. The second model is registry-entry dependent through a9i.c.get(rkhVar). Thus, when rkhVar selects the Arabic registry entry, the expected primary recognition descriptor is the Arabic entry previously found in a9i.java. The actual runtime value of rkhVar for Arabic and the full registry key mapping still need inspection.
+
+### Remaining unknowns
+
+- Exact rkh enum/class values and which key maps to Arabic.
+- Full a9i.c registry initializer and all o9i entries, including dictionaries and boolean flags.
+- Assignment/creation of local pair before the displayed loading block; required to understand when the optional third recogniser is enabled and which model it uses.
+- Full meaning of quick, threads, and sure settings.
+- Contents and preprocessing of arabic.yml and other model YAML files.
+- Implementation of u9i.e(...): download/cache/validation behavior and whether descriptor hashes are checked at load time.
+- Definition of i2k and method n9i.j().
+- Recognition method call sites and exact session selection between g and j.
+- Final dictionary decoding, RTL ordering, and vertical-column reading order.
+
+### Next focused inspection
+
+Run these commands and send the output:
+
+    echo "===== REGISTRY ====="
+    sed -n '1,100p' ~/ascent-ocr/classes4-only/sources/defpackage/a9i.java
+
+    echo "===== MODEL DESCRIPTOR / ENTRY TYPES ====="
+    grep -RInE 'class (o9i|z8i|rkh)|enum rkh|new o9i|new z8i' \
+      ~/ascent-ocr/classes4-only/sources/defpackage --include='*.java' | head -100
+
+    echo "===== PAIR SETUP AND CALLERS ====="
+    grep -nE 'pair[[:space:]]*=|Pair|component[12]|\\.b\\(' \
+      ~/ascent-ocr/classes4-only/sources/defpackage/n9i.java | head -120
+
+Do not modify the APK, extracted application source, or stable Shinbo/Kodomo baseline. This checkpoint records static decompilation evidence only; no runtime execution or independent model validation is claimed.
