@@ -1,0 +1,397 @@
+# Reader UI and diagnostic integration map
+
+This is a static candidate map, not proof of runtime call order.
+
+## Declared activities
+
+- com.applovin.adview.AppLovinFullscreenActivity
+- com.inmobi.ads.rendering.InMobiAdActivity
+- com.inmobi.ads.rendering.InMobiInAppBrowserActivity
+- com.google.android.play.core.common.PlayCoreDialogWrapperActivity
+- com.google.android.gms.common.api.GoogleApiActivity
+- com.rm.browser.video.VideoPlayerActivity
+- com.rm.browser.video.PlayerSettingsActivity
+- com.rm.browser.video.CaptionSettingsActivity
+- com.rm.browser.video.VideoSaveRetryActivity
+- com.rm.browser.video.MediaLibraryActivity
+- com.applovin.adview.AppLovinFullscreenImmersiveActivity
+- com.applovin.sdk.AppLovinWebViewActivity
+- com.applovin.mediation.MaxDebuggerActivity
+- com.applovin.mediation.MaxDebuggerDetailActivity
+- com.applovin.mediation.MaxDebuggerMultiAdActivity
+- com.applovin.mediation.MaxDebuggerAdUnitsListActivity
+- com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity
+- com.applovin.mediation.MaxDebuggerAdUnitDetailActivity
+- com.applovin.mediation.MaxDebuggerCmpNetworksListActivity
+- com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity
+- com.applovin.mediation.MaxDebuggerTcfInfoListActivity
+- com.applovin.mediation.MaxDebuggerTcfStringActivity
+- com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity
+- com.applovin.mediation.MaxDebuggerTestModeNetworkActivity
+- com.applovin.mediation.MaxDebuggerUnifiedFlowActivity
+- com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity
+- com.applovin.mediation.MaxDebuggerAxonEventsListActivity
+- com.applovin.creative.MaxCreativeDebuggerActivity
+- com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity
+- com.facebook.ads.AudienceNetworkActivity
+- com.google.android.gms.ads.AdActivity
+- com.google.android.gms.ads.OutOfContextTestingActivity
+- com.google.android.gms.ads.NotificationHandlerActivity
+- com.unity3d.ads.adplayer.FullScreenWebViewDisplay
+- com.vungle.ads.internal.ui.VungleActivity
+- com.yandex.mobile.ads.common.AdActivity
+- androidx.glance.appwidget.action.ActionTrampolineActivity
+- androidx.glance.appwidget.action.InvisibleActionTrampolineActivity
+- com.rlmobile.ascent.reader.app.ui.main.MainActivity
+- com.rlmobile.ascent.reader.app.ui.deeplink.DeepLinkActivity
+- com.rlmobile.ascent.reader.app.ui.reader.ReaderActivity
+- com.rlmobile.ascent.reader.app.ui.security.UnlockActivity
+- com.rlmobile.ascent.reader.app.ui.webview.WebViewActivity
+- com.rlmobile.ascent.reader.app.extension.util.ExtensionInstallActivity
+- com.pairip.licensecheck.LicenseActivity
+
+## Layout resources mentioning reader or controls
+
+- res/xml/glic_settings.xml
+- res/xml/ascent_reader_searchable.xml
+- res/xml/bookmark_widget_info.xml
+- res/xml/quick_action_search_widget_small_info.xml
+- res/xml/address_bar_settings.xml
+- res/xml/privacy_preferences.xml
+- res/xml/file_paths.xml
+- res/xml/quick_action_search_widget_dino_info.xml
+- res/xml/location_permission_settings.xml
+- res/xml/autofill_options_preferences.xml
+- res/xml/updates_grid_homescreen_widget_info.xml
+- res/xml/image_descriptions_preference.xml
+- res/xml/updates_grid_lockscreen_widget_info.xml
+- res/xml/languages_detailed_preferences.xml
+- res/xml/page_info_cookie_preference.xml
+- res/xml/accessibility_preferences.xml
+- res/xml/app_restrictions.xml
+- res/xml/languages_preferences.xml
+- res/xml/preload_pages_preferences.xml
+- res/xml/adaptive_toolbar_preference.xml
+- res/xml/homepage_preferences.xml
+- res/xml/appearance_preferences.xml
+- res/xml/main_preferences.xml
+- res/xml/s_pen_actions.xml
+- res/xml/glic_actor_login_permissions.xml
+- res/xml/image_share_filepaths.xml
+- res/xml/single_website_preferences.xml
+- res/xml/extended_preloading_preferences.xml
+- res/xml/ascent_reader_network_security_config.xml
+- res/xml/price_notification_preferences.xml
+- res/xml/unified_account_settings_preferences.xml
+- res/xml/safety_hub_subpage_preferences.xml
+- res/xml/standard_preloading_preferences.xml
+- res/xml/safety_hub_preferences.xml
+- res/xml/shortcuts.xml
+- res/xml/search_widget_info.xml
+- res/anim-v33/shared_x_axis_close_enter.xml
+- res/anim-v33/shared_axis_x_pop_enter.xml
+- res/anim-v33/shared_axis_x_push_enter.xml
+- res/anim-v33/shared_x_axis_close_exit.xml
+- res/anim-v33/shared_axis_x_push_exit.xml
+- res/anim-v33/shared_axis_x_pop_exit.xml
+- res/anim-v33/shared_x_axis_open_enter.xml
+- res/anim-v33/shared_x_axis_open_exit.xml
+- res/values-v31/styles.xml
+- res/drawable-ldrtl/google_pay_with_divider.xml
+- res/drawable-anydpi/exo_ic_default_album_image.xml
+- res/drawable-anydpi/glance_switch_thumb_on.xml
+- res/drawable-anydpi/fingerprint_dialog_error.xml
+- res/drawable-anydpi/glance_switch_thumb_off.xml
+- res/drawable-anydpi/fingerprint_dialog_fp_icon.xml
+- res/values-night/styles.xml
+- res/values-night/colors.xml
+- res/layout/browser_actions_context_menu_page.xml
+- res/layout/payment_request_header.xml
+- res/layout/tab_grid_dialog_toolbar_two_row.xml
+- res/layout/glance_image_fit.xml
+- res/layout/at_memory_flyout_screen.xml
+- res/layout/menu_item_with_submenu_no_icon.xml
+- res/layout/task_manager_activity.xml
+- res/layout/quick_delete_dialog.xml
+- res/layout/monetization_ads_internal_instream_skin_v2_redesign.xml
+- res/layout/mandatory_reauth_opt_in_bottom_sheet.xml
+- res/layout/privacy_guide_sb_step.xml
+- res/layout/keyboard_accessory_image_button.xml
+- res/layout/preference.xml
+- res/layout/control_container.xml
+- res/layout/passwords_preference_error_widget.xml
+- res/layout/immersive_video_control_view.xml
+- res/layout/monetization_ads_internal_instream_ctv_skin_landscape.xml
+- res/layout/list_section_divider.xml
+- res/layout/location_status_icon.xml
+- res/layout/find_in_page.xml
+- res/layout/glance_image_fill_bounds_decorative.xml
+- res/layout/actor_gts_tab_indicator.xml
+- res/layout/autofill_editor_dialog.xml
+- res/layout/tab_group_new_group_row.xml
+- res/layout/monetization_ads_internal_instream_ctv_skin_portrait.xml
+- res/layout/m3_alert_dialog_title.xml
+- res/layout/gesture_user_education_iph_layout.xml
+- res/layout/promo_dialog_layout.xml
+- res/layout/extensions_request_access_item.xml
+- res/layout/setup_list_celebratory_promo_layout.xml
+- res/layout/default_browser_promo_fre_portrait_centered_view.xml
+- res/layout/incognito_history_placeholder.xml
+- res/layout/finds_promo_view_history_page.xml
+- res/layout/improved_bookmark_row_layout.xml
+- res/layout/max_native_ad_vertical_leader_view.xml
+- res/layout/side_ui_web_content_hairline_container.xml
+- res/layout/hub_xr_toolbar_layout.xml
+- res/layout/touch_to_fill_bnpl_tos_header_item.xml
+- res/layout/restore_tabs_foreign_session_item.xml
+- res/layout/radio_button_group_adaptive_toolbar_preference.xml
+- res/layout/material_timepicker_dialog.xml
+- res/layout/translate_menu_item.xml
+- res/layout/mr_cast_media_metadata.xml
+- res/layout/pix_account_linking_prompt.xml
+- res/layout/save_passwords_instructional_bottom_sheet.xml
+- res/layout/exo_player_view.xml
+- res/layout/ntp_customization_theme_list_chrome_colors_item_layout.xml
+- res/layout/mtrl_picker_header_toggle.xml
+- res/layout/safety_hub_expandable_preference.xml
+- res/layout/payment_option_edit_icon.xml
+- res/layout/download_interstitial.xml
+- res/layout/exo_styled_sub_settings_list_item.xml
+- res/layout/safety_promo_fre_illustration_landscape_view.xml
+- res/layout/navigation_bubble.xml
+- res/layout/bottom_bar_generic_template.xml
+- res/layout/price_tracking_layout_v2.xml
+- res/layout/site_search_engine_item.xml
+- res/layout/at_memory_bottom_sheet_suggestion_item.xml
+- res/layout/webapk_icon_name_update_dialog.xml
+- res/layout/settings_action_bar_shadow.xml
+- res/layout/send_tab_to_self_device_picker_item.xml
+- res/layout/web_app_main_layout.xml
+- res/layout/fullscreen_signin_portrait_view.xml
+- res/layout/vertical_tab_group_header.xml
+- res/layout/share_sheet_item.xml
+- res/layout/abc_list_menu_item_icon.xml
+- res/layout/share_dialog_item.xml
+- res/layout/ntp_customization_theme_sync_selected_item_layout.xml
+- res/layout/ewallet_account_linking_prompt.xml
+- res/layout/glance_radio_icon.xml
+- res/layout/radio_button_group_accessibility_preference.xml
+- res/layout/download_manager_in_progress_image_item.xml
+- res/layout/extensions_menu_site_permissions_page_header.xml
+- res/layout/custom_tabs_minimized_card.xml
+- res/layout/page_info_summary.xml
+- res/layout/promo_card_view_compact.xml
+- res/layout/vertical_tab_layout.xml
+- res/layout/preference_chrome_image_view.xml
+- res/layout/custom_tab_desktop_popup_header_layout.xml
+- res/layout/navigation_popup_item.xml
+- res/layout/send_tab_to_self_device_picker_toolbar.xml
+- res/layout/educational_tip_setup_list_see_more_bottom_sheet_layout.xml
+- res/layout/whats_new_page.xml
+- res/layout/side_panel_container.xml
+- res/layout/price_change_module_layout.xml
+- res/layout/pix_account_linking_prompt_b.xml
+- res/layout/context_menu_header.xml
+- res/layout/modern_list_item_view.xml
+- res/layout/page_zoom_indicator_view.xml
+- res/layout/tab_grid_card_item_layout.xml
+- res/layout/account_picker_state_general_error.xml
+- res/layout/simple_notice_sheet.xml
+- res/layout/custom_tab_close_button.xml
+- res/layout/radio_button_group_preload_pages_preference.xml
+- res/layout/educational_tip_module_two_cell_layout.xml
+- res/layout/url_action_container.xml
+- res/layout/page_info_container.xml
+- res/layout/translate_menu_item_checked.xml
+- res/layout/autofill_cc_details.xml
+- res/layout/password_manager_dialog.xml
+- res/layout/card_preference.xml
+- res/layout/bank_account_item.xml
+- res/layout/permission_dialog_vertical_buttons_permission_header.xml
+- res/layout/tab_switcher_pane_layout.xml
+- res/layout/hub_xr_layout.xml
+- res/layout/glance_check_box_image.xml
+- res/layout/ntp_customization_chrome_colors_grid_item_layout.xml
+- res/layout/bookmark_bar.xml
+- res/layout/mr_chooser_list_item.xml
+- res/layout/send_tab_to_self_enhanced_list_item.xml
+- res/layout/ntp_customization_theme_list_upload_an_image_item_layout.xml
+- res/layout/design_bottom_navigation_item.xml
+- res/layout/page_zoom_preference.xml
+- res/layout/mediation_debugger_list_item_right_detail.xml
+- res/layout/abc_search_dropdown_item_icons_2line.xml
+- res/layout/page_zoom_legacy_preference.xml
+- res/layout/bottom_sheet_list_item_view.xml
+- res/layout/fusebox_horizontal_attachment_item.xml
+- res/layout/payment_app_item.xml
+- res/layout/account_selection_active_mode_header_item.xml
+- res/layout/confirm_important_sites_list_row.xml
+- res/layout/search_activity.xml
+- res/layout/autofill_settings_home_profile_icon.xml
+- res/layout/monetization_ads_internal_native_rewarded_controls.xml
+- res/layout/ntp_customization_custom_color_picker.xml
+- res/layout/pwa_install_bottom_sheet_content.xml
+- res/layout/menu_item.xml
+- res/layout/sync_promo_view_history_page.xml
+- res/layout/card_with_button_preference_layout.xml
+- res/layout/touch_to_fill_all_loyalty_cards_item.xml
+- res/layout/authenticator_option.xml
+- res/layout/account_selection_sheet.xml
+- res/layout/mr_cast_group_item.xml
+- res/layout/share_sheet_content.xml
+- res/layout/message_banner_view.xml
+- res/layout/notification_template_big_media_narrow.xml
+- res/layout/autofill_wallet_reminder_notice_bottom_sheet.xml
+- res/layout/whats_new_list_item.xml
+- res/layout/accept_languages_item.xml
+- res/layout/adaptive_toolbar_header_preference.xml
+- res/layout/image_zoom_view.xml
+- res/layout/recent_tabs_list_item.xml
+- res/layout/page_zoom_slider.xml
+- res/layout/touch_to_fill_password_generation.xml
+- res/layout/download_manager_prefetch_grouped_item.xml
+- res/layout/at_memory_search_bar.xml
+- res/layout/autofill_migrate_address_profile_prompt.xml
+- res/layout/monetization_ads_internal_native_interstitial_portrait.xml
+- res/layout/max_native_ad_media_banner_view.xml
+- res/layout/tab_bottom_sheet_resizing_view.xml
+- res/layout/mr_picker_route_item.xml
+- res/layout/extensions_menu_site_permissions_page.xml
+- res/layout/radio_button_with_description.xml
+- res/layout/autofill_editor_toolbar_icon.xml
+- res/layout/safety_promo_fre_cards_portrait_view.xml
+- res/layout/autofill_inline_suggestion.xml
+- res/layout/monetization_ads_internal_multibanner_controls.xml
+- res/layout/empty_state_view.xml
+- res/layout/settings_empty_state_view.xml
+- res/layout/send_tab_to_self_manage_devices_link.xml
+- res/layout/pdf_properties_dialog.xml
+- res/layout/glic_settings_extra_info.xml
+- res/layout/preference_dropdown.xml
+- res/layout/download_manager_in_progress_video_item.xml
+- res/layout/pwa_restore_list_item_app.xml
+- res/layout/navigation_pane_item.xml
+- res/layout/bottom_sheet.xml
+- res/layout/two_buttons_signin_promo_view.xml
+- res/layout/bottom_sheet_desktop.xml
+- res/layout/autofill_save_card_bottom_sheet.xml
+- res/layout/ntp_customization_theme_collections_list_item_icon_layout.xml
+- res/layout/expand_arrow_with_separator.xml
+- res/layout/recent_tabs_group_item.xml
+- res/layout/accessory_sheet_header.xml
+- res/layout/checkable_image_view_widget.xml
+- res/layout/fullscreen_signin_bottom_group_view.xml
+- res/layout/account_picker_bottom_sheet_header.xml
+- res/layout/ntp_customization_single_theme_collection_bottom_sheet_layout.xml
+- res/layout/fullscreen_signin_landscape_centered_view.xml
+- res/layout/single_tab_module_layout.xml
+- res/layout/max_native_ad_banner_icon_and_text_layout.xml
+- res/layout/account_chooser_dialog_item.xml
+- res/layout/storage_preferences_view.xml
+- res/layout/incognito_reauth_view.xml
+- res/layout/monetization_ads_internal_instream_skin_v2.xml
+- res/layout/keyboard_accessory_sheet_tab_loyalty_card_info.xml
+- res/layout/download_search_bar.xml
+- res/layout/monetization_ads_internal_native_interstitial_landscape_vetrical_media.xml
+- res/layout/privacy_guide_steps.xml
+- res/layout/touch_to_fill_password_manager_more_passkeys_item.xml
+- res/layout/account_selection_active_mode_account_item.xml
+- res/layout/location_status_incognito_badge.xml
+- res/layout/page_info.xml
+- res/layout/reader_mode_prefs_bottom_content.xml
+- res/layout/contacts_list_item_view.xml
+- res/layout/mr_playback_control.xml
+- res/layout/keyboard_accessory_sheet_tab_credit_card_info.xml
+
+## OCR / inpainting classes
+
+- smali/ai/onnxruntime/BuildConfig.smali — Lai/onnxruntime/BuildConfig;
+- smali/ai/onnxruntime/MapInfo.smali — Lai/onnxruntime/MapInfo;
+- smali/ai/onnxruntime/NodeInfo.smali — Lai/onnxruntime/NodeInfo;
+- smali/ai/onnxruntime/OnnxJavaType$1.smali — Lai/onnxruntime/OnnxJavaType$1;
+- smali/ai/onnxruntime/OnnxJavaType.smali — Lai/onnxruntime/OnnxJavaType;
+- smali/ai/onnxruntime/OnnxMap$1.smali — Lai/onnxruntime/OnnxMap$1;
+- smali/ai/onnxruntime/OnnxMap$OnnxMapValueType.smali — Lai/onnxruntime/OnnxMap$OnnxMapValueType;
+- smali/ai/onnxruntime/OnnxMap.smali — Lai/onnxruntime/OnnxMap;
+- smali/ai/onnxruntime/OnnxModelMetadata.smali — Lai/onnxruntime/OnnxModelMetadata;
+- smali/ai/onnxruntime/OnnxRuntime.smali — Lai/onnxruntime/OnnxRuntime;
+- smali/ai/onnxruntime/OnnxSequence$1.smali — Lai/onnxruntime/OnnxSequence$1;
+- smali/ai/onnxruntime/OnnxSequence.smali — Lai/onnxruntime/OnnxSequence;
+- smali/ai/onnxruntime/OnnxSparseTensor$1.smali — Lai/onnxruntime/OnnxSparseTensor$1;
+- smali/ai/onnxruntime/OnnxSparseTensor$BlockSparseTensor.smali — Lai/onnxruntime/OnnxSparseTensor$BlockSparseTensor;
+- smali/ai/onnxruntime/OnnxSparseTensor$COOTensor.smali — Lai/onnxruntime/OnnxSparseTensor$COOTensor;
+- smali/ai/onnxruntime/OnnxSparseTensor$CSRCTensor.smali — Lai/onnxruntime/OnnxSparseTensor$CSRCTensor;
+- smali/ai/onnxruntime/OnnxSparseTensor$SparseTensor.smali — Lai/onnxruntime/OnnxSparseTensor$SparseTensor;
+- smali/ai/onnxruntime/OnnxSparseTensor$SparseTensorType.smali — Lai/onnxruntime/OnnxSparseTensor$SparseTensorType;
+- smali/ai/onnxruntime/OnnxSparseTensor.smali — Lai/onnxruntime/OnnxSparseTensor;
+- smali/ai/onnxruntime/OnnxTensor$1.smali — Lai/onnxruntime/OnnxTensor$1;
+- smali/ai/onnxruntime/OnnxTensor.smali — Lai/onnxruntime/OnnxTensor;
+- smali/ai/onnxruntime/OnnxTensorLike.smali — Lai/onnxruntime/OnnxTensorLike;
+- smali/ai/onnxruntime/OnnxValue$OnnxValueType.smali — Lai/onnxruntime/OnnxValue$OnnxValueType;
+- smali/ai/onnxruntime/OnnxValue.smali — Lai/onnxruntime/OnnxValue;
+- smali/ai/onnxruntime/OrtAllocator.smali — class descriptor unavailable
+- smali/ai/onnxruntime/OrtEnvironment$OrtCompiledModelCompatibility.smali — Lai/onnxruntime/OrtEnvironment$OrtCompiledModelCompatibility;
+- smali/ai/onnxruntime/OrtEnvironment$OrtEnvCloser.smali — Lai/onnxruntime/OrtEnvironment$OrtEnvCloser;
+- smali/ai/onnxruntime/OrtEnvironment$ThreadingOptions.smali — Lai/onnxruntime/OrtEnvironment$ThreadingOptions;
+- smali/ai/onnxruntime/OrtEnvironment.smali — Lai/onnxruntime/OrtEnvironment;
+- smali/ai/onnxruntime/OrtEpDevice.smali — Lai/onnxruntime/OrtEpDevice;
+- smali/ai/onnxruntime/OrtException$OrtErrorCode.smali — Lai/onnxruntime/OrtException$OrtErrorCode;
+- smali/ai/onnxruntime/OrtException.smali — Lai/onnxruntime/OrtException;
+- smali/ai/onnxruntime/OrtFlags.smali — Lai/onnxruntime/OrtFlags;
+- smali/ai/onnxruntime/OrtHardwareDevice$OrtHardwareDeviceType.smali — Lai/onnxruntime/OrtHardwareDevice$OrtHardwareDeviceType;
+- smali/ai/onnxruntime/OrtHardwareDevice.smali — Lai/onnxruntime/OrtHardwareDevice;
+- smali/ai/onnxruntime/OrtLoggingLevel.smali — Lai/onnxruntime/OrtLoggingLevel;
+- smali/ai/onnxruntime/OrtLoraAdapter.smali — Lai/onnxruntime/OrtLoraAdapter;
+- smali/ai/onnxruntime/OrtModelCompilationOptions$OrtCompileApiFlags.smali — Lai/onnxruntime/OrtModelCompilationOptions$OrtCompileApiFlags;
+- smali/ai/onnxruntime/OrtModelCompilationOptions.smali — Lai/onnxruntime/OrtModelCompilationOptions;
+- smali/ai/onnxruntime/OrtProvider.smali — Lai/onnxruntime/OrtProvider;
+- smali/ai/onnxruntime/OrtProviderOptions$1.smali — Lai/onnxruntime/OrtProviderOptions$1;
+- smali/ai/onnxruntime/OrtProviderOptions$OrtProviderSupplier.smali — Lai/onnxruntime/OrtProviderOptions$OrtProviderSupplier;
+- smali/ai/onnxruntime/OrtProviderOptions.smali — Lai/onnxruntime/OrtProviderOptions;
+- smali/ai/onnxruntime/OrtSession$Result.smali — Lai/onnxruntime/OrtSession$Result;
+- smali/ai/onnxruntime/OrtSession$RunOptions.smali — Lai/onnxruntime/OrtSession$RunOptions;
+- smali/ai/onnxruntime/OrtSession$SessionOptions$ExecutionMode.smali — Lai/onnxruntime/OrtSession$SessionOptions$ExecutionMode;
+- smali/ai/onnxruntime/OrtSession$SessionOptions.smali — Lai/onnxruntime/OrtSession$SessionOptions;
+- smali/ai/onnxruntime/OrtSession.smali — Lai/onnxruntime/OrtSession;
+- smali/ai/onnxruntime/OrtTrainingSession$OrtCheckpointState.smali — Lai/onnxruntime/OrtTrainingSession$OrtCheckpointState;
+- smali/ai/onnxruntime/OrtTrainingSession.smali — Lai/onnxruntime/OrtTrainingSession;
+- smali/ai/onnxruntime/OrtUtil$1.smali — Lai/onnxruntime/OrtUtil$1;
+- smali/ai/onnxruntime/OrtUtil$BufferTuple.smali — Lai/onnxruntime/OrtUtil$BufferTuple;
+- smali/ai/onnxruntime/OrtUtil.smali — Lai/onnxruntime/OrtUtil;
+- smali/ai/onnxruntime/SequenceInfo.smali — Lai/onnxruntime/SequenceInfo;
+- smali/ai/onnxruntime/TensorInfo$1.smali — Lai/onnxruntime/TensorInfo$1;
+- smali/ai/onnxruntime/TensorInfo$OnnxTensorType.smali — Lai/onnxruntime/TensorInfo$OnnxTensorType;
+- smali/ai/onnxruntime/TensorInfo.smali — Lai/onnxruntime/TensorInfo;
+- smali/ai/onnxruntime/ValueInfo.smali — Lai/onnxruntime/ValueInfo;
+- smali/ai/onnxruntime/platform/Fp16Conversions.smali — Lai/onnxruntime/platform/Fp16Conversions;
+- smali/ai/onnxruntime/providers/CoreMLFlags.smali — Lai/onnxruntime/providers/CoreMLFlags;
+- smali/ai/onnxruntime/providers/NNAPIFlags.smali — Lai/onnxruntime/providers/NNAPIFlags;
+- smali/ai/onnxruntime/providers/OrtCUDAProviderOptions.smali — Lai/onnxruntime/providers/OrtCUDAProviderOptions;
+- smali/ai/onnxruntime/providers/OrtTensorRTProviderOptions.smali — Lai/onnxruntime/providers/OrtTensorRTProviderOptions;
+- smali/ai/onnxruntime/providers/StringConfigProviderOptions.smali — Lai/onnxruntime/providers/StringConfigProviderOptions;
+- smali/ai/onnxruntime/providers/a.smali — Lai/onnxruntime/providers/a;
+- smali/c9r.smali — Lc9r;
+- smali/h3i.smali — Lh3i;
+- smali/i3i.smali — Li3i;
+- smali_classes3/fj00.smali — Lfj00;
+- smali_classes3/g0y.smali — Lg0y;
+- smali_classes3/ln40.smali — Lln40;
+- smali_classes3/ue10.smali — Lue10;
+- smali_classes3/vx60.smali — Lvx60;
+- smali_classes3/yx60.smali — Lyx60;
+- smali_classes4/a9i.smali — La9i;
+- smali_classes4/ai/onnxruntime/OrtSession$SessionOptions$OptLevel.smali — Lai/onnxruntime/OrtSession$SessionOptions$OptLevel;
+- smali_classes4/b2k.smali — Lb2k;
+- smali_classes4/ehl.smali — Lehl;
+- smali_classes4/gbc.smali — Lgbc;
+- smali_classes4/myf.smali — Lmyf;
+- smali_classes4/trb.smali — Ltrb;
+- smali_classes4/vzf.smali — Lvzf;
+- smali_classes4/woh.smali — Lwoh;
+- smali_classes4/znh.smali — Lznh;
+
+## Reader toolbar hook caution
+
+- Do not inject into Chromium classes solely because Chromium dominates the manifest.
+- Confirm the app-owned reader screen and its toolbar construction/lifecycle before adding a control.
+- Keep the diagnostic master switch local to reader controls; OFF must bypass capture hooks.
