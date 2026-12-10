@@ -104,11 +104,18 @@ jobs:
           "$ANDROID_BUILD_TOOLS/apksigner" sign --ks work/diagnostic.jks --ks-key-alias diagnostic --ks-pass pass:test-pass-123 --key-pass pass:test-pass-123 --out work/Ascent-Diagnostic.apk work/diagnostic-aligned.apk
           "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose work/Ascent-Diagnostic.apk
           sha256sum work/Ascent-Diagnostic.apk > work/Ascent-Diagnostic.apk.sha256
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Ascent-Diagnostic-Experimental
-          path: |
-            work/Ascent-Diagnostic.apk
-            work/Ascent-Diagnostic.apk.sha256
-          retention-days: 30
+      - name: Verify package identity and publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BADGING="$("$ANDROID_BUILD_TOOLS/aapt" dump badging work/Ascent-Diagnostic.apk)"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.rlmobile.ascent.diagnostic'"
+          TAG="ascent-diagnostic-${GITHUB_RUN_ID}"
+          gh release create "$TAG" \
+            work/Ascent-Diagnostic.apk \
+            work/Ascent-Diagnostic.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Ascent Diagnostic Experimental ${GITHUB_RUN_NUMBER}" \
+            --notes "Experimental side-by-side diagnostic build. Package: com.rlmobile.ascent.diagnostic. Built from ${GITHUB_SHA}." \
+            --target "${GITHUB_SHA}"
