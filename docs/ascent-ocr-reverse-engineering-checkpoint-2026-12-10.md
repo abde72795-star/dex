@@ -650,3 +650,88 @@ After that, inspect the model file manager and downloader to establish whether s
 ### E. Evidence provenance
 
 This update is based only on the terminal output pasted by the user in this conversation. The full contents of `o9i.java` and `z8i.java` were supplied; `rkh.java` was not successfully displayed. No runtime execution, model download, hash verification, or APK modification is claimed.
+
+
+## Correction / new evidence — 2026-12-10: Full `rkh.java` output received
+
+The user subsequently ran the correct read-only command:
+
+```bash
+D=~/ascent-ocr/classes4-only/sources/defpackage
+echo "===== RKH SOURCE ====="
+cat "$D/rkh.java"
+```
+
+The complete relevant source output was supplied. This supersedes the earlier note saying the enum inspection was still pending. The earlier failed grep was only a command-syntax failure; the later `cat` successfully displayed the class.
+
+### 1. Decompiled enum-like class structure
+
+The decompiler emitted warnings:
+
+- `Failed to restore enum class, 'enum' modifier and super class removed`
+- `Unknown enum class pattern`
+
+Despite the decompiler's reconstruction warning, the class uses `Enum.valueOf(rkh.class, str)`, returns a cloned `rkh[]` from `values()`, calls `ordinal()`, and constructs named instances with ordinal indices. It is therefore clearly intended to represent an enum, although JADX did not restore the Java enum declaration/superclass correctly.
+
+Static constants and constructor order observed:
+
+| Symbol | Name | Ordinal |
+|---|---|---:|
+| `d` | `AUTO` | 0 |
+| `e` | `LATIN` | 1 |
+| `f` | `CHINESE` | 2 |
+| `g` | `JAPANESE` | 3 |
+| `h` | `KOREAN` | 4 |
+| `i` | `CYRILLIC` | 5 |
+| `j` | `GREEK` | 6 |
+| `k` | `ARABIC` | 7 |
+| `l` | `DEVANAGARI` | 8 |
+| `m` | `THAI` | 9 |
+| `n` | `TAMIL` | 10 |
+| `o` | `TELUGU` | 11 |
+
+The synthetic array `p` contains those instances in the same order; `q` is created with `EnumEntriesKt.enumEntries(p)`. A static helper object `c = new qkh()` is also initialized.
+
+### 2. Two behavior methods observed
+
+- `a()` returns `ordinal() >= 5`. Based on the observed ordinal table, this is true for CYRILLIC, GREEK, ARABIC, DEVANAGARI, THAI, TAMIL, and TELUGU; false for AUTO, LATIN, CHINESE, JAPANESE, and KOREAN. Do not infer a more specific semantic meaning for this threshold without tracing callers.
+- `b()` returns true only when `this == f || this == g || this == h`, i.e. CHINESE, JAPANESE, or KOREAN. The method name is obfuscated, so its purpose remains unknown until callers are inspected.
+
+### 3. Cross-reference with the already inspected `a9i.java`
+
+The map in `a9i.c` now has confirmed symbolic-language labels:
+
+- `rkh.e` LATIN → Latin PP-OCRv5 mobile recognition descriptor.
+- `rkh.f` CHINESE → Han PP-OCRv6 small recognition descriptor.
+- `rkh.g` JAPANESE → the same Han descriptor as CHINESE.
+- `rkh.h` KOREAN → Korean PP-OCRv5 mobile recognition descriptor.
+- `rkh.i` CYRILLIC → Cyrillic PP-OCRv5 mobile recognition descriptor.
+- `rkh.j` GREEK → Greek PP-OCRv5 mobile recognition descriptor.
+- `rkh.k` ARABIC → Arabic PP-OCRv5 mobile recognition descriptor; its `o9i.c` flag was observed as `true`.
+- `rkh.l` DEVANAGARI → Devanagari PP-OCRv5 mobile recognition descriptor.
+- `rkh.m` THAI → Thai PP-OCRv5 mobile recognition descriptor.
+- `rkh.n` TAMIL → Tamil PP-OCRv5 mobile recognition descriptor.
+- `rkh.o` TELUGU → Telugu PP-OCRv5 mobile recognition descriptor.
+
+The AUTO entry `rkh.d` is not present as a key in the shown `a9i.c` map. Do not claim it directly selects a recognition model based on this map.
+
+The previously observed `n9i.b(...)` quick-path condition checks `rkh.e`; now that `rkh.e` is confirmed as LATIN, the quick recognizer branch is specifically associated with LATIN. The rest of that branch and its exact purpose remain as previously documented.
+
+### 4. What this does and does not prove
+
+Established:
+- The full symbolic script/language names and ordinal ordering.
+- The exact model registry mapping for the language keys shown in `a9i.c`.
+- The Arabic model registry entry and its boolean flag value.
+- The two simple predicates `a()` and `b()` as decompiled.
+
+Not established:
+- The intended semantic meaning of predicates `a()` and `b()`.
+- Why Chinese and Japanese share the Han recognition model.
+- Why Arabic's descriptor flag is true or what behavior it enables.
+- Whether RTL ordering, vertical writing, orientation correction, or manga-specific layout is handled elsewhere.
+- Whether model size and SHA-256 are enforced during download; inspect downloader/file manager next.
+
+### 5. Next step
+
+The requested `rkh.java` inspection is now complete. Do not ask the user to rerun it. Next, trace the callers of `rkh.a()` and `rkh.b()` and inspect the model file manager/download verification path. Keep this reverse-engineering phase read-only.
