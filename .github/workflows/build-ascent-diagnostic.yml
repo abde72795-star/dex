@@ -92,7 +92,7 @@ jobs:
       - name: Rebuild and align
         run: |
           set -euo pipefail
-          java -jar work-apktool.jar b work/base -o work/diagnostic-unsigned.apk
+          java -jar work-apktool.jar b -r work/base -o work/diagnostic-unsigned.apk
           "$ANDROID_BUILD_TOOLS/zipalign" -f -p 4 work/diagnostic-unsigned.apk work/diagnostic-aligned.apk
       - name: Sign side-by-side package
         run: |
