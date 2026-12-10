@@ -464,3 +464,107 @@ Run these commands and send the output:
       ~/ascent-ocr/classes4-only/sources/defpackage/n9i.java | head -120
 
 Do not modify the APK, extracted application source, or stable Shinbo/Kodomo baseline. This checkpoint records static decompilation evidence only; no runtime execution or independent model validation is claimed.
+
+
+---
+
+## Update — 2026-12-10: PP-OCR model registry and runtime-selection findings
+
+This section records the additional findings established after the previous checkpoint. It is additive; earlier notes are preserved.
+
+### A. Model registry: `a9i.java`
+
+The decompiled registry defines a shared detector descriptor and language-specific recognition descriptors.
+
+**Detector**
+- Asset: `det.onnx`
+- Size recorded in code: 1,780,590 bytes.
+- Source: Hugging Face PaddlePaddle repository `PP-OCRv6_tiny_det_onnx`.
+- Pinned revision: `2ba1506...` (full revision and SHA-256 are present in the decompiled source; retain those exact source literals when auditing).
+- SHA-256 begins `193bab7a...`.
+- This is the detector descriptor referenced by `a9i.a`.
+
+**Recognition model registry**
+- Latin: `latin.onnx` (8,042,023 bytes), `latin.yml` (6,817 bytes); repository `latin_PP-OCRv5_mobile_rec_onnx`, pinned revision begins `89d3a50...`.
+- Han Chinese: `han.onnx` (21,159,378 bytes), `han.yml` (150,579 bytes); repository `PP-OCRv6_small_rec_onnx`, pinned revision begins `b8f84f0...`.
+- Korean: `korean.onnx` (13,418,787 bytes); PP-OCRv5 mobile recognition.
+- Cyrillic: `cyrillic.onnx` (8,048,799 bytes); PP-OCRv5 mobile recognition.
+- Greek: `greek.onnx` (7,808,735 bytes); repository `el_PP-OCRv5_mobile_rec`.
+- Arabic: `arabic.onnx` (7,998,947 bytes), `arabic.yml` (6,165 bytes); repository `arabic_PP-OCRv5_mobile_rec_onnx`, pinned revision begins `14aaedcd...`.
+- Devanagari: `devanagari.onnx` (7,912,311 bytes), `devanagari.yml` (5,027 bytes).
+- Thai: `thai.onnx` (7,891,015 bytes), `thai.yml` (4,667 bytes).
+- Tamil: `tamil.onnx` (7,885,691 bytes), `tamil.yml` (4,579 bytes).
+- Telugu: `telugu.onnx` (7,898,759 bytes), `telugu.yml` (4,795 bytes).
+
+The source contains exact repository URLs, pinned revisions, expected byte sizes, and SHA-256 literals. The abbreviated identifiers above are explanatory only; the original decompiled `a9i.java` remains the authoritative location for the complete values. Do not reconstruct or guess truncated hashes.
+
+**Quick recognizer**
+- Registry field `a9i.b`: `quick.onnx` (4,462,639 bytes) and `quick.yml` (55,571 bytes).
+- Source repository: `PP-OCRv6_tiny_rec_onnx`, pinned revision begins `2612ab...`.
+- This is an optional auxiliary recognizer, not the main recognizer.
+
+### B. Confirmed language-key mapping
+
+The registry map in `a9i.java` maps enum keys as follows:
+- `rkh.e` → Latin descriptor.
+- `rkh.f` and `rkh.g` → the same Han Chinese descriptor.
+- `rkh.h` → Korean.
+- `rkh.i` → Cyrillic.
+- `rkh.j` → Greek.
+- `rkh.k` → Arabic.
+- `rkh.l` → Devanagari.
+- `rkh.m` → Thai.
+- `rkh.n` → Tamil.
+- `rkh.o` → Telugu.
+
+This is a direct mapping read from the decompiled map construction. The symbolic enum names still need to be checked in `rkh.java`; do not infer their human-readable labels beyond the mapped descriptor.
+
+### C. Cross-check with `n9i.java`: model selection and session lifecycle
+
+The previously inspected `n9i` loader uses the registry above:
+- It creates the model directory under app files as `ocr-models`.
+- It loads the shared detector via `a9i.a`, then the language-specific recognizer and dictionary from the selected language descriptor.
+- It obtains the language descriptor through `a9i.c.get(rkhVar)`; if no mapping exists, it does not create a recognizer.
+- It reads comma-separated runtime settings from `a5p.s`, including `quick`, `threads`, and `sure`.
+- The quick path is gated by the quick setting/default condition **and** `rkhVar == rkh.e`. Since `rkh.e` maps to Latin, the optional quick recognizer is currently only selected on the Latin route, not Arabic or Han Chinese.
+- When selected, the quick ONNX/YAML pair and its dictionary are passed as the optional `f2k` argument to `b2k`; the log message describes the small recognizer running first.
+- The `sure` value defaults to 0.97 in the inspected code and is carried as the quick recognizer threshold.
+- The loader reuses sessions by a key that includes language, quick suffix/state, and settings; it removes older sessions for the same language and keeps at most two sessions, closing evicted ones.
+- Failed loads are tracked with retry/backoff; the inspected code doubles the previous delay up to 600,000 ms. A missing ONNX runtime (`LinkageError`) marks the runtime unavailable.
+
+### D. Cross-check with `b2k.java`: inference pipeline
+
+The inspected `b2k` implementation is an ONNX Runtime detector + recognizer pipeline:
+- It obtains the process ONNX environment with `OrtEnvironment.getEnvironment()`.
+- It may own three sessions: detector (`f`), main recognizer (`g`), and optional quick recognizer (`j`).
+- The model input names are read from each ONNX session.
+- The main dictionary is built as `["blank"] + dictionary entries + [" "]`; the quick dictionary uses the same blank/space framing.
+- Detector input is an RGB tensor with shape `{1, 3, height, width}`; preprocessing applies channel normalization using configured mean/std values.
+- Recognition crops are resized/preprocessed into tensors shaped `{1, 3, 48, width}`.
+- Recognition output dimensions are read from the output tensor; decoding performs per-time-step argmax selection and maps class indices through the selected dictionary.
+- Detector post-processing in the inspected section groups contiguous positions above a score threshold of `0.2f`, followed by box/post-processing logic.
+- Session options inspected include configured intra-op threads, inter-op threads set to 1, sequential execution, ALL optimization, and CPU memory/arena options.
+
+### E. What these findings establish — and what they do not
+
+Established:
+1. Ascent includes a multilingual PaddleOCR ONNX model registry, with a dedicated Arabic recognition model.
+2. The registry includes a PP-OCRv6 tiny detector and PP-OCRv5/v6-family language recognizers as listed above.
+3. The quick recognizer is an optional Latin-only path according to the currently inspected enum-to-descriptor mapping and loader condition.
+4. The recognition implementation uses dictionary-based CTC-style argmax decoding in the inspected `b2k` code.
+
+Not yet established:
+- The exact semantic names/values of every `rkh` enum constant (pending inspection of `rkh.java`).
+- Full unabridged commit IDs and SHA-256 values for every model descriptor in this checkpoint text; those must be copied from the source file if needed, not guessed.
+- Whether Ascent applies additional script-specific sorting, orientation correction, RTL reordering, or text-line grouping outside the inspected methods.
+- Whether the Arabic model performs well on manga lettering, vertical text, mixed-direction text, or rotated bubbles. Model presence alone does not prove those capabilities.
+- Exact download/verification/cache behavior in the model-file descriptor and downloader classes; this remains a next investigation item.
+
+### F. Next source inspection — not yet completed
+
+Inspect these files next to resolve enum labels, descriptor fields, and file download/integrity behavior:
+- `defpackage/rkh.java`
+- `defpackage/o9i.java`
+- `defpackage/z8i.java`
+
+No model integration or application changes are implied by this reverse-engineering checkpoint.
