@@ -1030,3 +1030,340 @@ grep -RIn 'new ymh' "$D" --include='*.java'
 ```
 
 After that, inspect `D1(rkhVar)` and trace any recognizer methods called by `ymh`. Keep the investigation read-only.
+
+
+## Update — 2026-12-10: YMH worker, recognizer interface, fallback wrapper, and geometry correction
+
+### Evidence source and scope
+
+This update records the Java decompilation output pasted from the user's Termux workspace:
+
+`~/ascent-ocr/classes4-only/sources/defpackage/`
+
+Classes inspected in this step:
+- `ymh.java`
+- `r4l.java`
+- `ggi.java`
+- `rjh.java`
+- `ajd.java`
+- `pkh.java`
+- `ehl.java`
+- `m1c.java`
+- `tje.java`
+- `rje.java`
+- `sje.java`
+- `j0b.java`
+
+Also inspected:
+- `woh.java` around lines 26735–26790 (the byte-2 worker call site)
+- Recursive search for `implements ggi`
+- Recursive search for `r4l.a(...)`
+
+This is static analysis of JADX output, not runtime verification. Some JADX control-flow reconstruction in `ymh.java` and especially `ehl.java` is visibly imperfect; conclusions below are labeled accordingly.
+
+### 1. `ggi`: common recognizer contract
+
+The interface is:
+
+```java
+public interface ggi {
+    List a(Bitmap bitmap);
+    void close();
+}
+```
+
+Verified meaning at the structural level:
+- A recognizer implementation accepts an Android `Bitmap`.
+- It returns a `List` of OCR result objects.
+- It exposes `close()` for resource/lifecycle cleanup.
+
+The interface is intentionally small. It is a useful architectural clue for Shinbo: define a clean recognizer contract and keep engine-specific implementations behind it. Do not copy the obfuscated name `ggi` into Shinbo.
+
+### 2. `ymh`: three distinct coroutine worker modes
+
+`ymh` extends Kotlin `SuspendLambda` and stores a byte discriminator `r` plus three object parameters. Its `create(...)` method reconstructs one of three worker variants:
+
+| Mode | Captured argument types | Observed operation |
+|---|---|---|
+| 0 | `woh`, `String`, `byte[]` | Calls `woh.L().b(string, bytes)`; likely submits/stores translated text or translation payload, exact semantics of `L().b` not inspected |
+| 1 | `woh`, `Bitmap`, `List` | Analyzes OCR text boxes against image pixels and may widen their left edge |
+| 2 | `ggi`, optional `Bitmap`, original `Bitmap` | Calls recognizer interface `ggi.a(bitmap)`, using the original bitmap when the optional prepared bitmap is null |
+
+#### Mode 2: recognizer invocation
+
+The mode-2 branch creates an `rjh` function object, assigns:
+- `rjh.d = ggi`
+- `rjh.e = optional Bitmap`
+- `rjh.f = original Bitmap`
+
+Then it calls `r4l.a(rjh)`. In `rjh.invoke()`, if the optional bitmap is null it selects the original bitmap, then returns `ggi.a(bitmap)`.
+
+The caller in `woh.java` around lines 26755–26771:
+- Checks whether width or height is below 32 pixels.
+- If so, creates a temporary bitmap with each dimension at least 32, fills it white, and draws the original bitmap at the origin.
+- Runs mode 2 under `withContext(Dispatchers.IO, ...)`.
+- Recycles the temporary bitmap after the recognizer returns.
+
+This establishes the recognizer invocation path and a minimum-input-size workaround. It does not establish text reading order or RTL correction.
+
+#### Mode 1: leading-stroke / left-boundary correction
+
+The mode-1 branch receives a bitmap and a list of `pkh` OCR regions. For each region it reads:
+- `pkh.a`: recognized text
+- `pkh.b`: bounding `Rect`
+- `pkh.c`: float metadata
+- `pkh.d`: optional `xxr` quadrilateral/corner geometry
+- remaining flags and float/string metadata
+
+The visible algorithm:
+1. Skips regions with non-null `xxr` geometry.
+2. Rejects boxes outside basic height/width constraints (height below 8, or height greater than twice width).
+3. Samples a strip of image pixels immediately to the left of the OCR rectangle, with a margin derived from box height.
+4. Converts sampled RGB pixels to grayscale using a weighted luminance expression equivalent to approximately 0.299 R + 0.587 G + 0.114 B.
+5. Uses a median grayscale value and `ajd.a(...)` to classify pixels as sufficiently darker or lighter than that median, depending on background polarity.
+6. Searches for a narrow vertical run of likely foreground pixels near the box's left boundary and applies additional checks against nearby pixels.
+7. If the conditions pass, creates a copied list and replaces that region with a new `pkh` whose left edge is moved left while preserving its other key fields; increments a diagnostic counter.
+8. When `woh.y1` is enabled, logs the amount by which the leading edge was widened.
+
+The exact intended visual interpretation is best described conservatively as **OCR box left-boundary / leading-stroke correction using local image pixels**. It appears intended to avoid clipping a stroke that lies just outside the detected box. This is a geometric post-processing step, not text recognition and not a general page-layout or RTL-order algorithm.
+
+Important decompiler caveat:
+- JADX emitted duplicated-block warnings for this method.
+- The pasted output contains suspicious/uninitialized-looking variables and duplicated branches. The high-level behavior above is supported by the visible operations, but exact branch predicates and every threshold should be verified against smali/DEX instructions or a cleaner decompilation before reimplementation.
+- The method uses constants resolved by JADX through obfuscated SDK aliases. Do not assume every aliased constant's semantic name or numeric value without resolving its actual field value.
+
+### 3. `pkh`: OCR text-region data structure
+
+The class stores:
+- `a`: `String` text
+- `b`: Android `Rect`
+- `c`: `float` metadata (meaning not yet established)
+- `d`: optional `xxr` geometry
+- `e`: `boolean`
+- `f`: `float`
+- `g`: optional `String`
+- `h`: `float`
+- `i`: `boolean`
+- `j`: `boolean`
+
+Its `a(int offset)` method:
+- Creates a new rectangle with top and bottom shifted by the supplied vertical offset.
+- If `xxr` exists, creates a new `xxr` with its vertical coordinates shifted by the same offset.
+- Preserves text and the other metadata fields.
+
+This is evidence that Ascent's OCR region model supports both axis-aligned rectangles and optional quadrilateral/corner geometry, and that OCR regions can be translated vertically as a unit. The semantics of the remaining fields still require constructor/call-site tracing.
+
+### 4. `ajd`: pixel-polarity threshold predicate
+
+The complete method is:
+
+```java
+public static final boolean a(int i, int i2, boolean z) {
+    if (z) {
+        return i2 < i - 90;
+    }
+    return i2 > i + 90;
+}
+```
+
+Therefore:
+- If the median/reference is classified as the bright-background case (`z == true`), a pixel is selected when its grayscale value is more than 90 below the reference.
+- Otherwise a pixel is selected when its grayscale value is more than 90 above the reference.
+
+This is a fixed grayscale contrast threshold of 90 around the sampled median, with polarity reversed according to the background classification. It is used by the visible `ymh` boundary-correction algorithm. Do not generalize it to all Ascent OCR stages.
+
+### 5. `rjh`: function adapter
+
+The default constructor sets discriminator `c = 1`. Its active `invoke()` branch:
+- Reads the recognizer (`ggi`) and two bitmap references.
+- Uses the first bitmap when non-null, otherwise the second.
+- Calls and returns `ggi.a(bitmap)`.
+
+A second constructor and branch 0 are associated with a separate `woh` UI/state callback (`woh.f1(...)`, then `woh.j2()`); that branch is not part of the OCR recognizer invocation described above.
+
+### 6. `r4l`: serialized/controlled execution wrapper and reading-pace accounting
+
+The static method `r4l.a(Function0)`:
+- Checks whether the current thread is the Android main thread.
+- For non-main threads, consults the `tje` timing state and may wait in 40 ms increments while the main thread has accumulated a measured pause, with an upper wait bound of 1500 ms.
+- When the measured wait reaches at least 20 ms, increments an atomic count and accumulated-wait counter.
+- Emits a rate-limited `ReadingPace` diagnostic stating how many times reading stood back for the main thread and the total wait in milliseconds.
+- Calls `r4l.b()` to inspect/adjust the current thread priority.
+- Uses the fair `ReentrantLock` in `j0b` when the lock timestamp is recent (within 8 seconds); otherwise invokes the function without taking that lock.
+- Restores the previous thread priority after the function returns or throws.
+
+`r4l.b()`:
+- Reads the current Linux/Android thread priority.
+- If the priority is numerically below 5, changes it to 5 and returns the previous priority for later restoration.
+- Swallows failures while querying/changing priority and returns null on failure.
+
+Supporting state:
+- `tje` stores volatile timing fields and a lazy main-thread `Handler`.
+- `rje` creates a `Handler(Looper.getMainLooper())`.
+- `sje` is a recurring `Runnable` posted every 100 ms. It updates the measured main-thread interval and stops when the deadline `tje.f` is reached.
+- `j0b` owns a fair `ReentrantLock` and a volatile timestamp.
+
+Observed `r4l.a(...)` call sites in the searched classes4 source tree:
+- `n9i.java:234`
+- `n9i.java:245`
+- `n9i.java:263`
+- `ymh.java` mode 2 (recognizer invocation)
+
+Interpretation:
+- This helper is a shared execution/coordination and responsiveness mechanism, not an OCR algorithm.
+- Its precise lock protocol and timestamp writer should be traced before reproducing it. The supplied `j0b.java` shows the lock and timestamp, but this inspection did not identify every writer of `j0b.b`.
+
+### 7. `m1c`: Google Play services task-based recognizer implementation
+
+`m1c` implements `ggi` and has a field `iw50 a`.
+
+Observed `a(Bitmap)` flow:
+1. Converts the bitmap through `icc.a(bitmap)`.
+2. Uses the resulting width and height to update shared state in `vzf`.
+3. Sends a start marker through `vzf.h(byte[])` when the active-operation counter changes from zero to one.
+4. Calls `this.a.g(iccVarA)` and blocks on the Google Tasks API via `Tasks.await(...)`, obtaining a `k9r`.
+5. Sends a stop marker when the active-operation counter returns to zero, including in the exception path.
+6. Flattens the returned `j9r` / `g9r` result collections.
+7. Converts each recognized item into a `zxk`, including text, geometry/metadata, and `wzf.b(g9rVar)` output.
+8. Unwraps `ExecutionException` and throws its cause when available.
+
+Its `close()` calls `this.a.close()`.
+
+Interpretation:
+- This is a Google Tasks / Play-services-backed OCR adapter implementing the common `ggi` contract.
+- The exact concrete API represented by `iw50` and the exact semantic meanings of the `zxk` constructor arguments still need their class/interface definitions.
+- Do not yet label every `m1c` result field as confidence, angle, or language without inspecting `zxk`, `g9r`, `i9r`, `wzf`, and the relevant API types.
+
+### 8. `ehl`: recognizer wrapper with remote-process recovery and local fallback
+
+`ehl` also implements `ggi`. Its fields include:
+- `g5l a`: shared manager/configuration state
+- `int b`: recognizer slot/index
+- `bjh c`: factory/callback for a local recognizer
+- `boolean d`: closed state
+- `ggi e`: cached local fallback recognizer
+
+Observed high-level flow in `a(Bitmap)`:
+- Checks manager state and slot bounds (valid range 0–3).
+- Sends a request object containing the bitmap, slot, and incremented sequence to an `edk` service interface.
+- Interprets response variants: a successful result list, an error/message result, a no-result/unavailable result, or a response indicating that the remote reading process died.
+- On remote-process death, checks the Android process named with suffix `:rm_read`, including process status and timestamps.
+- Tracks repeated failures and selects recovery/error behavior according to the failure reason and retry count.
+- One observed diagnostic explicitly says that PP-OCR continues reading until Play services is updated after ML Kit ended the reading process.
+- If the remote route is unavailable or not selected, lazily creates and caches a local `ggi` recognizer using `this.c.invoke()`, then calls its `a(bitmap)`.
+- If the wrapper is closed during recognition, it raises/returns the corresponding closed-state failure.
+- `close()` marks the wrapper closed, closes its cached local recognizer, updates the per-slot reference count, and may send a one-way Binder transaction to release that remote recognizer slot.
+
+Interpretation:
+- The class is a lifecycle and failure-management wrapper around a remote OCR process plus a local recognizer fallback.
+- The remote service uses Android Binder IPC; the process name observed is `:rm_read`.
+- The diagnostic text links an ML Kit process-death failure with PP-OCR being used as the continuing alternative. This is strong evidence of a multi-engine recovery design.
+- Because the pasted decompilation is heavily malformed in places (misplaced braces/indentation and suspicious reconstructed control flow), exact state transitions, enum meanings, and retry policy must be verified from smali or a cleaner decompilation before implementation.
+
+### 9. Recognizer implementation inventory at this checkpoint
+
+Recursive search for `implements ggi` returned exactly these two classes in the searched classes4 Java source tree:
+- `m1c.java`
+- `ehl.java`
+
+This is a search result over the decompiled classes4 directory, not proof that the entire APK or all seven DEX files contain no other implementations. The search scope must be expanded to all DEX outputs before treating this as a complete app-wide inventory.
+
+### 10. Updated OCR architecture sketch (evidence-based)
+
+```text
+woh OCR controller / recognizer cache
+  |
+  +-- D1(language) --> recognizer factory (implementation not yet inspected)
+  |
+  +-- ymh mode 2 (IO coroutine)
+        |
+        +-- rjh adapter
+              |
+              +-- r4l execution/coordination wrapper
+                    |
+                    +-- ggi.a(bitmap)
+                          |
+                          +-- m1c: Play-services / Google Tasks OCR adapter
+                          |
+                          +-- ehl: remote :rm_read process wrapper
+                                |
+                                +-- remote Binder/edk/g5l request path
+                                |
+                                +-- local ggi fallback via bjh factory
+  |
+  +-- ymh mode 1
+        |
+        +-- pkh OCR regions + bitmap sampling
+        +-- ajd grayscale contrast predicate
+        +-- adjust left edge for selected OCR boxes
+```
+
+The diagram shows relationships observed across supplied snippets; it is not yet a complete end-to-end engine-selection graph. In particular, `D1(rkhVar)`, the construction of `m1c` and `ehl`, and the remote service implementation remain to be traced.
+
+### 11. Shinbo design implications (proposals, not claims about Ascent)
+
+Potential independent Shinbo modules suggested by these findings:
+- `TextRecognizer`: engine-neutral interface equivalent in role to `ggi`.
+- `PlayServicesTextRecognizer`: adapter for the Google/Play-services OCR API, if selected and supported.
+- `RecognizerProcessManager`: remote-process lifecycle, failure detection, retries, and fallback.
+- `OcrTextRegion`: typed OCR result model containing text, rectangle, optional quadrilateral, and explicitly named metadata.
+- `TextRegionGeometryNormalizer`: coordinate conversion and geometry normalization.
+- `LeadingStrokeBoxRefiner`: optional image-based correction of a clipped left boundary.
+- `OcrExecutionCoordinator`: controlled background execution and responsiveness policy.
+
+These are proposed Shinbo names and boundaries only. They are not direct translations of the obfuscated Ascent identifiers, and they should not be implemented until remaining semantics and tests are established. In particular, do not copy Ascent's thresholds blindly; validate the box-refinement behavior against representative manga/manhwa pages and a test set.
+
+### 12. Findings still unknown after this update
+
+- The implementation of `woh.D1(rkhVar)` and exact per-language recognizer factory mapping.
+- The exact roles and initialization of `m1c` versus `ehl`, including which is selected for each language/device/configuration.
+- Definitions and semantics of `iw50`, `icc`, `k9r`, `j9r`, `g9r`, `i9r`, `zxk`, `wzf`, `bjh`, `g5l`, `edk`, and remote Binder service implementation.
+- The full meaning of all `pkh` metadata fields.
+- Whether and where RTL text order is corrected.
+- Whether and where vertical-column reading order is calculated.
+- Whether the left-boundary refinement is applied to all OCR engines or only a particular path.
+- Whether additional `ggi` implementations exist in the other DEX files.
+- The exact writer and intended semantics of `j0b.b`.
+- The full retry/state machine in `ehl`, which requires verification against smali/DEX because JADX output is malformed.
+
+### 13. Next inspection plan — do not repeat completed commands
+
+Priority 1 — recognizer factory and lifecycle:
+```sh
+D=~/ascent-ocr/classes4-only/sources/defpackage
+grep -nE 'D1\(|new m1c|new ehl|new ggi|bjh|g5l' "$D/woh.java" "$D" --include='*.java' | head -160
+```
+Then inspect the complete `woh.D1(rkh)` body and its constructor arguments.
+
+Priority 2 — OCR result geometry:
+```sh
+cat "$D/zxk.java"
+cat "$D/xxr.java"
+cat "$D/wzf.java"
+cat "$D/icc.java"
+cat "$D/g9r.java"
+cat "$D/i9r.java"
+cat "$D/j9r.java"
+cat "$D/k9r.java"
+```
+Use `ls` first for any class whose filename is uncertain.
+
+Priority 3 — remote process and fallback:
+- Inspect `g5l.java`, `edk.java`, `bjh.java`, and the Binder service implementation.
+- Trace all constructors and call sites of `ehl`.
+- Verify the retry state machine using smali/DEX where JADX output is malformed.
+
+Priority 4 — layout and reading order:
+- Continue tracing `pkh`, `xxr`, and `zxk` consumers.
+- Search all DEX outputs, not only classes4, for ordering, sorting, rotation, RTL, vertical writing, and geometry transformations.
+- Do not claim RTL or vertical reading-order support until a concrete algorithm and caller path are identified.
+
+Priority 5 — expand implementation inventory:
+```sh
+grep -RIlE 'implements ggi' ~/ascent-ocr/decoded/sources --include='*.java'
+```
+Compare this with the focused classes4 result and inspect any additional implementations.
+
+### 14. Integrity note
+
+This update adds the new findings to the diagnostic checkpoint only. It does not modify the Ascent APK, extracted source files, or stable Shinbo/Kodomo baseline. All conclusions remain limited to the supplied decompiled evidence and carry the caveats stated above. No Ascent proprietary source is being copied into Shinbo; the proposed Shinbo architecture is an independent design derived from observed behavior.
