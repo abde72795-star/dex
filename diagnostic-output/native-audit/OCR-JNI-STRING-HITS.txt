@@ -1,22 +1,22 @@
-### work/ascent-smali/lib/arm64-v8a/libonnxruntime.so
+### work/ascent-smali/lib/arm64-v8a/libzstd-kmp.so
+### work/ascent-smali/lib/arm64-v8a/libcrashpad_handler_trampoline.so
 ### work/ascent-smali/lib/arm64-v8a/libchromium_android_linker.so
+### work/ascent-smali/lib/arm64-v8a/libascent_llama_v82.so
+paddleocr
+/home/lg/working_dir/llama.cpp/src/models/paddleocr.cpp
+21llama_model_paddleocr
+N21llama_model_paddleocr5graphE
 ### work/ascent-smali/lib/arm64-v8a/libonnxruntime4j_jni.so
-### work/ascent-smali/lib/arm64-v8a/libimagedecoder.so
+### work/ascent-smali/lib/arm64-v8a/libonnxruntime.so
+### work/ascent-smali/lib/arm64-v8a/libsqliteJni.so
 ### work/ascent-smali/lib/arm64-v8a/libascent_llama.so
 paddleocr
 /home/lg/working_dir/llama.cpp/src/models/paddleocr.cpp
 21llama_model_paddleocr
 N21llama_model_paddleocr5graphE
 ### work/ascent-smali/lib/arm64-v8a/libchrome.so
-### work/ascent-smali/lib/arm64-v8a/libarchive-jni.so
-### work/ascent-smali/lib/arm64-v8a/libzstd-kmp.so
 ### work/ascent-smali/lib/arm64-v8a/libssiv_crop.so
+### work/ascent-smali/lib/arm64-v8a/libimagedecoder.so
 ### work/ascent-smali/lib/arm64-v8a/libunitycoherencenative.so
-### work/ascent-smali/lib/arm64-v8a/libcrashpad_handler_trampoline.so
-### work/ascent-smali/lib/arm64-v8a/libascent_llama_v82.so
-paddleocr
-/home/lg/working_dir/llama.cpp/src/models/paddleocr.cpp
-21llama_model_paddleocr
-N21llama_model_paddleocr5graphE
-### work/ascent-smali/lib/arm64-v8a/libsqliteJni.so
+### work/ascent-smali/lib/arm64-v8a/libarchive-jni.so
 ### work/ascent-smali/lib/arm64-v8a/libquickjs.so
