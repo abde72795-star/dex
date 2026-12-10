@@ -833,3 +833,36 @@ nl -ba "$D/g9i.java" | sed -n '50,90p'
 Send the complete output before moving to another inspection. The immediate priority is to establish the exact behavior of `j9i.a(u1k, boolean)` and determine why its boolean parameter is true for CHINESE/JAPANESE/KOREAN only.
 
 This update records static decompilation evidence only. No APK, extracted application source, or Shinbo/Kodomo baseline files were modified.
+
+
+## 2026-12-10 — j9i geometry normalization and callers
+
+### Direct inspection: defpackage/j9i.java
+
+Observed implementation of `j9i.a(u1k, boolean)`:
+
+- Reads `u1k.a` (text), `u1k.b` (float metadata passed through), and `u1k.c` (eight floats representing four 2D corner points).
+- Computes min/max X and Y across the four points and creates an axis-aligned Android `Rect` using floor for left/top and ceil for right/bottom.
+- Computes an angle in degrees using `atan2(y2-y1, x2-x1)` from the first two points.
+- If the boolean is true and the absolute angle magnitude is within 20 degrees of 90 degrees, returns a `zxk` with angle `UnityAdsConstants.SafeGuards.InitRequestRetryPolicy.MIN_JITTER_PCT` (the referenced constant; do not assign a semantic meaning to it without checking its definition) and four canonical rectangle corners.
+- Otherwise rounds and preserves the four original corner coordinates and returns the calculated angle in `zxk`.
+
+This confirms that the boolean controls a special geometry-normalization branch for near-vertical boxes. It does not change OCR text recognition itself.
+
+### Confirmed callers of j9i.a(..., rkhVar.b())
+
+- `f9i.java:116`: filters blank OCR text, then converts retained `u1k` results with `j9i.a(..., rkhVar.b())`.
+- `g9i.java:73`: same conversion for results produced by the Paddle OCR path shown in the inspected context.
+- `e9i.java:119-123`: rebuilds each quadrilateral by adding `rect3.left` to X coordinates and `rect3.top` to Y coordinates, then calls `j9i.a(..., rkhVar.b())`. This is an offset restoration step for coordinates relative to a crop/region.
+
+Previously established `rkh.b()` behavior: true only for Chinese, Japanese, and Korean; false for Arabic and the other language constants. Therefore the inspected code does NOT support claiming that this special near-vertical normalization is enabled for Arabic. Arabic follows the general path that preserves the four rounded points and computed angle.
+
+### znh.java context for rkh.a()
+
+At lines 155-180, language is taken from `wohVar5.j`, defaulting to `rkh.e` (Latin) when null. The condition `this.x || rkhVar.a()` sets local integer `i` to 0; otherwise later conditions can set it to 1. The inspected excerpt alone does not establish the semantic meaning of this branch or the downstream effect of `i`; inspect subsequent uses before naming the behavior.
+
+### Interpretation limits
+
+- Confirmed: `j9i.a` constructs the output geometry object `zxk` and conditionally normalizes near-vertical quadrilaterals.
+- Confirmed: three inspected OCR result paths call it with `rkh.b()`.
+- Not yet established: why Chinese/Japanese/Korean need this normalization, what `MIN_JITTER_PCT` means in this context, and what downstream behavior is controlled by `znh` local variable `i`.
