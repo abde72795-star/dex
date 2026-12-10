@@ -11,51 +11,58 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Prepare Android tools
+      - uses: android-actions/setup-android@v3
+      - name: Install Android build tools
         run: |
-          set -euo pipefail
           yes | sdkmanager --licenses >/dev/null
           sdkmanager "build-tools;35.0.0" "platforms;android-35"
-      - name: Download original package
+      - name: Download original APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p work
-          curl -L --fail -H "Accept: application/octet-stream" -H "Authorization: Bearer ${GH_TOKEN}" https://api.github.com/repos/abde72795-star/dex/releases/assets/802067360 -o work/base.apk
-          echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  work/base.apk" | sha256sum -c -
-      - name: Decode and validate source
-        run: |
-          curl -L --fail https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
-          java -jar apktool.jar d -f work/base.apk -o work/base
-          test -d diagnostic-source/smali_classes5
-          test -f work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
-
-      - name: Validate Smali sources
+          curl --fail --location --retry 5 --retry-all-errors -H "Accept: application/octet-stream" -H "Authorization: Bearer ${GH_TOKEN}" https://api.github.com/repos/abde72795-star/dex/releases/assets/802067360 -o work/base.apk
+          echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  work/base.apk" | sha256sum --check
+      - name: Decode original APK
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          root=Path("diagnostic-source/smali_classes5")
-          files=list(root.rglob("*.smali"))
-          assert len(files)>=3, f"Expected diagnostic Smali files, got {len(files)}"
-          for p in files:
-              s=p.read_text()
-              assert s.count(".method ")==s.count(".end method"), f"Method block mismatch: {p}"
-              assert s.count(".class ")==1, f"Class declaration mismatch: {p}"
-          print("Validated",len(files),"Smali source files")
-          PY
-      - name: Upload decoded baseline and diagnostics as validation artifact
+          curl --fail --location --retry 4 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o work-apktool.jar
+          java -jar work-apktool.jar d -f work/base.apk -o work/base
+      - name: Validate and inject diagnostic classes
+        run: |
+          set -euo pipefail
+          test -f work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
+          mkdir -p work/base/smali_classes5
+          cp -R diagnostic-source/smali_classes5/com work/base/smali_classes5/
+          test -f work/base/smali_classes5/com/rlmobile/ascent/reader/diagnostics/DiagRecorder.smali
+          # Do not hijack the normal translate click path. Keep original reader behavior intact.
+          # Entry-point integration is added only after verifying the actual Compose long-press callback.
+          grep -q 'PageTranslation' work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
+      - name: Rebuild and align
+        run: |
+          set -euo pipefail
+          java -jar work-apktool.jar b work/base -o work/diagnostic-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f -p 4 work/diagnostic-unsigned.apk work/diagnostic-aligned.apk
+      - name: Sign side-by-side package
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v -keystore work/diagnostic.jks -storepass test-pass-123 -keypass test-pass-123 -alias diagnostic -dname "CN=Ascent Diagnostic, O=Experimental, C=DZ" -keyalg RSA -keysize 2048 -validity 10000
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks work/diagnostic.jks --ks-key-alias diagnostic --ks-pass pass:test-pass-123 --key-pass pass:test-pass-123 --out work/Ascent-Diagnostic.apk work/diagnostic-aligned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose work/Ascent-Diagnostic.apk
+          sha256sum work/Ascent-Diagnostic.apk > work/Ascent-Diagnostic.apk.sha256
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: diagnostic-source-validation
+          name: Ascent-Diagnostic-Experimental
           path: |
-            diagnostic-source/
-            work/base/AndroidManifest.xml
+            work/Ascent-Diagnostic.apk
+            work/Ascent-Diagnostic.apk.sha256
+          retention-days: 30
