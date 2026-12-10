@@ -89,10 +89,10 @@ jobs:
           # Apktool's bundled aapt2 does not know Android 17 manifest attributes.
           # Drop only these optional platform attributes; retain all manifest components.
           s = re.sub(r'\s+android:(?:zygotePreloadNativeLib|nativeService)="[^"]*"', '', s)
-         # Use a normal, bounded version code instead of the signed-int maximum.
-         s = re.sub(r'android:versionCode="[^"]+"', 'android:versionCode="1031"', s, count=1)
-         s = re.sub(r'android:versionName="[^"]+"', 'android:versionName="1.0.30-diagnostic"', s, count=1)
-         p.write_text(s)
+          # Use a normal, bounded version code instead of the signed-int maximum.
+          s = re.sub(r'android:versionCode="[^"]+"', 'android:versionCode="1031"', s, count=1)
+          s = re.sub(r'android:versionName="[^"]+"', 'android:versionName="1.0.30-diagnostic"', s, count=1)
+          p.write_text(s)
           PY
           grep -q 'DiagMenu;->show' work/base/smali_classes4/com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali
       - name: Rebuild and align
