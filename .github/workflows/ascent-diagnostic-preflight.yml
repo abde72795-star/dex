@@ -82,5 +82,10 @@ jobs:
           gh release create "$TAG" \
             ascent-diagnostic-report.tar.gz \
             ascent-smali-candidates.tar.gz \
+            diagnostic-output/PREFLIGHT-REPORT.md \
+            diagnostic-output/AndroidManifest.xml \
+            diagnostic-output/native-libraries.txt \
+            diagnostic-output/ocr-smali-hits.txt \
+            diagnostic-output/candidate-files.txt \
             --title "Ascent Diagnostic Preflight ${GITHUB_RUN_NUMBER}" \
             --notes "Verified original Ascent APK decoded with Apktool 2.11.1 and Smali enabled. This source bundle is for inspection; it is not a modified or installable APK."
