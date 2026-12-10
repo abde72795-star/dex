@@ -311,3 +311,58 @@ After these outputs:
 - Preserve model URLs, revisions, sizes, and hashes as observed identifiers; verify hashes against downloaded model files before using them.
 - Do not copy Ascent proprietary code into Shinbo. Use findings to understand interfaces and design an independently implemented pipeline, while respecting applicable licenses and model terms.
 - No changes have been made to the stable Shinbo/Kodomo baseline as part of this checkpoint.
+
+## Checkpoint update — Recognition inference analysis (2026-12-10)
+
+### Evidence supplied from JADX output
+
+Source file:
+`~/ascent-ocr/classes4-only/sources/defpackage/b2k.java`
+
+The user supplied the continuation of the recognition-inference method, covering the section previously requested with:
+`sed -n '1200,1305p' "$F"`
+
+### Confirmed preprocessing and tensor construction
+
+- A reusable `FloatBuffer` is obtained from a `ThreadLocal`; if its capacity is insufficient it is replaced with a direct native-order buffer.
+- The recognition crop is prepared at fixed height 48 and variable width `i4`.
+- The code samples/interpolates pixels from the source image using two-dimensional interpolation weights.
+- Three planar channel arrays are written into the buffer in channel-first order (three planes).
+- Each channel value is normalized using the equivalent of `(channel / 255.0 - 0.5) / 0.5`, i.e. approximately mapping [0,255] to [-1,1].
+- The ONNX input tensor is created from that buffer with shape `[1, 3, 48, i4]`.
+- Inference is executed with `ortSession.run(Collections.singletonMap(str, onnxTensorCreateTensor))`.
+
+### Confirmed output decoding behavior
+
+- The first output is read as an `OnnxTensor`; its shape is read into `shape`.
+- `i24 = shape[1]` and `i25 = shape[2]`.
+- Output values are read as a flat `FloatBuffer`/float array.
+- For each of the `i24` positions, the code scans `i25` class scores and selects the maximum score and its class index.
+- The maximum class indices are stored in `iArr4`; their maximum scores are stored in `fArr5`.
+- A subsequent loop skips class index 0 and suppresses consecutive repeated class indices, then appends the corresponding entry from `arrayList` to a `StringBuilder`.
+
+### Interpretation — high confidence, but keep qualified
+
+This is strongly consistent with CTC-style greedy decoding (argmax per timestep, blank removal, and collapse of consecutive duplicate labels). The snippet supports that interpretation, but the complete post-processing and dictionary construction still need inspection before treating every detail as proven.
+
+### What remains unverified
+
+- Exact model file associated with this `ortSession` instance.
+- How `ortSession`, `str`, and `arrayList` are initialized/passed into this method.
+- Exact dictionary contents, language mapping, and Arabic label ordering.
+- Remaining post-processing after the supplied snippet, including confidence aggregation and final string cleanup.
+- Whether this path is specifically selected for Arabic or shared across recognition models.
+
+### Next diagnostic step
+
+Run only this command after ensuring `F` still points to the source file above:
+
+```bash
+grep -nE 'ortSession|arrayList|new b2k|\\.b2k\\(' "$F" | head -100
+```
+
+Send the complete output. Use it to trace the model session, input name, and character dictionary back to the model/configuration registry (including the previously identified `a9i.java`). Do not modify application code yet; this is reverse-engineering/documentation only.
+
+### Scope and provenance
+
+All findings in this update are based on terminal output pasted by the user in this conversation. No claim is made that the APK was executed or that the model was independently validated.
