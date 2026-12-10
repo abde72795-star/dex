@@ -285,7 +285,7 @@ jobs:
           targets = {
               "Lwoh;", "Lgbc;", "Ltrb;", "Lznh;", "Lehl;", "Lvzf;",
               "Lcom/rm/browser/ocr/read/ReadService;", "Lcom/rm/browser/ocr/decode/DecodeService;",
-              "Lcsb;", "Ln9i;", "Lj9i;", "La5p;"
+              "Lcsb;", "Ln9i;", "Lj9i;", "La5p;", "Lyoh;"
           }
           impls, field_refs, field_writes, helper_calls, proxy_refs = [], [], [], [], []
           selected = set()
@@ -317,10 +317,11 @@ jobs:
                                   if field in line and ("sput-object" in line or "iput-object" in line):
                                       field_writes.append((rel, i+1, line.strip()))
                           selected.add(p)
-                      if "Proxy;->newProxyInstance" in data or "InvocationHandler" in data or "ServiceLoader" in data:
+                      if translator in data or "pageTranslator" in data:
                           for i, line in enumerate(lines):
-                              if "Proxy;->newProxyInstance" in line or "InvocationHandler" in line or "ServiceLoader" in line:
+                              if "Proxy;->newProxyInstance" in line or "InvocationHandler" in line or "ServiceLoader" in line or "ClassLoader;->loadClass" in line or "Class;->forName" in line:
                                   proxy_refs.append((rel, i+1, line.strip()))
+                                  selected.add(p)
                       hits = []
                       current_method = "(class scope)"
                       for i, line in enumerate(lines):
@@ -341,7 +342,7 @@ jobs:
                   "com/rlmobile/ascent/reader/app/ui/reader/ReaderActivity.smali",
                   "com/rlmobile/ascent/reader/app/ui/reader/PageTranslation.smali",
                   "csb.smali", "n9i.smali", "j9i.smali", "woh.smali", "gbc.smali", "trb.smali", "a5p.smali", "dzk.smali", "ezk.smali",
-                  "znh.smali", "ehl.smali", "vzf.smali"
+                  "znh.smali", "ehl.smali", "vzf.smali", "yoh.smali"
               ]:
                   p = os.path.join(root, srname, rel)
                   if os.path.isfile(p):
