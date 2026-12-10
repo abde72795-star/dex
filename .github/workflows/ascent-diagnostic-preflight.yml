@@ -1,0 +1,87 @@
+name: Ascent Diagnostic Preflight
+
+on:
+  push:
+    branches:
+      - ascent-diagnostic-experiment
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  decode-and-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout experiment branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download and verify original Ascent APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 5 --retry-all-errors \
+            -H "Accept: application/octet-stream" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/abde72795-star/dex/releases/assets/802067360" \
+            -o work/Ascent.apk
+          echo "3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1  work/Ascent.apk" | sha256sum --check
+
+      - name: Decode APK with Smali enabled
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar \
+            -o /tmp/apktool.jar
+          java -jar /tmp/apktool.jar d -f work/Ascent.apk -o work/ascent-smali
+
+      - name: Build diagnostic source index
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-output/relevant-smali
+          MANIFEST=work/ascent-smali/AndroidManifest.xml
+          {
+            echo "# Ascent v1.0.30 — diagnostic preflight"
+            echo
+            echo "- Original APK SHA-256: 3b6b3e2be5e6df3a404ede54b1670e52662e27ecadaf5474899dac0bfb5cf8a1"
+            echo "- Decoding: Apktool 2.11.1, Smali enabled (no `-s` flag)"
+            echo "- Decoded Smali files: $(find work/ascent-smali -type f -name '*.smali' | wc -l)"
+            echo "- Native libraries: $(find work/ascent-smali/lib -type f -name '*.so' 2>/dev/null | wc -l)"
+            echo
+            echo "## Manifest identity"
+            grep -oE 'package="[^"]+"' "$MANIFEST" | head -1 || true
+            grep -oE 'android:version(Name|Code)="[^"]+"' "$MANIFEST" | head -4 || true
+            echo
+            echo "## OCR / image processing source candidates"
+            grep -RIlE 'TextRecognizer|TextRecognition|MLKit|opencv|OpenCV|inpaint|Inpaint|PaddleOCR|OCR|ImageProcessing|Bitmap' \
+              work/ascent-smali/smali* 2>/dev/null | sort > diagnostic-output/candidate-files.txt || true
+            cat diagnostic-output/candidate-files.txt
+          } > diagnostic-output/PREFLIGHT-REPORT.md
+
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            dest="diagnostic-output/relevant-smali/${f#work/ascent-smali/}"
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+          done < diagnostic-output/candidate-files.txt
+
+          cp "$MANIFEST" diagnostic-output/AndroidManifest.xml
+          find work/ascent-smali -maxdepth 2 -type f \( -name '*.apk' -o -name '*.so' \) -print > diagnostic-output/native-and-package-files.txt
+
+      - name: Upload diagnostic source index
+        uses: actions/upload-artifact@v4
+        with:
+          name: ascent-diagnostic-preflight
+          path: diagnostic-output/
+          if-no-files-found: error
+          retention-days: 14
