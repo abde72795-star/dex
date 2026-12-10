@@ -108,17 +108,21 @@ This does not mathematically rule out code supplied by a separate installed pack
 Audit file:
 `diagnostic-output/PAGETRANSLATOR-OCR-CALLER-AUDIT.md`
 
-## 9. OCR / bitmap pipeline candidate — separate from the reader interface
+## 9. Embedded OCR / translation / image-rendering engine — confirmed, reader bridge still unproven
 
-A separate obfuscated component was identified:
+Correction to the earlier attribution: the OCR classes are **not Chromium-owned**. The Smali evidence places them in the embedded `com.rm.browser` OCR/translation engine, and they are genuine application functionality.
 
-- `a5p` constructs and owns a `woh` instance.
-- `woh` contains the OCR/recognition processing methods and OCR-related state.
-- `a5p.o(...)` batches image strips and delegates to `a5p.r(...)`; `a5p.z(byte[], sourceLang, targetLang)` decodes input bytes and runs the image-processing coroutine.
-- `a5p.j(...)` composites bitmaps with `Canvas.drawBitmap`; `a5p.c(...)` decodes image regions and draws bitmap/rectangle content.
-- `csb` contains text-layout and geometry operations using `TextPaint`, `StaticLayout`, and rectangle calculations.
+- `woh` is an OCR/translation coordinator. Its methods contain `OCR failed`, `PP-OCR finds`, `read again by PP-OCR`, and `com.rm.browser.translate.TranslationException` paths.
+- `znh` explicitly records the fallback condition: “ML Kit cannot be had here; PP-OCR reads from now on”. This confirms an ML Kit → PP-OCR fallback path, not ML Kit as the only OCR engine.
+- `a9i` contains model download URLs for PaddlePaddle PP-OCR detection and recognition ONNX models, including Latin, Korean, Arabic and other recognizers.
+- `a5p` coordinates image strips and bitmap processing and invokes `woh`; its methods also composite/draw bitmap output.
+- `trb` and `gbc` contain the `Inpainter` label, identifying the image text-removal/inpainting subsystem.
+- `vzf` and `ehl` contain PP-OCR fallback/status messaging tied to Google Play services availability.
+- `com.rm.browser.ocr.read.ReadService` and related OCR service classes exist in the embedded browser OCR package.
 
-Important boundary: `a5p` does **not** implement `ReaderHost.PageTranslator`, and the audit has not established a call path from `PageTranslation` to `a5p`. Treat `a5p/woh/csb` as a real OCR/bitmap pipeline candidate, but not yet as the reader's active OCR pipeline. Likewise, `ReadService` and `DecodeService` remain unlinked to the reader path.
+This is now a confirmed embedded OCR + translation + inpainting/rendering subsystem. It is exactly the kind of pipeline that can produce the user's observed “OCR text → translated text over the original image” output.
+
+**Remaining distinction:** this proves the subsystem exists inside the APK, but it does not yet prove that the reader's `PageTranslation` invokes it through `ReaderHost.PageTranslator`. The static scan still found no direct implementation or field assignment for that reader interface. The next audit must trace callers/DI/service construction for `woh`, `a5p`, `com.rm.browser.translate`, and the inpainting classes, then compare that graph with `PageTranslation`. Do not claim the reader bridge is solved until this call path is demonstrated.
 
 ## 10. Compose toolbar callback wiring
 
@@ -127,9 +131,9 @@ Important boundary: `a5p` does **not** implement `ReaderHost.PageTranslator`, an
 - Adding a separate diagnostic control therefore requires a coordinated change to the composable and its callback forwarding/call site. Reusing the translation click or long-click callback would change existing behavior and is not acceptable.
 - The reader toolbar remains the correct UI location; no diagnostic control has been added yet.
 
-## 11. Current implementation status after preflight run 14
+## 11. Current implementation status after preflight run 16
 
 - Expanded extraction and full-APK audit completed successfully.
 - Release bundle: `ascent-diagnostic-preflight-48473942220`.
 - No diagnostic recorder, toolbar toggle, OCR hooks, inpainting hooks, render hooks, or modified APK have been produced.
-- Next safe step is to resolve where/how the runtime PageTranslator is supplied. Only then can the instrumentation be placed on the actual reader pipeline and built without guessing.
+- The embedded `com.rm.browser` OCR/translation/inpainting engine is confirmed. Next safe step is to trace its concrete callers and dependency injection to determine whether the reader uses it, then place instrumentation at the verified OCR, translation, inpainting, and final bitmap-render boundaries.
