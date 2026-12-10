@@ -1,0 +1,313 @@
+# Ascent OCR Reverse-Engineering Checkpoint
+
+**Checkpoint date:** 2026-12-10  
+**Status:** Investigation only; no source code or APK modifications have been made.  
+**Working branch:** `ascent-diagnostic-experiment`  
+**Purpose:** Preserve verified findings and exact Termux workspace state so the investigation can resume without repeating completed steps.
+
+## 1. Scope and project boundaries
+
+- The current task is to inspect the OCR implementation inside the Ascent Android application and document the architecture for a future, independent Shinbo/Kodomo experimental implementation.
+- Do not modify the Ascent APK or its extracted files during this analysis phase.
+- Do not modify the stable Shinbo/Kodomo baseline.
+- Future experimental builds are intended to use a distinct application identity/signature so they can install side-by-side with existing builds, without replacing or updating them.
+- The user previously discussed a separate runtime-analysis repository named `Ascent-Runtime-Analyzer`; no URL for that repository was supplied in the recorded context. This checkpoint is being stored in the existing private DEX-analysis repository for continuity.
+- Important: this repository is currently **private**, not public. The user has discussed eventually using a public experimental repository, but its URL has not yet been provided. Do not describe this document as publicly accessible.
+
+## 2. Termux environment and workspace
+
+Observed environment:
+- JADX: `1.5.7`
+- Java: OpenJDK `21.0.13.1` (reported build date 2026-11-17)
+- Original APK: `/data/local/tmp/ascent-splits/base.apk`
+- APK size reported by `ls -lh`: approximately `296M`
+- Main workspace: `~/ascent-ocr/`
+- Extracted DEX workspace: `~/ascent-ocr/dex-all/`
+- Decompiled all-source workspace: `~/ascent-ocr/decoded/`
+- Focused classes4 decompilation: `~/ascent-ocr/classes4-only/`
+- Existing `~/ascent-ocr/` listing at the time showed `classes4.dex` (~12M) and `decoded/` (~3.4K directory metadata); the DEX extraction later populated `dex-all/`.
+
+The user exited Termux and reported that the session appeared to reset to a first-entry state. The workspace paths and files were subsequently visible again in shell output. Before assuming loss, check these paths with `ls`.
+
+## 3. APK contents discovered
+
+Command used:
+```sh
+unzip -l /data/local/tmp/ascent-splits/base.apk | grep -Ei 'lib/arm64-v8a/.*\\.so|onnx|paddle|ocr' | head -100
+```
+
+Verified entries include:
+- `lib/arm64-v8a/libonnxruntime.so` — 28,637,280 bytes
+- `lib/arm64-v8a/libonnxruntime4j_jni.so` — 111,648 bytes
+- `lib/arm64-v8a/libimagedecoder.so` — 6,208,216 bytes
+- `lib/arm64-v8a/libssiv_crop.so` — 268,000 bytes
+- Other native libraries include `libquickjs.so`, `libzstd-kmp.so`, `libascent_llama.so`, `libascent_llama_v82.so`, `libarchive-jni.so`, and unrelated app dependencies.
+
+The APK contains these DEX files:
+- `classes.dex` — 10,575,432 bytes
+- `classes2.dex` — 41,480 bytes
+- `classes3.dex` — 10,007,664 bytes
+- `classes4.dex` — 11,568,672 bytes
+- `classes5.dex` — 9,099,580 bytes
+- `classes6.dex` — 3,590,620 bytes
+- `classes7.dex` — 28,264 bytes
+- An additional `assets/audience_network/classes.dex` — 5,455,144 bytes
+
+All `classes*.dex` were extracted into `~/ascent-ocr/dex-all/` using:
+```sh
+mkdir -p ~/ascent-ocr/dex-all
+cd ~/ascent-ocr/dex-all
+unzip -o /data/local/tmp/ascent-splits/base.apk 'classes*.dex' -d .
+```
+
+## 4. OCR model registry discovered
+
+A search found:
+`~/ascent-ocr/decoded/sources/defpackage/a9i.java`
+
+The same class was successfully decompiled from classes4 into:
+`~/ascent-ocr/classes4-only/sources/defpackage/a9i.java`
+
+It contains model descriptors (filename, Hugging Face URL, expected byte size, SHA-256, and associated YAML metadata).
+
+### Detection model
+- File: `det.onnx`
+- Model: `PaddlePaddle/PP-OCRv6_tiny_det_onnx`
+- Revision: `2ba1506c0380b8f0b03dd142459aac66d4421f6c`
+- Expected size: `1,780,590` bytes
+- SHA-256: `193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8`
+
+### Recognition models and associated YAML files
+
+| Model file | Model repository / revision | Expected model size | SHA-256 |
+|---|---|---:|---|
+| `latin.onnx` | `latin_PP-OCRv5_mobile_rec_onnx`, `89d3a50e2c27e2e7cceeab0e944c25c807d5db4f` | 8,042,023 | `7888113072263cb471b93f66dd5e2ad70548dc526fa1ace760d0d973dd121498` |
+| `han.onnx` | `PP-OCRv6_small_rec_onnx`, `b8f84f0b80c529de40b4fbb3544b84fa7233a513` | 21,159,378 | `5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634` |
+| `korean.onnx` | `korean_PP-OCRv5_mobile_rec_onnx`, `5c6f574b8e2230adf4287b33e736d71b9fabd28e` | 13,418,787 | `92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08` |
+| `cyrillic.onnx` | `cyrillic_PP-OCRv5_mobile_rec_onnx`, `2cef88145434beb8afa9dd82d77d799eb1ad7b29` | 8,048,799 | `5371ee1ddaa7983cc62d0818d99e982b6804638c85e4f960d59a574094e172e5` |
+| `greek.onnx` | `el_PP-OCRv5_mobile_rec_onnx`, `8152b89d2ee0e1d4c92decab75fe75e5e3d836b6` | 7,808,735 | `2acf17fcaea2bc81b878e311e6263b8885f48bb03796f75f9f30ed3242bbaa6d` |
+| `arabic.onnx` | `arabic_PP-OCRv5_mobile_rec_onnx`, `14aaedcd75825982689ecf5cd64ab33ee083215a` | 7,998,947 | `799113ebf267fbe742deb99eb36e8d42c9ddc5291ceacf92add41b4d52a59110` |
+| `devanagari.onnx` | `devanagari_PP-OCRv5_mobile_rec_onnx`, `251aec19e36739540d35e2cc943f6aa7503b98e5` | 7,912,311 | `cb789212ce96c69d3e74728ae4309d179281d68cb3945d0616b67cafab41c986` |
+| `thai.onnx` | `th_PP-OCRv5_mobile_rec_onnx`, `1d4adbbafb1034a2fd6618498575b81ea7b69f69` | 7,891,015 | `27618be66018f8598ac0a526a593f9f1cebf794e7eded93428e8fb016e537f5f` |
+| `tamil.onnx` | `ta_PP-OCRv5_mobile_rec_onnx`, `0db89798af0d5218fad9ea7ace0557526e9077f1` | 7,885,691 | `c6d2b682d2a0ea4cb1fccdba295976f93fd439964d16cdc666cadef531accbee` |
+| `telugu.onnx` | `te_PP-OCRv5_mobile_rec_onnx`, `f1197c83430241c58c64b0952b3a80366d04eeba` | 7,898,759 | `8238bfc46d4cffe720ed6706e3842802467343497428693ff2bfb8b4e6b3caa36b` |
+| `quick.onnx` | `PP-OCRv6_tiny_rec_onnx`, `2612ab37152ae0a677521bae4e1e3d4fb4cf7c30` | 4,462,639 | `9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6` |
+
+Associated YAML files were observed:
+- `latin.yml` — 6,817 bytes; SHA-256 `0bbe984570f597af3638e50bdf2e8276f3ab26a61966096538b3b0d1849f5c84`
+- `han.yml` — 150,579 bytes; SHA-256 `ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1`
+- `korean.yml` — 96,039 bytes; SHA-256 `f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998`
+- `cyrillic.yml` — 6,991 bytes; SHA-256 `5c76cc91fa98410178a09f498db10050d0ec1634a660053d3005ab7be581f501`
+- `greek.yml` — 3,317 bytes; SHA-256 `17d85b2fe2d2f24cd4ab07bcbc33e0c126859b956ced36e281dc65e2d0c1f0bf`
+- `arabic.yml` — 6,165 bytes; SHA-256 `21368419e6c016c31db55d316d59e11c128e1913e6e6fe10287084710043d3a6`
+- `devanagari.yml` — 5,027 bytes; SHA-256 `9bd172dd26440c8ce94d1cde5d5baea6aefdc7cf3c5c8492e0beedef656d4e54`
+- `thai.yml` — 4,667 bytes; SHA-256 `f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9`
+- `tamil.yml` — 4,579 bytes; SHA-256 `88a28f5a1bb30cabe38a0985cb5e6619fa4f0c7c78e57a08274674228c5219a6`
+- `telugu.yml` — 4,795 bytes; SHA-256 `acebbe53f1831bf28ddfed75aedf58225d7aa5d09100c1d5a9140a2a53b137ce`
+- `quick.yml` — 55,571 bytes; SHA-256 `66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1`
+
+The registry maps language keys to recognition model descriptors. In the decompiled initializer, Arabic is associated with the Arabic model descriptor and a boolean flag set to `true`; the meaning of this boolean has not yet been established. The registry also maps two language keys to the same Han descriptor. Do not infer additional semantics until the relevant key definitions and call sites are inspected.
+
+## 5. Search results and what they do / do not prove
+
+Earlier recursive searches:
+- `grep -RilE 'AscentOcrPaddle|arabic\\.onnx|PP-OCRv5|PP-OCRv6|PaddlePaddle' ...` found `defpackage/a9i.java`.
+- Searching model names/config references also found only `a9i.java` in the searched source tree.
+- Searching for native OCR libraries by filename (`*.so`, `*.aar`, `*.jar` filtered for onnx/paddle/ocr/opencv) returned no additional matching paths in the decompiled tree. This does **not** contradict the ONNX libraries being present inside the APK archive; they were found by inspecting the APK ZIP listing.
+- Searching all decompiled sources for ONNX calls was noisy because ONNX Runtime's own Java package contains many references. Excluding `onnxruntime/` left no useful OCR call sites in the broad initial search.
+- Strings across DEX files showed ONNX Runtime class names in `classes.dex` and model filenames/URLs in `classes4.dex`.
+- JADX of only classes4 completed with errors (`count: 183`), but produced usable decompiled source for `b2k.java` and `a9i.java`. The decompiler output should be treated cautiously where control flow or names are obfuscated.
+
+## 6. Key OCR implementation class: defpackage/b2k.java
+
+File:
+`~/ascent-ocr/classes4-only/sources/defpackage/b2k.java`
+
+This class was identified after running JADX on classes4:
+```sh
+jadx -d ~/ascent-ocr/classes4-only ~/ascent-ocr/dex-all/classes4.dex
+```
+JADX reported `ERROR - finished with errors, count: 183`, but generated source files.
+
+### Class declaration and fields
+
+`b2k` is a final class implementing `Closeable`.
+
+Important imports:
+- `ai.onnxruntime.OnnxTensor`
+- `ai.onnxruntime.OrtEnvironment`
+- `ai.onnxruntime.OrtLoggingLevel`
+- `ai.onnxruntime.OrtSession`
+
+Important fields observed:
+- `e`: `OrtEnvironment.getEnvironment()`
+- `f`, `g`, `j`: three `OrtSession` fields
+- `h`, `i`, `k`: input-name strings
+- `l`, `q`: arrays/lists used as recognition character dictionaries
+- `r`: direct native-order FloatBuffer allocated with capacity `294912`
+- `t`: optional `ExecutorService`
+- `u`: `long[6]`, apparently timing/performance measurements
+- `o`, `p`: `AtomicInteger` fields
+- `m`: volatile float initialized from optional recognition configuration or default `2.0f`
+- `n`: volatile int
+- `c`: boolean
+- `d`: `i2k` configuration object
+
+### Constructor observations
+
+Constructor signature:
+```java
+b2k(File file, File file2, ArrayList arrayList, boolean z,
+    int i, i2k i2kVar, f2k f2kVar)
+```
+
+Observed behavior:
+- Saves the boolean and `i2k` config.
+- If `f2kVar != null`, builds a character list beginning with `blank`, followed by `f2kVar.b`, ending with a space; sets `m` from `f2kVar.c`.
+- Always builds another character list beginning with `blank`, followed by the supplied `arrayList`, ending with a space.
+- Allocates the direct FloatBuffer mentioned above.
+- Creates a fixed thread pool only if `i2kVar.d > 0`; otherwise no executor is used.
+- Creates session `f` by calling `g(file, i, false, i2kVar.b, i2kVar.c)`.
+- Creates session `g` by calling `g(file2, executorService == null ? i : 1, true, false, i2kVar.c)`.
+- If `f2kVar` exists, attempts to create session `j` from `f2kVar.a`, with similar thread-count logic; failure is caught and results in `j = null`.
+- Stores the first input name of each session in `h`, `i`, and optionally `k`.
+- If session creation fails partway, closes session `f` and shuts down the executor before rethrowing.
+
+Interpretation (not yet fully proven):
+- The three sessions likely represent a detector, a primary recognizer, and an optional alternate recognizer.
+- The first file/session is strongly associated with detection because the visible inference code calls `this.f.run(...)` and processes a 2D probability map with thresholding.
+- The exact model filenames passed as `file`, `file2`, and `f2kVar.a` are **not yet mapped**. Do not claim definitively that `file2` is Arabic or that `j` is Arabic until tracing the caller and registry.
+
+### Session factory method g(...)
+
+Method:
+```java
+public final OrtSession g(File file, int i, boolean z, boolean z2, boolean z3)
+```
+
+Observed configuration:
+- `setIntraOpNumThreads(i)`
+- If `!z3`, sets `session.intra_op.allow_spinning = 0`
+- Sets `mlas.disable_kleidiai` to the string value from `UnityAdsConstants.OpenMeasurement.OM_PARTNER_VERSION` (decompiled constant alias; inspect actual resolved value if needed)
+- `setInterOpNumThreads(1)`
+- `ExecutionMode.SEQUENTIAL`
+- `OptimizationLevel.ALL_OPT`
+- `setCPUArenaAllocator(z)`
+- `setMemoryPatternOptimization(z2)`
+- Session log level `ORT_LOGGING_LEVEL_ERROR`
+- Calls `this.e.createSession(file.getPath(), sessionOptions)`
+- Closes `SessionOptions` in a finally-style pattern.
+
+No explicit NNAPI, CUDA, or other execution provider activation is visible in this method. The observed session configuration therefore indicates CPU execution through this method, but a full application-wide provider audit has not been completed.
+
+## 7. Detection inference: verified behavior
+
+The relevant code is around lines 620–730 in the current decompiled `b2k.java`.
+
+Observed:
+- Builds an input tensor with a four-dimensional shape:
+  `[1, 3, height, width]`
+  (the code fills a `long[4]` with batch 1, channels 3, and the two image dimensions).
+- Uses a FloatBuffer containing normalized/interpolated image pixel values.
+- Creates tensor with `OnnxTensor.createTensor(ortEnvironment, floatBuffer, shape)`.
+- Runs the first session:
+  `this.f.run(Collections.singletonMap(this.h, onnxTensorCreateTensor))`
+- Reads result zero as an ONNX tensor.
+- Reads its output shape and FloatBuffer.
+- Iterates over the output map and selects contiguous horizontal spans where probability is greater than `0.2f`.
+- Stores row/span coordinates in dynamically expanded integer arrays.
+- The code also contains image sampling/interpolation and channel normalization before inference.
+- Timing values are stored in `u`, supporting that this method tracks preprocessing/inference/postprocessing durations.
+
+Interpretation:
+- This is a text-detection segmentation/probability-map stage, not simply a whole-page text-recognition call.
+- The `0.2f` value is a threshold observed in this specific postprocessing loop. It should not automatically be assumed to be the only detector threshold in the complete pipeline.
+- Further code is required to understand contour grouping, box generation, crop generation, and reading order.
+
+## 8. Recognition inference: not yet inspected
+
+A command was issued:
+```sh
+sed -n '1200,1305p' "$F"
+```
+but the output in the captured conversation ended immediately after the shell prompt and heading; no source lines were returned.
+
+Therefore:
+- Recognition preprocessing and tensor dimensions are not yet verified.
+- It is not yet verified which session (`g` or `j`) is used by the recognition path.
+- It is not yet verified how `arabic.onnx` is selected at runtime.
+- It is not yet verified whether RTL text order is corrected in OCR output, in a later layout stage, or only by UI rendering.
+- It is not yet verified how vertical text columns are ordered.
+- It is not yet verified whether the optional third model is a language-specific recognizer, a fallback, or another model role.
+
+## 9. Commands already attempted / lessons
+
+Broad search for ONNX runtime calls:
+```sh
+grep -RInE 'OrtEnvironment|getEnvironment|createSession|OnnxTensor|\\.run\\(' \
+  ~/ascent-ocr/decoded/sources/defpackage \
+  ~/ascent-ocr/decoded/sources/yads \
+  ~/ascent-ocr/decoded/sources 2>/dev/null \
+  | grep -v 'onnxruntime/' | head -60
+```
+This mostly returned unrelated Java `Runnable.run()` and Shizuku `PackageInstaller.createSession()` references, not OCR inference. The focused classes4 JADX output was the productive path.
+
+A previous shell command was malformed because redirection/continuation characters were accidentally placed in the wrong order. Prefer short commands on separate lines and verify output before drawing conclusions.
+
+## 10. Exact current stopping point and next actions
+
+Current shell variable used:
+```sh
+F=~/ascent-ocr/classes4-only/sources/defpackage/b2k.java
+```
+
+The next requested commands are:
+
+### A. Recognition inference
+```sh
+F=~/ascent-ocr/classes4-only/sources/defpackage/b2k.java
+sed -n '1200,1305p' "$F"
+```
+
+### B. Detection postprocessing continuation
+```sh
+sed -n '700,850p' "$F"
+```
+
+### C. Find constructor call sites and map the model files
+```sh
+grep -RInE 'new b2k|b2k\\(' \
+  ~/ascent-ocr/classes4-only/sources/defpackage \
+  2>/dev/null | head -60
+```
+
+After these outputs:
+1. Trace the caller(s) of `new b2k`.
+2. Identify where `file`, `file2`, `arrayList`, `f2kVar`, and `i2kVar` originate.
+3. Link the registry in `a9i.java` to the model files passed into the constructor.
+4. Inspect the remainder of `b2k.java` for crop ordering, recognition batching, dictionary decoding, and RTL/vertical-layout handling.
+5. Only then document a complete end-to-end OCR pipeline.
+
+## 11. Current conclusions — confidence labels
+
+| Finding | Status |
+|---|---|
+| ONNX Runtime Java/JNI libraries are packaged for ARM64 | Verified from APK ZIP listing |
+| Paddle OCR model registry exists in classes4 | Verified in `a9i.java` |
+| PP-OCRv6 tiny detector model descriptor exists | Verified in `a9i.java` |
+| Arabic PP-OCRv5 mobile recognition model descriptor exists | Verified in `a9i.java` |
+| `b2k` owns three ONNX session fields | Verified in decompiled class |
+| Session `f` performs detection-like probability-map inference | Verified in inspected method |
+| Session `g` is the primary recognition session | Likely from constructor setup, not yet proven by inspected inference code |
+| Session `j` is an optional recognizer/model | Optional session verified; exact role unknown |
+| Ascent uses NNAPI/GPU for this OCR path | Not demonstrated; visible factory config is CPU/sequential |
+| Arabic RTL correction is handled by OCR | Unknown |
+| Vertical-text column ordering is handled by OCR | Unknown |
+| Full OCR pipeline and all caller mappings | Not yet established |
+
+## 12. Integrity and safety of the investigation
+
+- Keep this as an analysis record, not a claim that Ascent source code is available or that its implementation can be copied wholesale.
+- Preserve model URLs, revisions, sizes, and hashes as observed identifiers; verify hashes against downloaded model files before using them.
+- Do not copy Ascent proprietary code into Shinbo. Use findings to understand interfaces and design an independently implemented pipeline, while respecting applicable licenses and model terms.
+- No changes have been made to the stable Shinbo/Kodomo baseline as part of this checkpoint.
