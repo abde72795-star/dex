@@ -75,6 +75,75 @@ jobs:
           tar -czf ascent-smali-candidates.tar.gz -C work/ascent-smali .
           tar -czf ascent-diagnostic-report.tar.gz -C diagnostic-output .
 
+      - name: Map reader UI and OCR integration candidates
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, xml.etree.ElementTree as ET
+          root = "work/ascent-smali"
+          out = ["# Reader UI and diagnostic integration map", "",
+                 "This is a static candidate map, not proof of runtime call order.", ""]
+          manifest = os.path.join(root, "AndroidManifest.xml")
+          ns = "{http://schemas.android.com/apk/res/android}"
+          try:
+              tree = ET.parse(manifest)
+              app = tree.getroot().find("application")
+              out += ["## Declared activities", ""]
+              for node in app.findall("activity") + app.findall("activity-alias"):
+                  name = node.get(ns + "name", "")
+                  if name:
+                      out.append("- " + name)
+          except Exception as e:
+              out += ["Manifest parse unavailable: " + str(e)]
+          out += ["", "## Layout resources mentioning reader or controls", ""]
+          res = os.path.join(root, "res")
+          terms = re.compile(r"reader|reading|page|toolbar|translate|ocr|image|viewer", re.I)
+          found = 0
+          if os.path.isdir(res):
+              for base, _, files in os.walk(res):
+                  for fn in files:
+                      if fn.endswith(".xml"):
+                          p = os.path.join(base, fn)
+                          try:
+                              data = open(p, encoding="utf-8", errors="ignore").read()
+                          except OSError:
+                              continue
+                          if terms.search(fn) or terms.search(data):
+                              out.append("- " + os.path.relpath(p, root))
+                              found += 1
+                              if found >= 250:
+                                  break
+                  if found >= 250:
+                      break
+          if not found:
+              out.append("- No matching resource XML found by keyword scan.")
+          out += ["", "## OCR / inpainting classes", ""]
+          smali_roots = [os.path.join(root, x) for x in os.listdir(root) if x.startswith("smali")]
+          patterns = re.compile(r'PP-OCR|Inpainter|TextRecognizer|TextRecognition|onnxruntime|OpenCV|opencv', re.I)
+          classes = set()
+          for sr in smali_roots:
+              for base, _, files in os.walk(sr):
+                  for fn in files:
+                      if not fn.endswith(".smali"):
+                          continue
+                      p = os.path.join(base, fn)
+                      try:
+                          data = open(p, encoding="utf-8", errors="ignore").read()
+                      except OSError:
+                          continue
+                      if patterns.search(data):
+                          m = re.search(r'^\.class .*? (L[^;]+;)', data, re.M)
+                          classes.add((os.path.relpath(p, root), m.group(1) if m else "class descriptor unavailable"))
+          for p, desc in sorted(classes):
+              out.append(f"- {p} — {desc}")
+          out += ["", "## Reader toolbar hook caution", "",
+                  "- Do not inject into Chromium classes solely because Chromium dominates the manifest.",
+                  "- Confirm the app-owned reader screen and its toolbar construction/lifecycle before adding a control.",
+                  "- Keep the diagnostic master switch local to reader controls; OFF must bypass capture hooks."]
+          os.makedirs("diagnostic-output", exist_ok=True)
+          open("diagnostic-output/READER-UI-INTEGRATION-MAP.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
+          PY
+
       - name: Commit readable diagnostic inventory to experiment branch
         run: |
           set -euo pipefail
