@@ -4,7 +4,7 @@
 **Working branch:** `ascent-diagnostic-experiment`
 **Archive:** `ascent-splits.tar.gz`
 **Archive SHA-256:** `94836ee6c6f92afefe40ef7f45d8b3d19939e7203d1c73cccf10a826b0c82155`
-**Archive size:** 149,? bytes as displayed by the upload; extracted TAR members total more than the compressed archive size. Do not use this approximate display value as an integrity value.
+**Archive size:** 149,860,654 bytes (exact filesystem size).
 
 ## 1. Archive contents — directly verified
 
