@@ -164,3 +164,18 @@ These are design candidates, not an instruction to implement immediately. Recrea
 ## 10. Integrity
 
 This document records static findings only. No Ascent APK or extracted source was modified. The stable Shinbo/Kodomo baseline was not modified. No runtime instrumentation or live OCR trace has yet been performed.
+
+
+## Five-branch investigation update — 2026-12-10
+
+A detailed follow-up is recorded in:
+[`ascent-ocr-five-branch-investigation-2026-12-10.md`](ascent-ocr-five-branch-investigation-2026-12-10.md)
+
+New verified additions:
+1. `woh.D1(rkh)` conditionally returns an `ehl` wrapper when the read-process manager/configuration gate allows it; otherwise it invokes the `bjh` factory directly. The enum ordinal-to-slot mapping is 2→1, 3→2, 4→3, otherwise 0. Semantic enum labels and the factory's concrete output remain unresolved.
+2. `ehl` is a remote-process coordinator with a cached local `ggi` fallback. The remote path uses the `:rm_read` process and Binder; exact state transitions still require Smali verification.
+3. `woh.V1(zxk, scale, xOffset, yOffset)` converts Rect and optional four-point geometry into `pkh`/`xxr`, preserving transformed quadrilateral data when the geometric checks pass.
+4. `plh` contains a special vertical-column digit recovery path: tall boxes with a run of at least two ASCII/full-width digits are cropped into candidate strips and re-recognized through `n9i`; its log says "figures across a column, read upright". This is not proof of general vertical-text or RTL ordering.
+5. The PageTranslation interface call is confirmed, but the full decoded-Smali audit found zero direct PageTranslator implementations. The bridge to `com.rm.browser.ocr` remains unproven. The `m1c` and `ehl` inventory is confirmed for focused classes4, not yet exhaustive for all DEX files.
+
+Investigation state remains static-only. No APK or stable Shinbo/Kodomo baseline was modified.
