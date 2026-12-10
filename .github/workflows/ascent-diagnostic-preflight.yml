@@ -444,7 +444,7 @@ jobs:
           out += ["## Translation/network endpoint candidates", ""]
           for x in translation[:500]:
               out.append(f"- {x['file']}:{x['line']} — {x['method']} — {x['code']}")
-          open("diagnostic-output/OCR-ENGINE-CALLGRAPH.md","w",encoding="utf-8").write("\\n".join(out)+"\\n")
+          open("diagnostic-output/OCR-ENGINE-CALLGRAPH.md","w",encoding="utf-8").write("\n".join(out)+"\n")
           print(f"Recorded {len(rows)} OCR component references and {len(translation)} endpoint candidates")
           PY
           tar -czf reader-integration-source.tar.gz -C diagnostic-output reader-source READER-CLASS-INDEX.md PIPELINE-CALLGRAPH-CANDIDATES.md PAGETRANSLATOR-OCR-CALLER-AUDIT.md OCR-ENGINE-CALLGRAPH.md OCR-ENGINE-CALLGRAPH.json
@@ -482,6 +482,8 @@ jobs:
           git add diagnostic-output/
           if ! git diff --cached --quiet; then
             git commit -m "Add generated Ascent diagnostic inventory"
+            git fetch origin ascent-diagnostic-experiment
+            git rebase origin/ascent-diagnostic-experiment
             git push origin HEAD:ascent-diagnostic-experiment
           fi
 
