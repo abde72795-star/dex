@@ -1,0 +1,52 @@
+.class public final synthetic Li0g;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# instance fields
+.field public final synthetic c:B
+
+
+# direct methods
+.method public synthetic constructor <init>(B)V
+    .registers 2
+
+    iput-byte p1, p0, Li0g;->c:B
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+
+    iget-byte p0, p0, Li0g;->c:B
+
+    packed-switch p0, :pswitch_data_12
+
+    check-cast p1, Lscn;
+
+    invoke-static {p1}, Locn;->p(Lscn;)V
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :pswitch_d
+    check-cast p1, Ly3o;
+
+    sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    return-object p0
+
+    :pswitch_data_12
+    .packed-switch 0x0
+        :pswitch_d
+    .end packed-switch
+.end method

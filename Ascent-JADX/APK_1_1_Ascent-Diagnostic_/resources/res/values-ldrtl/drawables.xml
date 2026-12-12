@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="btn_back">@drawable/arrow_forward_24px</drawable>
+    <drawable name="btn_forward">@drawable/arrow_back_24px</drawable>
+    <drawable name="btn_suggestion_refine_up">@drawable/north_east_24dp</drawable>
+    <drawable name="btn_toolbar_reload">@drawable/ic_refresh_24dp_rtl</drawable>
+    <drawable name="ic_suggestion_magnifier">@drawable/ic_search_24dp_rtl</drawable>
+    <drawable name="material_ic_keyboard_arrow_next_black_24dp">@drawable/material_ic_keyboard_arrow_left_black_24dp</drawable>
+    <drawable name="material_ic_keyboard_arrow_previous_black_24dp">@drawable/material_ic_keyboard_arrow_right_black_24dp</drawable>
+</resources>

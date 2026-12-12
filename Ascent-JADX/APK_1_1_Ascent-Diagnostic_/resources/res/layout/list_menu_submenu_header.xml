@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:background="?android:attr/listChoiceBackgroundIndicator"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:contentDescription="@string/submenu_header_back"
+    style="@style/ListMenuItemStyle">
+    <ImageView
+        android:id="@+id/submenu_arrow"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ic_arrow_back_24dp"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        style="@style/ListMenuItemIconStyle.Start"/>
+    <TextView
+        android:ellipsize="end"
+        android:id="@+id/menu_row_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:layout_weight="1"
+        style="@style/TextAppearance.DensityAdaptive.ListMenuItem.Bold"/>
+</LinearLayout>

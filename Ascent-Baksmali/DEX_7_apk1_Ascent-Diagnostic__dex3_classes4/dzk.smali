@@ -1,0 +1,228 @@
+.class public final synthetic Ldzk;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function3;
+
+
+# instance fields
+.field public synthetic A:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic B:Z
+
+.field public synthetic C:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic D:Z
+
+.field public synthetic E:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic F:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic G:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic c:Landroid/view/View;
+
+.field public synthetic d:Lk38;
+
+.field public synthetic e:Ljava/lang/String;
+
+.field public synthetic f:Ljava/lang/String;
+
+.field public synthetic g:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic h:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic i:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic j:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic k:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic l:Lcom/rlmobile/ascent/reader/app/ui/reader/setting/ReadingMode;
+
+.field public synthetic m:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic n:Lcom/rlmobile/ascent/reader/app/ui/reader/setting/ReaderOrientation;
+
+.field public synthetic o:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic p:Z
+
+.field public synthetic q:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic r:Lcom/rlmobile/ascent/reader/app/presentation/reader/components/ChapterNavigatorType;
+
+.field public synthetic s:F
+
+.field public synthetic t:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic u:Z
+
+.field public synthetic v:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic w:Z
+
+.field public synthetic x:I
+
+.field public synthetic y:I
+
+.field public synthetic z:Lkotlin/jvm/functions/Function1;
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 39
+
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Ldzk;->c:Landroid/view/View;
+
+    iget-object v2, v0, Ldzk;->d:Lk38;
+
+    iget-object v3, v0, Ldzk;->e:Ljava/lang/String;
+
+    iget-object v4, v0, Ldzk;->f:Ljava/lang/String;
+
+    iget-object v5, v0, Ldzk;->g:Lkotlin/jvm/functions/Function0;
+
+    iget-object v6, v0, Ldzk;->h:Lkotlin/jvm/functions/Function0;
+
+    iget-object v7, v0, Ldzk;->i:Lkotlin/jvm/functions/Function0;
+
+    iget-object v8, v0, Ldzk;->j:Lkotlin/jvm/functions/Function0;
+
+    iget-object v9, v0, Ldzk;->k:Lkotlin/jvm/functions/Function0;
+
+    iget-object v10, v0, Ldzk;->l:Lcom/rlmobile/ascent/reader/app/ui/reader/setting/ReadingMode;
+
+    iget-object v11, v0, Ldzk;->m:Lkotlin/jvm/functions/Function0;
+
+    iget-object v12, v0, Ldzk;->n:Lcom/rlmobile/ascent/reader/app/ui/reader/setting/ReaderOrientation;
+
+    iget-object v13, v0, Ldzk;->o:Lkotlin/jvm/functions/Function0;
+
+    iget-boolean v14, v0, Ldzk;->p:Z
+
+    iget-object v15, v0, Ldzk;->q:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v16, v1
+
+    iget-object v1, v0, Ldzk;->r:Lcom/rlmobile/ascent/reader/app/presentation/reader/components/ChapterNavigatorType;
+
+    move-object/from16 v17, v1
+
+    iget v1, v0, Ldzk;->s:F
+
+    move/from16 v18, v1
+
+    iget-object v1, v0, Ldzk;->t:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v19, v1
+
+    iget-boolean v1, v0, Ldzk;->u:Z
+
+    move/from16 v20, v1
+
+    iget-object v1, v0, Ldzk;->v:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v21, v1
+
+    iget-boolean v1, v0, Ldzk;->w:Z
+
+    move/from16 v22, v1
+
+    iget v1, v0, Ldzk;->x:I
+
+    move/from16 v23, v1
+
+    iget v1, v0, Ldzk;->y:I
+
+    move/from16 v24, v1
+
+    iget-object v1, v0, Ldzk;->z:Lkotlin/jvm/functions/Function1;
+
+    move-object/from16 v25, v1
+
+    iget-object v1, v0, Ldzk;->A:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v26, v1
+
+    iget-boolean v1, v0, Ldzk;->B:Z
+
+    move/from16 v27, v1
+
+    iget-object v1, v0, Ldzk;->C:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v28, v1
+
+    iget-boolean v1, v0, Ldzk;->D:Z
+
+    move/from16 v29, v1
+
+    iget-object v1, v0, Ldzk;->E:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v30, v1
+
+    iget-object v1, v0, Ldzk;->F:Lkotlin/jvm/functions/Function0;
+
+    iget-object v0, v0, Ldzk;->G:Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v32, p1
+
+    check-cast v32, Lrm0;
+
+    move-object/from16 v33, p2
+
+    check-cast v33, Ly85;
+
+    move-object/from16 v31, p3
+
+    check-cast v31, Ljava/lang/Integer;
+
+    invoke-virtual/range {v31 .. v31}, Ljava/lang/Integer;->intValue()I
+
+    move-result v34
+
+    move-object/from16 v31, v30
+
+    move-object/from16 v30, v1
+
+    move-object/from16 v1, v16
+
+    move-object/from16 v16, v17
+
+    move/from16 v17, v18
+
+    move-object/from16 v18, v19
+
+    move/from16 v19, v20
+
+    move-object/from16 v20, v21
+
+    move/from16 v21, v22
+
+    move/from16 v22, v23
+
+    move/from16 v23, v24
+
+    move-object/from16 v24, v25
+
+    move-object/from16 v25, v26
+
+    move/from16 v26, v27
+
+    move-object/from16 v27, v28
+
+    move/from16 v28, v29
+
+    move-object/from16 v29, v31
+
+    move-object/from16 v31, v0
+
+    invoke-static/range {v1 .. v34}, Lcom/rlmobile/ascent/reader/app/presentation/reader/appbars/ReaderAppBarsKt;->c(Landroid/view/View;Lk38;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lcom/rlmobile/ascent/reader/app/ui/reader/setting/ReadingMode;Lkotlin/jvm/functions/Function0;Lcom/rlmobile/ascent/reader/app/ui/reader/setting/ReaderOrientation;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lcom/rlmobile/ascent/reader/app/presentation/reader/components/ChapterNavigatorType;FLkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;ZIILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lrm0;Ly85;I)Lkotlin/Unit;
+
+    move-result-object v0
+
+    return-object v0
+.end method

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.FadingEdgeScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:id="@+id/description_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/AlertDialogContent"/>
+        <CheckBox
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:id="@+id/stop_showing_check_box"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dialog_padding_top"
+            android:text="@string/confirmation_stop_showing"
+            android:layout_marginHorizontal="16dp"/>
+    </LinearLayout>
+</org.chromium.components.browser_ui.widget.FadingEdgeScrollView>

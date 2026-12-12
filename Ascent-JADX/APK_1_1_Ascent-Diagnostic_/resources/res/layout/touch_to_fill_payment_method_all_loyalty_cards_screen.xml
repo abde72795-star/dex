@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:id="@+id/all_loyalty_cards_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageButton
+            android:layout_gravity="start|center_vertical"
+            android:id="@+id/all_loyalty_cards_back_image_button"
+            android:background="?attr/actionBarItemBackground"
+            android:layout_width="wrap_content"
+            android:layout_height="?attr/actionBarSize"
+            android:src="@drawable/ic_arrow_back_24dp"
+            android:layout_weight="0"
+            android:contentDescription="@string/autofill_bottom_sheet_back_button_description"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            app:tint="?attr/colorOnSurface"/>
+        <TextView
+            android:ellipsize="end"
+            android:gravity="start"
+            android:layout_gravity="center_vertical"
+            android:id="@+id/all_loyalty_cards_screen_title"
+            android:focusable="true"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/autofill_bottom_sheet_all_loyalty_cards_screen_title"
+            android:singleLine="true"
+            android:layout_weight="1"
+            android:textAlignment="viewStart"
+            style="@style/TextAppearance.Headline.Primary"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/touch_to_fill_all_loyalty_cards_list"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@null"
+        android:layout_marginStart="@dimen/ttf_sheet_margin"
+        android:layout_marginEnd="@dimen/ttf_sheet_margin"/>
+</LinearLayout>

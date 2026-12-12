@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:id="@+id/tracking_protection_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/md_incognito_ntp_padding_horizontal"
+    android:paddingVertical="@dimen/md_incognito_ntp_padding_vertical"
+    style="@style/CardTransparentForDark">
+    <org.chromium.p044ui.widget.TextViewWithLeading
+        android:textAppearance="@style/TextAppearance.TextLarge.Primary.Baseline.Light"
+        android:id="@+id/tracking_protection_card_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/md_incognito_ntp_line_spacing"
+        android:text="@string/incognito_ntp_block_third_party_cookies_header"
+        android:paddingHorizontal="@dimen/md_incognito_ntp_view_horizontal_offset"/>
+    <org.chromium.p044ui.widget.TextViewWithClickableSpans
+        android:id="@+id/tracking_protection_card_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/md_incognito_ntp_view_horizontal_offset"
+        style="@style/IncognitoNewTabTextView"/>
+</LinearLayout>

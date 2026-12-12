@@ -1,0 +1,43 @@
+.class public final Lio/appmetrica/analytics/impl/ee;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lio/appmetrica/analytics/impl/u;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/util/Map;)Ljava/util/Map;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    const-string p0, "layer"
+
+    const-string v0, "native"
+
+    invoke-interface {p1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-object p1
+.end method

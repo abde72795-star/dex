@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "Bloquear parte foi fechado. Nada foi ocultado.",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "Bloqueia anúncios e rastreadores de outros sites e deixa cada site carregar os próprios arquivos. Corrige a maioria dos sites que quebram.",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "Nada é bloqueado nem ocultado, exceto nos sites com configuração própria.",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "Bloqueia todos os anúncios e rastreadores indicados nas listas de filtros, inclusive os que o próprio site exibe."
+}

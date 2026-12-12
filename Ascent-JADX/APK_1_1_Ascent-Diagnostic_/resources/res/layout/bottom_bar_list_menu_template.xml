@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.p044ui.listmenu.ListMenuButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:focusable="true"
+    app:menuMaxWidth="@dimen/home_button_list_menu_width"
+    app:menuVerticalOverlapAnchor="false"
+    style="@style/BottomToolbarButton"/>

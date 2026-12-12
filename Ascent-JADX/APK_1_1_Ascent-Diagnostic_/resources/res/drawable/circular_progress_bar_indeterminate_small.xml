@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/_circular_progress_bar_indeterminate_small__0_res_0x7f09004c">
+    <target
+        android:name="arc"
+        android:animation="@drawable/_circular_progress_bar_indeterminate_small__1_res_0x7f09004d"/>
+    <target
+        android:name="container"
+        android:animation="@drawable/_circular_progress_bar_indeterminate_small__2_res_0x7f09004e"/>
+</animated-vector>

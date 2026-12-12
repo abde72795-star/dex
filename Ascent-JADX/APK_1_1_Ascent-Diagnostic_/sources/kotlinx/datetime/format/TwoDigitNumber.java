@@ -1,0 +1,32 @@
+package kotlinx.datetime.format;
+
+import kotlin.Metadata;
+import kotlin.ranges.IntRange;
+import kotlin.reflect.KMutableProperty0;
+import kotlin.reflect.KProperty;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(m27348d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0002¢\u0006\u0004\b\u0005\u0010\u0006J(\u0010\n\u001a\u0004\u0018\u00010\u00032\b\u0010\u0007\u001a\u0004\u0018\u00010\u00012\n\u0010\t\u001a\u0006\u0012\u0002\b\u00030\bH\u0086\u0002¢\u0006\u0004\b\n\u0010\u000bJ0\u0010\u000e\u001a\u00020\r2\b\u0010\u0007\u001a\u0004\u0018\u00010\u00012\n\u0010\t\u001a\u0006\u0012\u0002\b\u00030\b2\b\u0010\f\u001a\u0004\u0018\u00010\u0003H\u0086\u0002¢\u0006\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, m27349d2 = {"Lkotlinx/datetime/format/TwoDigitNumber;", "", "Lkotlin/reflect/KMutableProperty0;", "", "reference", "<init>", "(Lkotlin/reflect/KMutableProperty0;)V", "thisRef", "Lkotlin/reflect/KProperty;", "property", "getValue", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Integer;", "value", "", "setValue", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Integer;)V", "kotlinx-datetime"}, m27350k = 1, m27351mv = {2, 1, 0}, m27353xi = 48)
+final class TwoDigitNumber {
+
+    /* JADX INFO: renamed from: a */
+    public final KMutableProperty0 f54602a;
+
+    public TwoDigitNumber(KMutableProperty0<Integer> kMutableProperty0) {
+        this.f54602a = kMutableProperty0;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Integer getValue(Object thisRef, KProperty<?> property) {
+        return (Integer) this.f54602a.get();
+    }
+
+    public final void setValue(Object thisRef, KProperty<?> property, Integer value) {
+        if (value == null || new IntRange(0, 99).contains(value.intValue())) {
+            this.f54602a.set(value);
+            return;
+        }
+        throw new IllegalArgumentException((property.getName() + " must be a two-digit number, got '" + value + '\'').toString());
+    }
+}

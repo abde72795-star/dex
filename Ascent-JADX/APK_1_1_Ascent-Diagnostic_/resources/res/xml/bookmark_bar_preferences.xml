@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.chrome.browser.appearance.settings.RadioButtonGroupBookmarkBarPreference
+        android:title="@string/bookmark_bar_setting"
+        android:key="bookmark_bar"
+        android:order="0"/>
+    <Preference
+        android:visibility="gone"
+        android:layout="@layout/managed_disclaimer_preference_for_radio_groups"
+        android:key="managed_disclaimer_text"
+        android:order="1"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"/>
+</PreferenceScreen>

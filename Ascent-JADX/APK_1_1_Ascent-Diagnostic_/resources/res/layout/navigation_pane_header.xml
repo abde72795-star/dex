@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.navigation_pane.NavigationPaneHeaderView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/list_item_default_margin"
+    android:paddingEnd="@dimen/list_item_default_margin">
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+        android:id="@+id/title"
+        android:paddingTop="@dimen/navigation_pane_header_padding_top"
+        android:paddingBottom="@dimen/navigation_pane_header_padding_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</org.chromium.components.browser_ui.widget.navigation_pane.NavigationPaneHeaderView>

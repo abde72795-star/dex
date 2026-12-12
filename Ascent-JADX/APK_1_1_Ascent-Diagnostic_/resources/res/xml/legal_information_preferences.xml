@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.chrome.browser.about_settings.HyperlinkPreference
+        android:title="@string/rm_software_licenses_title"
+        android:key="open_source_license"
+        app:url="@string/open_source_license_url"/>
+    <org.chromium.chrome.browser.about_settings.HyperlinkPreference
+        android:title="@string/rm_terms_of_use_title"
+        android:key="ascent_terms_of_use"
+        app:url="@string/rm_terms_of_use_url"/>
+    <org.chromium.chrome.browser.about_settings.HyperlinkPreference
+        android:title="@string/rm_privacy_policy_title"
+        android:key="ascent_privacy_policy"
+        app:url="@string/rm_privacy_policy_url"/>
+</PreferenceScreen>

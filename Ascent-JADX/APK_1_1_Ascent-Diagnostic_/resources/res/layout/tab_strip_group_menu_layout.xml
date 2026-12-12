@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <EditText
+            android:theme="@style/TabStripGroupContextMenuTitleTheme"
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+            android:ellipsize="end"
+            android:id="@+id/tab_group_title"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:hint="@string/title"
+            android:singleLine="true"
+            android:selectAllOnFocus="true"
+            android:layout_weight="1"
+            android:inputType="textNoSuggestions"
+            android:imeOptions="actionDone"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"/>
+        <ViewStub
+            android:id="@+id/color_picker_stub"
+            android:layout="@layout/tab_group_color_picker_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <include layout="@layout/tab_switcher_action_menu_layout"/>
+    </LinearLayout>
+</ScrollView>

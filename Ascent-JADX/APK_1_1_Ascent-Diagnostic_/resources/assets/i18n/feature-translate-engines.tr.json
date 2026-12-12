@@ -1,0 +1,10 @@
+{
+ "Google, with each balloon read beside the ones around it. The text, and the words found in pictures, go to Google; nothing else about the page is sent.": "Google; her balon çevresindeki balonlarla birlikte okunur. Metin ve resimlerde bulunan kelimeler Google'a gider; sayfayla ilgili başka hiçbir şey gönderilmez.",
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, Google is asked.": "Microsoft Translator: günlük konuşmada doğal sonuç verir. Metin Microsoft'a gider; başarısız olursa Google kullanılır.",
+ "Yandex: good for Russian and Turkish, weaker for Korean and Chinese. The text goes to Yandex; if it fails, Google is asked.": "Yandex: Rusça ve Türkçe için iyi, Korece ve Çince için daha zayıf. Metin Yandex'e gider; başarısız olursa Google kullanılır.",
+ "Papago, by Naver: the best with Korean, good with Japanese. The text goes to Naver in Korea; if it fails, Google is asked.": "Naver'ın Papago'su: Korece için en iyisi, Japonca için iyi. Metin Kore'deki Naver'a gider; başarısız olursa Google kullanılır.",
+ "DeepL: the most natural dialogue, a few balloons at a time. The text goes to DeepL in Germany; if it fails, Google is asked.": "DeepL: en doğal diyaloglar, her seferinde birkaç balon. Metin Almanya'daki DeepL'e gider; başarısız olursa Google kullanılır.",
+ "Caiyun: good with Chinese and Japanese, weaker with Korean. The text goes to ColorfulClouds in China; if it fails, Google is asked.": "Caiyun: Çince ve Japonca için iyi, Korece için daha zayıf. Metin Çin'deki ColorfulClouds'a gider; başarısız olursa Google kullanılır.",
+ "%1$s does not translate into %2$s, so Google will.": "%1$s, %2$s diline çeviri yapmıyor; bu yüzden Google çevirecek.",
+ "%1$s does not translate from %2$s, so Google will.": "%1$s, %2$s dilinden çeviri yapmıyor; bu yüzden Google çevirecek."
+}

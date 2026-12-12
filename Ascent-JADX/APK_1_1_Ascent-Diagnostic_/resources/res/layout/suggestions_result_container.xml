@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.omnibox.suggestions.OmniboxSuggestionsContainer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@android:color/transparent"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:importantForAccessibility="yes">
+    <org.chromium.chrome.browser.omnibox.suggestions.OmniboxSuggestionsDropdown
+        android:id="@+id/omnibox_suggestions_dropdown"
+        android:visibility="gone"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</org.chromium.chrome.browser.omnibox.suggestions.OmniboxSuggestionsContainer>

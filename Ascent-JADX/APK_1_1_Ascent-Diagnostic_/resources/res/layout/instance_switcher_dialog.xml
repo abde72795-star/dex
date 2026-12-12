@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.BoundedLinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/instance_switcher_dialog_content_padding"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/instance_switcher_dialog_content_padding"
+    app:maxHeight="@dimen/instance_switcher_dialog_max_height">
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs"
+        android:paddingBottom="@dimen/instance_switcher_dialog_list_item_padding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabUnboundedRipple="false"
+        style="@style/TabLayoutStyle">
+        <com.google.android.material.tabs.TabItem
+            android:id="@+id/active_instances"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <com.google.android.material.tabs.TabItem
+            android:id="@+id/inactive_instances"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </com.google.android.material.tabs.TabLayout>
+    <FrameLayout
+        android:id="@+id/instance_list_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/active_instance_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@null"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/inactive_instance_list"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@null"/>
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/inactive_list_empty_state_view"
+        android:background="@drawable/single_list_item_background"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/instance_switcher_dialog_list_item_height">
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary.InstanceSwitcherItem"
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/instance_switcher_no_inactive_windows"/>
+    </FrameLayout>
+    <include layout="@layout/instance_switcher_cmd_item"/>
+</org.chromium.components.browser_ui.widget.BoundedLinearLayout>

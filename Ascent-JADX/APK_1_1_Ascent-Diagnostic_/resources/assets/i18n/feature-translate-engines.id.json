@@ -1,0 +1,10 @@
+{
+ "Google, with each balloon read beside the ones around it. The text, and the words found in pictures, go to Google; nothing else about the page is sent.": "Google, setiap balon dibaca bersama balon di sekitarnya. Teks dan kata dalam gambar dikirim ke Google; tidak ada hal lain dari halaman yang dikirim.",
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, Google is asked.": "Microsoft Translator: terasa alami untuk bahasa sehari-hari. Teks dikirim ke Microsoft; jika gagal, Google yang dipakai.",
+ "Yandex: good for Russian and Turkish, weaker for Korean and Chinese. The text goes to Yandex; if it fails, Google is asked.": "Yandex: bagus untuk bahasa Rusia dan Turki, kurang bagus untuk Korea dan Mandarin. Teks dikirim ke Yandex; jika gagal, Google yang dipakai.",
+ "Papago, by Naver: the best with Korean, good with Japanese. The text goes to Naver in Korea; if it fails, Google is asked.": "Papago dari Naver: terbaik untuk bahasa Korea, bagus untuk Jepang. Teks dikirim ke Naver di Korea; jika gagal, Google yang dipakai.",
+ "DeepL: the most natural dialogue, a few balloons at a time. The text goes to DeepL in Germany; if it fails, Google is asked.": "DeepL: dialog paling alami, beberapa balon sekaligus. Teks dikirim ke DeepL di Jerman; jika gagal, Google yang dipakai.",
+ "Caiyun: good with Chinese and Japanese, weaker with Korean. The text goes to ColorfulClouds in China; if it fails, Google is asked.": "Caiyun: bagus untuk bahasa Mandarin dan Jepang, kurang bagus untuk Korea. Teks dikirim ke ColorfulClouds di Tiongkok; jika gagal, Google yang dipakai.",
+ "%1$s does not translate into %2$s, so Google will.": "%1$s tidak menerjemahkan ke %2$s, jadi Google yang menerjemahkan.",
+ "%1$s does not translate from %2$s, so Google will.": "%1$s tidak menerjemahkan dari %2$s, jadi Google yang menerjemahkan."
+}

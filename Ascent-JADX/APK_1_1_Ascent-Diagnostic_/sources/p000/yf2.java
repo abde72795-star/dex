@@ -1,0 +1,13 @@
+package p000;
+
+import android.view.MotionEvent;
+import android.view.View;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class yf2 implements View.OnTouchListener {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        return true;
+    }
+}

@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "“हिस्सा ब्लॉक करें” बंद हो गया. कुछ भी छिपाया नहीं गया.",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "दूसरी साइटों के विज्ञापन और ट्रैकर ब्लॉक करता है, और हर साइट को अपनी फ़ाइलें लोड करने देता है. ठीक से न चलने वाली ज़्यादातर साइटें इससे ठीक हो जाती हैं.",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "कुछ भी ब्लॉक या छिपाया नहीं जाता, सिवाय उन साइटों के जिनकी अपनी अलग सेटिंग है.",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "फ़िल्टर सूचियों में दर्ज हर विज्ञापन और ट्रैकर को ब्लॉक करता है, उन्हें भी जिन्हें कोई साइट खुद दिखाती है."
+}

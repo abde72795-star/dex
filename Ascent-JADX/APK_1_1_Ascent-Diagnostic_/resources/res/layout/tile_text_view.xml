@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:id="@+id/tile_text_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tile_view_title_margin_top_modern"
+        app:layout_constraintTop_toTopOf="parent">
+        <ImageView
+            android:id="@+id/pinned_shortcut_badge"
+            android:visibility="gone"
+            android:layout_width="6sp"
+            android:layout_height="10sp"
+            android:layout_marginTop="4sp"
+            android:scaleType="matrix"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="@string/accessibility_ntp_pinned_shortcut_badge"
+            android:layout_marginEnd="4sp"
+            app:layout_constraintEnd_toStartOf="@+id/tile_view_title"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_keep_24dp"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+            android:ellipsize="end"
+            android:gravity="top|center_horizontal"
+            android:id="@+id/tile_view_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lines="2"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/pinned_shortcut_badge"
+            app:layout_constraintTop_toTopOf="parent"
+            app:leading="@dimen/text_size_small_leading"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</merge>

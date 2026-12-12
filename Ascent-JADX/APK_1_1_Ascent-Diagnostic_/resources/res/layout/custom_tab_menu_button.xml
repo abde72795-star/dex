@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.toolbar.menu_button.MenuButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/menu_button_wrapper"
+    android:clipToPadding="false"
+    android:layout_width="@dimen/toolbar_button_width"
+    android:layout_height="match_parent">
+    <org.chromium.p044ui.widget.ChromeImageButton
+        android:layout_gravity="center"
+        android:id="@+id/menu_button"
+        android:focusable="true"
+        android:clickable="true"
+        android:src="@drawable/ic_more_vert_24dp"
+        android:contentDescription="@string/accessibility_toolbar_btn_menu"
+        android:tooltipText="@string/accessibility_toolbar_btn_menu"
+        android:paddingHorizontal="@dimen/custom_tabs_toolbar_button_horizontal_padding"
+        app:tint="@color/default_icon_color_tint_list"
+        style="@style/ToolbarHoverableButton"/>
+    <ImageView
+        android:layout_gravity="end|top"
+        android:id="@+id/menu_dot"
+        android:background="@null"
+        android:visibility="gone"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:src="@drawable/menu_dot"
+        android:importantForAccessibility="no"/>
+</org.chromium.chrome.browser.toolbar.menu_button.MenuButton>

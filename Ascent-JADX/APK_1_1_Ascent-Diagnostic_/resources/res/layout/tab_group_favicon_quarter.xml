@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.tasks.tab_management.TabGroupFaviconQuarter xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/tab_group_favicon_quarter_bg"
+    android:layout_width="@dimen/tab_group_start_icon_size"
+    android:layout_height="@dimen/tab_group_start_icon_size"
+    android:layout_margin="4dp">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/favicon_image"
+        android:layout_width="@dimen/tab_group_favicon_image_size"
+        android:layout_height="@dimen/tab_group_favicon_image_size"
+        android:importantForAccessibility="no"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextSmall.Primary"
+        android:layout_gravity="center"
+        android:id="@+id/hidden_tab_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"/>
+</org.chromium.chrome.browser.tasks.tab_management.TabGroupFaviconQuarter>

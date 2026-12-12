@@ -1,0 +1,46 @@
+.class public final synthetic Lvqb;
+.super Lkotlin/jvm/internal/FunctionReferenceImpl;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# static fields
+.field public static final d:Lvqb;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 6
+
+    new-instance v0, Lvqb;
+
+    const-string v4, "<init>()V"
+
+    const/4 v5, 0x0
+
+    const/4 v1, 0x0
+
+    const-class v2, Lvf8;
+
+    const-string v3, "<init>"
+
+    invoke-direct/range {v0 .. v5}, Lkotlin/jvm/internal/FunctionReferenceImpl;-><init>(ILjava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+
+    sput-object v0, Lvqb;->d:Lvqb;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .registers 1
+
+    new-instance p0, Lvf8;
+
+    invoke-direct {p0}, Lvf8;-><init>()V
+
+    return-object p0
+.end method

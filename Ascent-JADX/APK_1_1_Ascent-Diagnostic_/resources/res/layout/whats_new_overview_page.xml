@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/whats_new_bottom_sheet_margin">
+    <TextView
+        android:textAppearance="@style/TextAppearance.Headline2Thick.Primary"
+        android:ellipsize="end"
+        android:gravity="start|top"
+        android:id="@+id/whats_new_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/whats_new_page_title"
+        android:maxLines="1"/>
+    <ListView
+        android:id="@+id/whats_new_items_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

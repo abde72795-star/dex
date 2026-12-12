@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/restore_tabs_bottom_sheet_view_flipper"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:measureAllChildren="false"
+    android:inAnimation="@anim/restore_tabs_view_flipper_fade_in"
+    android:outAnimation="@anim/restore_tabs_view_flipper_fade_out">
+    <include
+        android:id="@+id/restore_tabs_promo_screen_sheet"
+        layout="@layout/restore_tabs_promo_screen_sheet"/>
+    <include
+        android:id="@+id/restore_tabs_detail_screen_sheet"
+        layout="@layout/restore_tabs_detail_screen_sheet"/>
+</ViewFlipper>

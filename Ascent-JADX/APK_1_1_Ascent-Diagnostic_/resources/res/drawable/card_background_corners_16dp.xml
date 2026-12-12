@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/card_background_base">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurfaceContainer"/>
+            <corners android:radius="@dimen/card_rounded_corner_radius"/>
+        </shape>
+    </item>
+    <item android:id="@+id/card_background_state_overlay">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_hover_press_overlay_color_list"/>
+            <corners android:radius="@dimen/card_rounded_corner_radius"/>
+        </shape>
+    </item>
+</layer-list>

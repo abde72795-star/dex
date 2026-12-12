@@ -1,0 +1,53 @@
+.class public final Lkotlin/reflect/jvm/internal/impl/types/TypeAttributeTranslator$DefaultImpls;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lkotlin/reflect/jvm/internal/impl/types/TypeAttributeTranslator;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "DefaultImpls"
+.end annotation
+
+
+# direct methods
+.method public static synthetic toAttributes$default(Lkotlin/reflect/jvm/internal/impl/types/TypeAttributeTranslator;Lkotlin/reflect/jvm/internal/impl/descriptors/annotations/Annotations;Lkotlin/reflect/jvm/internal/impl/types/TypeConstructor;Lkotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptor;ILjava/lang/Object;)Lkotlin/reflect/jvm/internal/impl/types/TypeAttributes;
+    .registers 7
+
+    if-nez p5, :cond_12
+
+    and-int/lit8 p5, p4, 0x2
+
+    const/4 v0, 0x0
+
+    if-eqz p5, :cond_8
+
+    move-object p2, v0
+
+    :cond_8
+    and-int/lit8 p4, p4, 0x4
+
+    if-eqz p4, :cond_d
+
+    move-object p3, v0
+
+    :cond_d
+    invoke-interface {p0, p1, p2, p3}, Lkotlin/reflect/jvm/internal/impl/types/TypeAttributeTranslator;->toAttributes(Lkotlin/reflect/jvm/internal/impl/descriptors/annotations/Annotations;Lkotlin/reflect/jvm/internal/impl/types/TypeConstructor;Lkotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptor;)Lkotlin/reflect/jvm/internal/impl/types/TypeAttributes;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_12
+    const-string p0, "Super calls with default arguments not supported in this target, function: toAttributes"
+
+    invoke-static {p0}, Lkhv;->j(Ljava/lang/String;)V
+
+    const/4 p0, 0x0
+
+    return-object p0
+.end method

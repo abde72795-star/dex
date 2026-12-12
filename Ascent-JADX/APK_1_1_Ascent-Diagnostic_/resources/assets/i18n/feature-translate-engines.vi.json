@@ -1,0 +1,10 @@
+{
+ "Google, with each balloon read beside the ones around it. The text, and the words found in pictures, go to Google; nothing else about the page is sent.": "Google, đọc từng bong bóng cùng các bong bóng xung quanh. Văn bản và chữ tìm thấy trong hình ảnh được gửi đến Google; không gửi gì khác về trang.",
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, Google is asked.": "Microsoft Translator: tự nhiên với lời nói hằng ngày. Văn bản được gửi đến Microsoft; nếu thất bại, Google sẽ được dùng.",
+ "Yandex: good for Russian and Turkish, weaker for Korean and Chinese. The text goes to Yandex; if it fails, Google is asked.": "Yandex: tốt cho tiếng Nga và tiếng Thổ Nhĩ Kỳ, kém hơn với tiếng Hàn và tiếng Trung. Văn bản được gửi đến Yandex; nếu thất bại, Google sẽ được dùng.",
+ "Papago, by Naver: the best with Korean, good with Japanese. The text goes to Naver in Korea; if it fails, Google is asked.": "Papago của Naver: tốt nhất với tiếng Hàn, tốt với tiếng Nhật. Văn bản được gửi đến Naver ở Hàn Quốc; nếu thất bại, Google sẽ được dùng.",
+ "DeepL: the most natural dialogue, a few balloons at a time. The text goes to DeepL in Germany; if it fails, Google is asked.": "DeepL: lời thoại tự nhiên nhất, mỗi lần vài bong bóng. Văn bản được gửi đến DeepL ở Đức; nếu thất bại, Google sẽ được dùng.",
+ "Caiyun: good with Chinese and Japanese, weaker with Korean. The text goes to ColorfulClouds in China; if it fails, Google is asked.": "Caiyun: tốt với tiếng Trung và tiếng Nhật, kém hơn với tiếng Hàn. Văn bản được gửi đến ColorfulClouds ở Trung Quốc; nếu thất bại, Google sẽ được dùng.",
+ "%1$s does not translate into %2$s, so Google will.": "%1$s không dịch sang %2$s, nên Google sẽ dịch.",
+ "%1$s does not translate from %2$s, so Google will.": "%1$s không dịch từ %2$s, nên Google sẽ dịch."
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+            android:id="@+id/titleText"
+            android:focusable="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:id="@+id/summaryText"
+            android:focusable="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"/>
+    </LinearLayout>
+    <include
+        android:layout_gravity="end"
+        android:id="@+id/switch_widget"
+        android:focusable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        layout="@layout/preference_switch"/>
+</merge>

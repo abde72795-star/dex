@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <size
+                android:height="24dp"
+                android:width="@dimen/glic_menu_end_icon_width"/>
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+    <item
+        android:left="23dp"
+        android:top="7dp"
+        android:right="7dp"
+        android:bottom="7dp">
+        <shape android:shape="oval">
+            <solid android:color="?attr/colorPrimary"/>
+            <size
+                android:height="10dp"
+                android:width="10dp"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="top|center_horizontal"
+    android:id="@+id/color_picker_icon"
+    android:layout_width="?attr/minInteractTargetSize"
+    android:layout_height="?attr/minInteractTargetSize"
+    android:checkable="true"
+    style="@style/ColorPickerButtonStyle"/>

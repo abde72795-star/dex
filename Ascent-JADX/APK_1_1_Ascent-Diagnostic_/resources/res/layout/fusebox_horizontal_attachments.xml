@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/fusebox_carousel_padding_top"
+    android:paddingBottom="@dimen/fusebox_carousel_padding_bottom"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:importantForAccessibility="no"
+    android:paddingHorizontal="@dimen/fusebox_carousel_padding_horizontal">
+    <include
+        android:id="@+id/fusebox_add_current_tab"
+        layout="@layout/fusebox_horizontal_attachment_item"/>
+    <include
+        android:id="@+id/fusebox_pick_tabs_button"
+        layout="@layout/fusebox_horizontal_attachment_item"/>
+    <include
+        android:id="@+id/fusebox_pick_picture_button"
+        layout="@layout/fusebox_horizontal_attachment_item"/>
+    <include
+        android:id="@+id/fusebox_camera_button"
+        layout="@layout/fusebox_horizontal_attachment_item"/>
+</LinearLayout>

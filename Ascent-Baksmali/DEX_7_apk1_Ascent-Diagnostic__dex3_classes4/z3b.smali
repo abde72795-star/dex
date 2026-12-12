@@ -1,0 +1,40 @@
+.class public final synthetic Lz3b;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public synthetic c:Lkotlin/jvm/functions/Function1;
+
+.field public synthetic d:Lkotlin/jvm/functions/Function0;
+
+.field public synthetic e:Lckg;
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 5
+
+    iget-object v0, p0, Lz3b;->c:Lkotlin/jvm/functions/Function1;
+
+    iget-object v1, p0, Lz3b;->d:Lkotlin/jvm/functions/Function0;
+
+    iget-object p0, p0, Lz3b;->e:Lckg;
+
+    check-cast p1, Ly85;
+
+    check-cast p2, Ljava/lang/Integer;
+
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+
+    move-result p2
+
+    invoke-static {v0, p0, v1, p1, p2}, Lcom/rlmobile/ascent/reader/app/presentation/history/components/HistoryDialogsKt;->j(Lkotlin/jvm/functions/Function1;Lckg;Lkotlin/jvm/functions/Function0;Ly85;I)Lkotlin/Unit;
+
+    move-result-object p0
+
+    return-object p0
+.end method

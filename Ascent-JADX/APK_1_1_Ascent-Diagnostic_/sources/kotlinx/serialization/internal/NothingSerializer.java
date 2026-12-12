@@ -1,0 +1,47 @@
+package kotlinx.serialization.internal;
+
+import kotlin.Metadata;
+import kotlinx.serialization.KSerializer;
+import kotlinx.serialization.SerializationException;
+import kotlinx.serialization.descriptors.SerialDescriptor;
+import kotlinx.serialization.encoding.Decoder;
+import kotlinx.serialization.encoding.Encoder;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(m27348d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0001\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\bÁ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0003\u0010\u0004J\u001f\u0010\t\u001a\u00020\b2\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\t\u0010\nJ\u0017\u0010\r\u001a\u00020\u00022\u0006\u0010\f\u001a\u00020\u000bH\u0016¢\u0006\u0004\b\r\u0010\u000eR\u001a\u0010\u0014\u001a\u00020\u000f8\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0010\u0010\u0011\u001a\u0004\b\u0012\u0010\u0013¨\u0006\u0015"}, m27349d2 = {"Lkotlinx/serialization/internal/NothingSerializer;", "Lkotlinx/serialization/KSerializer;", "", "<init>", "()V", "Lkotlinx/serialization/encoding/Encoder;", "encoder", "value", "", "serialize", "(Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Void;)V", "Lkotlinx/serialization/encoding/Decoder;", "decoder", "deserialize", "(Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Void;", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "a", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "getDescriptor", "()Lkotlinx/serialization/descriptors/SerialDescriptor;", "descriptor", "kotlinx-serialization-core"}, m27350k = 1, m27351mv = {2, 3, 0}, m27353xi = 48)
+public final class NothingSerializer implements KSerializer {
+    public static final NothingSerializer INSTANCE = new NothingSerializer();
+
+    /* JADX INFO: renamed from: a */
+    public static final NothingSerialDescriptor f54962a = NothingSerialDescriptor.INSTANCE;
+
+    private NothingSerializer() {
+    }
+
+    @Override // kotlinx.serialization.DeserializationStrategy
+    public /* bridge */ /* synthetic */ Object deserialize(Decoder decoder) {
+        deserialize(decoder);
+        throw null;
+    }
+
+    @Override // kotlinx.serialization.DeserializationStrategy
+    public Void deserialize(Decoder decoder) {
+        throw new SerializationException("'kotlin.Nothing' does not have instances");
+    }
+
+    @Override // kotlinx.serialization.KSerializer, kotlinx.serialization.SerializationStrategy, kotlinx.serialization.DeserializationStrategy
+    public SerialDescriptor getDescriptor() {
+        return f54962a;
+    }
+
+    @Override // kotlinx.serialization.SerializationStrategy
+    public /* bridge */ /* synthetic */ void serialize(Encoder encoder, Object obj) {
+        serialize(encoder, (Void) obj);
+        throw null;
+    }
+
+    public void serialize(Encoder encoder, Void value) {
+        throw new SerializationException("'kotlin.Nothing' cannot be serialized");
+    }
+}

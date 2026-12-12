@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:id="@+id/search_box_container"
+    android:background="@drawable/search_row_modern_bg"
+    android:padding="@dimen/task_manager_search_box_padding"
+    android:layout_width="@dimen/task_manager_search_box_width"
+    android:layout_height="@dimen/task_manager_search_box_height"
+    android:baselineAligned="false">
+    <ImageView
+        android:id="@+id/search_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_search_24dp"
+        android:importantForAccessibility="no"
+        android:layout_marginStart="@dimen/task_manager_search_icon_margin_start"
+        app:tint="@color/default_icon_color_tint_list"/>
+    <EditText
+        android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+        android:textColorHint="?attr/colorOnSurfaceVariant"
+        android:id="@+id/search_input"
+        android:background="@null"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/task_manager_search_hint"
+        android:singleLine="true"
+        android:layout_weight="1"
+        android:inputType="text"
+        android:imeOptions="flagNoExtractUi|flagNoFullscreen|actionSearch"
+        android:textAlignment="viewStart"
+        android:layout_marginStart="@dimen/task_manager_search_input_margin_start"
+        android:importantForAutofill="no"/>
+    <org.chromium.p044ui.widget.ChromeImageButton
+        android:id="@+id/clear_search_button"
+        android:background="@drawable/search_box_icon_background"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/btn_delete_24dp"
+        android:contentDescription="@string/accessibility_toolbar_btn_delete_url"
+        android:tooltipText="@string/accessibility_toolbar_btn_delete_url"
+        app:tint="@color/default_icon_color_tint_list"/>
+</LinearLayout>

@@ -1,0 +1,10 @@
+{
+ "Google, with each balloon read beside the ones around it. The text, and the words found in pictures, go to Google; nothing else about the page is sent.": "Google, हर बबल को उसके आस-पास के बबल के साथ पढ़कर। टेक्स्ट और तस्वीरों में मिले शब्द Google को भेजे जाते हैं; पेज के बारे में और कुछ नहीं भेजा जाता।",
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, Google is asked.": "Microsoft Translator: रोज़मर्रा की बोलचाल में स्वाभाविक। टेक्स्ट Microsoft को जाता है; विफल होने पर Google से अनुवाद होता है।",
+ "Yandex: good for Russian and Turkish, weaker for Korean and Chinese. The text goes to Yandex; if it fails, Google is asked.": "Yandex: रूसी और तुर्की के लिए अच्छा, कोरियाई और चीनी के लिए कमज़ोर। टेक्स्ट Yandex को जाता है; विफल होने पर Google से अनुवाद होता है।",
+ "Papago, by Naver: the best with Korean, good with Japanese. The text goes to Naver in Korea; if it fails, Google is asked.": "Naver का Papago: कोरियाई के लिए सबसे अच्छा, जापानी के लिए भी अच्छा। टेक्स्ट कोरिया में Naver को जाता है; विफल होने पर Google से अनुवाद होता है।",
+ "DeepL: the most natural dialogue, a few balloons at a time. The text goes to DeepL in Germany; if it fails, Google is asked.": "DeepL: सबसे स्वाभाविक संवाद, एक बार में कुछ बबल। टेक्स्ट जर्मनी में DeepL को जाता है; विफल होने पर Google से अनुवाद होता है।",
+ "Caiyun: good with Chinese and Japanese, weaker with Korean. The text goes to ColorfulClouds in China; if it fails, Google is asked.": "Caiyun: चीनी और जापानी के लिए अच्छा, कोरियाई के लिए कमज़ोर। टेक्स्ट चीन में ColorfulClouds को जाता है; विफल होने पर Google से अनुवाद होता है।",
+ "%1$s does not translate into %2$s, so Google will.": "%1$s %2$s में अनुवाद नहीं करता, इसलिए Google अनुवाद करेगा।",
+ "%1$s does not translate from %2$s, so Google will.": "%1$s %2$s से अनुवाद नहीं करता, इसलिए Google अनुवाद करेगा।"
+}

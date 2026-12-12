@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textAppearance="?attr/textAppearanceLabelMedium"
+    android:textColor="?attr/colorOnSurface"
+    android:gravity="center"
+    android:layout_gravity="right"
+    android:id="@+id/pdf_page_num"
+    android:background="@drawable/page_indicator_background"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:clickable="true"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="40dp"
+    android:elevation="1dp"/>

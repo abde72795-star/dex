@@ -1,0 +1,116 @@
+.class public final Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;
+.super Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Tracking"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0008\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0008\u00c7\n\u0018\u00002\u00020\u0001B\t\u0008\u0002\u00a2\u0006\u0004\u0008\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\u0008\u0010\u0006\u001a\u0004\u0018\u00010\u0007H\u00d6\u0083\u0004J\n\u0010\u0008\u001a\u00020\tH\u00d6\u0081\u0004J\n\u0010\n\u001a\u00020\u000bH\u00d6\u0081\u0004\u00ca\u0001\u000c\u0008\r\u0012\u0008\u0008\u000e\u0012\u0004\u0008\u0003\u0010\u0002\u00a8\u0006\u000c"
+    }
+    d2 = {
+        "Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;",
+        "Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination;",
+        "<init>",
+        "()V",
+        "equals",
+        "",
+        "other",
+        "",
+        "hashCode",
+        "",
+        "toString",
+        "",
+        "app",
+        "Landroidx/compose/runtime/internal/StabilityInferred;",
+        "parameters"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x4,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# static fields
+.field public static final $stable:I
+
+.field public static final INSTANCE:Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    new-instance v0, Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;
+
+    invoke-direct {v0}, Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;-><init>()V
+
+    sput-object v0, Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;->INSTANCE:Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 3
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v0, v1}, Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination;-><init>(ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .registers 3
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_4
+
+    return v0
+
+    :cond_4
+    instance-of p0, p1, Lcom/rlmobile/ascent/reader/app/ui/setting/SettingsScreen$Destination$Tracking;
+
+    if-nez p0, :cond_a
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_a
+    return v0
+.end method
+
+.method public hashCode()I
+    .registers 1
+
+    const p0, -0x4d953b99
+
+    return p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 1
+
+    const-string p0, "Tracking"
+
+    return-object p0
+.end method

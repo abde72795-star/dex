@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "Bölüm engelle kapatıldı. Hiçbir şey gizlenmedi.",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "Diğer sitelerden gelen reklamları ve izleyicileri engeller, her sitenin kendi dosyalarını yüklemesine izin verir. Bozulan sitelerin çoğunu düzeltir.",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "Kendi ayarı olan siteler dışında hiçbir şey engellenmez veya gizlenmez.",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "Filtre listelerinin belirttiği tüm reklam ve izleyicileri, bir sitenin kendi sundukları dahil engeller."
+}

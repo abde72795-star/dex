@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:key="subtitle"
+        app:allowDividerBelow="false"/>
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:icon="@drawable/permission_cookie"
+        android:key="bullet_one"
+        app:allowDividerBelow="false"
+        app:iconTint="@color/default_icon_color_tint_list"/>
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:icon="@drawable/ic_block"
+        android:key="bullet_two"
+        app:allowDividerBelow="false"
+        app:iconTint="@color/default_icon_color_tint_list"/>
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:icon="@drawable/ic_incognito_24dp"
+        android:key="bullet_three"
+        app:allowDividerBelow="false"
+        app:iconTint="@color/default_icon_color_tint_list"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/website_settings_category_cookie_rws_toggle_title"
+        android:key="allow_rws"
+        android:summary="@string/website_settings_category_cookie_rws_toggle_description"
+        app:allowDividerBelow="false"/>
+</PreferenceScreen>

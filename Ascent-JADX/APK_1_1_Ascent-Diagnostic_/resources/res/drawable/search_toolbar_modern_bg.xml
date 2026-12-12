@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/modern_toolbar_text_box_background"
+        android:top="@dimen/search_toolbar_modern_bg_vertical_inset"
+        android:bottom="@dimen/search_toolbar_modern_bg_vertical_inset"
+        android:start="@dimen/search_toolbar_modern_bg_horizontal_inset"
+        android:end="@dimen/search_toolbar_modern_bg_horizontal_inset"/>
+</layer-list>

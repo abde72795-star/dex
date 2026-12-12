@@ -1,0 +1,29 @@
+package com.rlmobile.ascent.reader.app.presentation.theme.colorscheme;
+
+import kotlin.Metadata;
+import me.zhanghai.android.libarchive.Archive;
+import p000.gv4;
+import p000.yu4;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(m27348d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0005\u001a\u00020\u00048\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0005\u0010\u0006\u001a\u0004\b\u0007\u0010\bR\u001a\u0010\t\u001a\u00020\u00048\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\t\u0010\u0006\u001a\u0004\b\n\u0010\b¨\u0006\u000b"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/presentation/theme/colorscheme/CatppuccinColorScheme;", "Lcom/rlmobile/ascent/reader/app/presentation/theme/colorscheme/BaseColorScheme;", "<init>", "()V", "Lyu4;", "darkScheme", "Lyu4;", "getDarkScheme", "()Lyu4;", "lightScheme", "getLightScheme", "app"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+public final class CatppuccinColorScheme extends BaseColorScheme {
+    public static final int $stable = 0;
+    public static final CatppuccinColorScheme INSTANCE = new CatppuccinColorScheme();
+    private static final yu4 darkScheme = gv4.m21694c(-14734593978531840L, -67253711772057600L, -14734593978531840L, -67253711772057600L, -33713298545311744L, -21182100099039232L, -67253711772057600L, -58210052539940864L, -14734593978531840L, -25082467274719232L, -67253711772057600L, -63580161819279360L, -14118880351879168L, -65275647404015616L, -14118880351879168L, -65275647404015616L, -14118880351879168L, -63580161819279360L, -14118880351879168L, 0, -4519040034799616L, -50578183417757696L, -3505621026471936L, -67253711772057600L, -275599461449728L, -4609479161151488L, -14734593978531840L, -47187259492925440L, -67253711772057600L, -58210052539940864L, -63580161819279360L, -63580161819279360L, -58210052539940864L, -63580161819279360L, -65275647404015616L, -65275647404015616L, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, Archive.FORMAT_MTREE, 65520);
+    private static final yu4 lightScheme = gv4.m21697f(-33713298545311744L, -9885812124549120L, -33713298545311744L, -9885812124549120L, -14734593978531840L, -39819925996437504L, -9885812124549120L, -14125589090795520L, -33713298545311744L, -53867088984408064L, -9885812124549120L, -4519040034799616L, -50578183417757696L, -7061136688021504L, -50578183417757696L, -7061136688021504L, -50578183417757696L, -4519040034799616L, -50578183417757696L, 0, -63580161819279360L, -14118880351879168L, -12931111441137664L, -9885812124549120L, -42784076200935424L, -11790883523395584L, -33713298545311744L, -23449567953420288L, -9885812124549120L, -14125589090795520L, -4519040034799616L, -4519040034799616L, -14125589090795520L, -4519040034799616L, -7061136688021504L, -7061136688021504L, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, Archive.FORMAT_MTREE, 65520);
+
+    private CatppuccinColorScheme() {
+    }
+
+    @Override // com.rlmobile.ascent.reader.app.presentation.theme.colorscheme.BaseColorScheme
+    public yu4 getDarkScheme() {
+        return darkScheme;
+    }
+
+    @Override // com.rlmobile.ascent.reader.app.presentation.theme.colorscheme.BaseColorScheme
+    public yu4 getLightScheme() {
+        return lightScheme;
+    }
+}

@@ -1,0 +1,229 @@
+.class public final Lcom/vungle/ads/internal/model/m;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlinx/serialization/internal/GeneratedSerializer;
+
+
+# static fields
+.field public static final a:Lcom/vungle/ads/internal/model/m;
+
+.field public static final synthetic b:Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 4
+
+    new-instance v0, Lcom/vungle/ads/internal/model/m;
+
+    invoke-direct {v0}, Lcom/vungle/ads/internal/model/m;-><init>()V
+
+    sput-object v0, Lcom/vungle/ads/internal/model/m;->a:Lcom/vungle/ads/internal/model/m;
+
+    new-instance v1, Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;
+
+    const-string v2, "com.vungle.ads.internal.model.AdPayload.CacheableReplacement"
+
+    const/4 v3, 0x2
+
+    invoke-direct {v1, v2, v0, v3}, Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;-><init>(Ljava/lang/String;Lkotlinx/serialization/internal/GeneratedSerializer;I)V
+
+    const-string/jumbo v0, "url"
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v0, v2}, Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;->addElement(Ljava/lang/String;Z)V
+
+    const-string v0, "extension"
+
+    invoke-virtual {v1, v0, v2}, Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;->addElement(Ljava/lang/String;Z)V
+
+    sput-object v1, Lcom/vungle/ads/internal/model/m;->b:Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final childSerializers()[Lkotlinx/serialization/KSerializer;
+    .registers 4
+
+    sget-object p0, Lkotlinx/serialization/internal/StringSerializer;->INSTANCE:Lkotlinx/serialization/internal/StringSerializer;
+
+    invoke-static {p0}, Lkotlinx/serialization/builtins/BuiltinSerializersKt;->getNullable(Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+
+    move-result-object v0
+
+    invoke-static {p0}, Lkotlinx/serialization/builtins/BuiltinSerializersKt;->getNullable(Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+
+    move-result-object p0
+
+    const/4 v1, 0x2
+
+    new-array v1, v1, [Lkotlinx/serialization/KSerializer;
+
+    const/4 v2, 0x0
+
+    aput-object v0, v1, v2
+
+    const/4 v0, 0x1
+
+    aput-object p0, v1, v0
+
+    return-object v1
+.end method
+
+.method public final deserialize(Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+    .registers 11
+
+    sget-object p0, Lcom/vungle/ads/internal/model/m;->b:Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;
+
+    invoke-interface {p1, p0}, Lkotlinx/serialization/encoding/Decoder;->beginStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;)Lkotlinx/serialization/encoding/CompositeDecoder;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Lkotlinx/serialization/encoding/CompositeDecoder;->decodeSequentially()Z
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    if-eqz v0, :cond_1b
+
+    sget-object v0, Lkotlinx/serialization/internal/StringSerializer;->INSTANCE:Lkotlinx/serialization/internal/StringSerializer;
+
+    invoke-interface {p1, p0, v2, v0, v3}, Lkotlinx/serialization/encoding/CompositeDecoder;->decodeNullableSerializableElement(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/DeserializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-interface {p1, p0, v1, v0, v3}, Lkotlinx/serialization/encoding/CompositeDecoder;->decodeNullableSerializableElement(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/DeserializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    const/4 v1, 0x3
+
+    goto :goto_46
+
+    :cond_1b
+    move v6, v1
+
+    move v4, v2
+
+    move-object v0, v3
+
+    move-object v5, v0
+
+    :goto_1f
+    if-eqz v6, :cond_44
+
+    invoke-interface {p1, p0}, Lkotlinx/serialization/encoding/CompositeDecoder;->decodeElementIndex(Lkotlinx/serialization/descriptors/SerialDescriptor;)I
+
+    move-result v7
+
+    const/4 v8, -0x1
+
+    if-eq v7, v8, :cond_42
+
+    if-eqz v7, :cond_39
+
+    if-ne v7, v1, :cond_35
+
+    sget-object v7, Lkotlinx/serialization/internal/StringSerializer;->INSTANCE:Lkotlinx/serialization/internal/StringSerializer;
+
+    invoke-interface {p1, p0, v1, v7, v0}, Lkotlinx/serialization/encoding/CompositeDecoder;->decodeNullableSerializableElement(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/DeserializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    or-int/lit8 v4, v4, 0x2
+
+    goto :goto_1f
+
+    :cond_35
+    invoke-static {v7}, Lkhv;->b(I)V
+
+    return-object v3
+
+    :cond_39
+    sget-object v7, Lkotlinx/serialization/internal/StringSerializer;->INSTANCE:Lkotlinx/serialization/internal/StringSerializer;
+
+    invoke-interface {p1, p0, v2, v7, v5}, Lkotlinx/serialization/encoding/CompositeDecoder;->decodeNullableSerializableElement(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/DeserializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    or-int/lit8 v4, v4, 0x1
+
+    goto :goto_1f
+
+    :cond_42
+    move v6, v2
+
+    goto :goto_1f
+
+    :cond_44
+    move v1, v4
+
+    move-object v2, v5
+
+    :goto_46
+    invoke-interface {p1, p0}, Lkotlinx/serialization/encoding/CompositeDecoder;->endStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+
+    new-instance p0, Lcom/vungle/ads/internal/model/o;
+
+    check-cast v2, Ljava/lang/String;
+
+    check-cast v0, Ljava/lang/String;
+
+    invoke-direct {p0, v1, v2, v0}, Lcom/vungle/ads/internal/model/o;-><init>(ILjava/lang/String;Ljava/lang/String;)V
+
+    return-object p0
+.end method
+
+.method public final getDescriptor()Lkotlinx/serialization/descriptors/SerialDescriptor;
+    .registers 1
+
+    sget-object p0, Lcom/vungle/ads/internal/model/m;->b:Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;
+
+    return-object p0
+.end method
+
+.method public final serialize(Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+    .registers 3
+
+    check-cast p2, Lcom/vungle/ads/internal/model/o;
+
+    sget-object p0, Lcom/vungle/ads/internal/model/m;->b:Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;
+
+    invoke-interface {p1, p0}, Lkotlinx/serialization/encoding/Encoder;->beginStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;)Lkotlinx/serialization/encoding/CompositeEncoder;
+
+    move-result-object p1
+
+    invoke-static {p2, p1, p0}, Lcom/vungle/ads/internal/model/o;->a(Lcom/vungle/ads/internal/model/o;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;)V
+
+    invoke-interface {p1, p0}, Lkotlinx/serialization/encoding/CompositeEncoder;->endStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+
+    return-void
+.end method
+
+.method public final typeParametersSerializers()[Lkotlinx/serialization/KSerializer;
+    .registers 1
+
+    invoke-static {p0}, Lkotlinx/serialization/internal/GeneratedSerializer$DefaultImpls;->typeParametersSerializers(Lkotlinx/serialization/internal/GeneratedSerializer;)[Lkotlinx/serialization/KSerializer;
+
+    move-result-object p0
+
+    return-object p0
+.end method

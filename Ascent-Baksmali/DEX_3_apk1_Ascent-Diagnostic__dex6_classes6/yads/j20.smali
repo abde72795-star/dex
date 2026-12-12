@@ -1,0 +1,29 @@
+.class public final Lyads/j20;
+.super Lyads/o20;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# static fields
+.field public static final a:Lyads/j20;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    new-instance v0, Lyads/j20;
+
+    invoke-direct {v0}, Lyads/j20;-><init>()V
+
+    sput-object v0, Lyads/j20;->a:Lyads/j20;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Lyads/o20;-><init>()V
+
+    return-void
+.end method

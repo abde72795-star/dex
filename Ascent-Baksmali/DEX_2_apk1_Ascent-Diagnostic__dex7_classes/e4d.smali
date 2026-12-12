@@ -1,0 +1,18 @@
+.class public final Le4d;
+.super Lp4g;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lnpi;
+
+
+# instance fields
+.field public c:Ljava/lang/Object;
+
+
+# virtual methods
+.method public final e(Lm47;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 3
+
+    return-object p0
+.end method

@@ -1,0 +1,5 @@
+{
+ "Could not download the %1$s text recogniser; it will be tried again later": "%1$s metin tanıyıcısı indirilemedi; daha sonra yeniden denenecek",
+ "Could not download the text recogniser; it will be tried again later": "Metin tanıyıcı indirilemedi; daha sonra yeniden denenecek",
+ "Text recognition for this language is not available on this phone": "Bu dil için metin tanıma bu telefonda kullanılamıyor"
+}

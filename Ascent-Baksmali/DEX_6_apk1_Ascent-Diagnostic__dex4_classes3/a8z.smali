@@ -1,0 +1,27 @@
+.class public abstract La8z;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# static fields
+.field public static final a:Lp6z;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 4
+
+    new-instance v0, Lp6z;
+
+    const-string v1, ""
+
+    const/4 v2, 0x4
+
+    const-string v3, "gads:pan:experiment_id"
+
+    invoke-direct {v0, v1, v2, v3}, Lp6z;-><init>(Ljava/lang/Object;ILjava/lang/String;)V
+
+    sput-object v0, La8z;->a:Lp6z;
+
+    return-void
+.end method

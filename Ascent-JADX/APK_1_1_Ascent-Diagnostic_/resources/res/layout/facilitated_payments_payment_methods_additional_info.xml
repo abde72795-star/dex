@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/facilitated_payments_horizontal_margin"
+    android:layout_marginVertical="@dimen/facilitated_payments_additional_info_margin_vertical">
+    <org.chromium.p044ui.widget.TextViewWithClickableSpans
+        android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+        android:id="@+id/description_line"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"/>
+</LinearLayout>

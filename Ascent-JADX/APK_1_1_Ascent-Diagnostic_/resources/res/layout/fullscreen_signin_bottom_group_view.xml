@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/signin_fre_selected_account"
+        android:background="@drawable/account_row_background_rounded_all"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:foreground="?attr/selectableItemBackground"
+        android:layout_marginHorizontal="24dp">
+        <include layout="@layout/account_row"/>
+        <ImageView
+            android:id="@+id/signin_fre_selected_account_expand_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:layout_marginStart="16dp"
+            app:srcCompat="@drawable/ic_expand_more_black_24dp"
+            app:tint="?attr/colorOnSurfaceVariant"/>
+    </LinearLayout>
+    <include
+        android:id="@+id/signin_fre_continue_button"
+        layout="@layout/account_picker_bottom_sheet_continue_button"/>
+    <org.chromium.p044ui.widget.ButtonCompat
+        android:id="@+id/signin_fre_dismiss_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/signin_fre_dismiss_button"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        style="@style/TextButton"/>
+</merge>

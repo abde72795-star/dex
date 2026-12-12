@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/instance_switcher_dialog_list_item_padding">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:id="@+id/new_window"
+        android:background="@drawable/list_item_background_bottom"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/instance_switcher_dialog_list_item_height">
+        <ImageView
+            android:layout_gravity="center_vertical"
+            android:id="@+id/favicon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_add_24dp"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            android:layout_marginStart="@dimen/instance_switcher_dialog_favicon_start_margin"
+            android:layout_marginEnd="16dp"
+            android:layout_marginVertical="20dp"
+            app:tint="?attr/colorPrimary"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+            android:layout_gravity="center_vertical"
+            android:id="@+id/new_window_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_new_window"
+            app:leading="@dimen/text_size_large_leading"/>
+    </LinearLayout>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+        android:gravity="start"
+        android:id="@+id/max_instance_info"
+        android:paddingTop="@dimen/instance_switcher_dialog_max_info_top_padding"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</RelativeLayout>

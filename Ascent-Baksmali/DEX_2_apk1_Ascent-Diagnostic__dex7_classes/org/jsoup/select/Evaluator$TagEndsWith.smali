@@ -1,0 +1,62 @@
+.class public final Lorg/jsoup/select/Evaluator$TagEndsWith;
+.super Lorg/jsoup/select/Evaluator;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/jsoup/select/Evaluator;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "TagEndsWith"
+.end annotation
+
+
+# instance fields
+.field public final c:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;)V
+    .registers 2
+
+    invoke-direct {p0}, Lorg/jsoup/select/Evaluator;-><init>()V
+
+    iput-object p1, p0, Lorg/jsoup/select/Evaluator$TagEndsWith;->c:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public matches(Lorg/jsoup/nodes/Element;Lorg/jsoup/nodes/Element;)Z
+    .registers 3
+
+    invoke-virtual {p2}, Lorg/jsoup/nodes/Element;->normalName()Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object p0, p0, Lorg/jsoup/select/Evaluator$TagEndsWith;->c:Ljava/lang/String;
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 2
+
+    iget-object p0, p0, Lorg/jsoup/select/Evaluator$TagEndsWith;->c:Ljava/lang/String;
+
+    const-string v0, "*|"
+
+    invoke-static {v0, p0}, Lpxh;->p(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method

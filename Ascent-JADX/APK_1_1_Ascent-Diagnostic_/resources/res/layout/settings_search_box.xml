@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:layout_gravity="end|center_vertical"
+    android:id="@+id/search_box"
+    android:background="@drawable/pill_background"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/settings_search_ui_height">
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/search_icon"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_search_24dp"
+        android:contentDescription="@string/search_in_settings_hint"
+        android:paddingStart="@dimen/settings_search_icon_padding"
+        android:paddingEnd="@dimen/settings_search_icon_padding"
+        android:layout_marginStart="@dimen/settings_search_icon_margin"
+        android:layout_marginEnd="@dimen/settings_search_icon_margin"
+        app:tint="@color/default_icon_color_tint_list"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/min_touch_target_size"
+        android:text="@string/search_in_settings_hint"/>
+</LinearLayout>

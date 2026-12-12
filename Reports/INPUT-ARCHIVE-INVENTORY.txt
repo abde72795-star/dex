@@ -1,0 +1,15 @@
+Input branch: ascent-empty-analysis
+Original parts:
+-rw-r--r-- 1 runner runner 24M Dec 12 13:48 source/archiveNew.zip.001
+-rw-r--r-- 1 runner runner 24M Dec 12 13:48 source/archiveNew.zip.002
+-rw-r--r-- 1 runner runner 24M Dec 12 13:48 source/archiveNew.zip.003
+-rw-r--r-- 1 runner runner 24M Dec 12 13:48 source/archiveNew.zip.004
+-rw-r--r-- 1 runner runner 24M Dec 12 13:48 source/archiveNew.zip.005
+-rw-r--r-- 1 runner runner 22M Dec 12 13:48 source/archiveNew.zip.006
+Reassembled archive:
+-rw-r--r-- 1 runner runner 142M Dec 12 13:48 work/archiveNew.zip
+f203cd0b660c2c81831cce6294a277c7371cffcff95a2febc0cb0500a41d6513  work/archiveNew.zip
+Archive entry count:
+1
+Archive entry preview:
+Ascent-Diagnostic.zip

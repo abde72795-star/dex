@@ -1,0 +1,34 @@
+package p000;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class h5i implements Function1 {
+
+    /* JADX INFO: renamed from: c */
+    public final /* synthetic */ byte f34474c;
+
+    /* JADX INFO: renamed from: d */
+    public /* synthetic */ yfr f34475d;
+
+    @Override // kotlin.jvm.functions.Function1
+    public final Object invoke(Object obj) {
+        byte b = this.f34474c;
+        yfr yfrVar = this.f34475d;
+        kta ktaVar = (kta) obj;
+        switch (b) {
+            case 0:
+                ((frl) ktaVar).m20743d(yfrVar.invoke());
+                break;
+            case 1:
+                ((frl) ktaVar).m20743d(yfrVar.invoke());
+                break;
+            default:
+                ((frl) ktaVar).m20743d(yfrVar.invoke());
+                break;
+        }
+        return Unit.INSTANCE;
+    }
+}

@@ -1,0 +1,20 @@
+package com.iab.omid.library.vungle.adsession;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public enum AdSessionContextType {
+    HTML("html"),
+    NATIVE("native"),
+    JAVASCRIPT("javascript");
+
+    private final String typeString;
+
+    AdSessionContextType(String str) {
+        this.typeString = str;
+    }
+
+    @Override // java.lang.Enum
+    public String toString() {
+        return this.typeString;
+    }
+}

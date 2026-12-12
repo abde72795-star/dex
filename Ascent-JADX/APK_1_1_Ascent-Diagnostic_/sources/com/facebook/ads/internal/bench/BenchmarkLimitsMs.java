@@ -1,0 +1,8 @@
+package com.facebook.ads.internal.bench;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes.dex */
+public class BenchmarkLimitsMs {
+    public static final int GSF = 5;
+    public static final int GSW = 1;
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/Theme.Chromium.Widget"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ListView
+        android:id="@+id/bookmarks_list"
+        android:background="@drawable/bookmark_widget_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:listSelector="@drawable/bookmark_widget_list_selector"
+        android:drawSelectorOnTop="true"
+        android:divider="@null"
+        android:clipToOutline="true"
+        style="@style/DarkModeCompatibleVerticalScrolling"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+        android:gravity="center"
+        android:id="@+id/empty_message"
+        android:paddingBottom="@dimen/bookmark_widget_min_height"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/bookmark_widget_min_height"
+        android:text="@string/bookmark_widget_empty_msg"/>
+</FrameLayout>

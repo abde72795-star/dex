@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/task_manager_toolbar"
+    android:scrollbars="none"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/task_manager_toolbar_height"
+    android:fillViewport="true">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/category_chips_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false">
+        <org.chromium.components.browser_ui.widget.chips.ChipView
+            android:id="@+id/category_chip_tabs"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/task_manager_chip_height"
+            android:text="@string/task_manager_category_tabs_and_extensions_name"
+            android:layout_marginEnd="@dimen/task_manager_chip_margin_end"
+            app:icon="@drawable/ic_tab_24dp"
+            style="@style/TaskManagerCategoryChip"/>
+        <org.chromium.components.browser_ui.widget.chips.ChipView
+            android:id="@+id/category_chip_browser"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/task_manager_chip_height"
+            android:text="@string/task_manager_category_browser_name"
+            android:layout_marginEnd="@dimen/task_manager_chip_margin_end"
+            app:icon="@drawable/ic_chrome"
+            style="@style/TaskManagerCategoryChip"/>
+        <org.chromium.components.browser_ui.widget.chips.ChipView
+            android:id="@+id/category_chip_all"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/task_manager_chip_height"
+            android:text="@string/task_manager_category_all_name"
+            app:icon="@drawable/ic_data_table_fill_24dp"
+            style="@style/TaskManagerCategoryChip"/>
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+        <include layout="@layout/task_manager_search_box"/>
+    </LinearLayout>
+</HorizontalScrollView>

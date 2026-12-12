@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "已关闭“屏蔽部分”。未隐藏任何内容。",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "拦截来自其他网站的广告和跟踪器，并允许每个网站加载自己的文件。可修复大多数显示异常的网站。",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "不会拦截或隐藏任何内容，单独设置的网站除外。",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "拦截过滤列表中列出的所有广告和跟踪器，包括网站自己提供的。"
+}

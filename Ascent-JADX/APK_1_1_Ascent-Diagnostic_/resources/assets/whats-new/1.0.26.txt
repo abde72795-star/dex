@@ -1,0 +1,81 @@
+<en-US>
+• Better comic translation: more natural lines, Japanese on websites recognised, fewer words in the wrong balloon.
+• Downloads ask whether to translate the pages, and into which language.
+• Easier extension store: languages in English, filters, one-tap install. Extensions now install inside Ascent.
+• Many more AI services for your own key, free ones first.
+• New Original style, with no glass.
+• Faster start on budget phones; downloads resume by themselves.
+• Reader and stability fixes.
+</en-US>
+<ar>
+• ترجمة أفضل للقصص المصورة: عبارات أكثر طبيعية، وتمييز صحيح لليابانية في المواقع، وكلمات أقل في الفقاعة الخطأ.
+• تسألك التنزيلات إن كنت تريد ترجمة الصفحات وإلى أي لغة.
+• متجر إضافات أسهل: أسماء اللغات بالإنجليزية، وفلاتر، وتثبيت بلمسة. تُثبَّت الإضافات الآن داخل Ascent.
+• خدمات ذكاء اصطناعي أكثر لمفتاحك الخاص، والمجانية أولًا.
+• نمط «الأصلي» الجديد بلا زجاج.
+• بدء أسرع على الهواتف الاقتصادية، وتُستأنف التنزيلات تلقائيًا.
+• إصلاحات للقارئ وللاستقرار.
+</ar>
+<hi-IN>
+• कॉमिक अनुवाद बेहतर: संवाद ज़्यादा स्वाभाविक, वेबसाइटों पर जापानी सही पहचानी जाती है, कम शब्द गलत बबल में।
+• डाउनलोड पूछते हैं कि पेजों का अनुवाद करना है या नहीं, और किस भाषा में।
+• आसान एक्सटेंशन स्टोर: भाषाएँ अंग्रेज़ी में, फ़िल्टर, एक टैप में इंस्टॉल। एक्सटेंशन अब Ascent के अंदर रहते हैं।
+• अपनी कुंजी के लिए कई AI सेवाएँ, मुफ़्त वाली पहले।
+• नई "मूल" स्टाइल, बिना ग्लास।
+• सस्ते फ़ोन पर तेज़ शुरुआत; डाउनलोड अपने आप जारी रहते हैं।
+• रीडर और स्थिरता सुधार।
+</hi-IN>
+<id>
+• Terjemahan komik lebih baik: kalimat lebih alami, bahasa Jepang di situs dikenali, lebih sedikit kata di balon yang salah.
+• Unduhan bertanya apakah halaman diterjemahkan, dan ke bahasa apa.
+• Toko ekstensi lebih mudah: bahasa dalam bahasa Inggris, filter, pasang sekali ketuk. Ekstensi kini dalam Ascent.
+• Lebih banyak layanan AI untuk kunci Anda, yang gratis duluan.
+• Gaya Asli baru, tanpa kaca.
+• Mulai lebih cepat di ponsel murah; unduhan lanjut sendiri.
+• Perbaikan pembaca dan stabilitas.
+</id>
+<pt-BR>
+• Tradução de quadrinhos melhor: falas mais naturais, japonês em sites reconhecido, menos palavras no balão errado.
+• Downloads perguntam se as páginas serão traduzidas e para qual idioma.
+• Loja de extensões mais fácil: idiomas em inglês, filtros, instalação com um toque. Extensões agora no Ascent.
+• Mais serviços de IA para sua chave, grátis primeiro.
+• Novo estilo Original, sem vidro.
+• Abre mais rápido em celulares simples; downloads seguem sozinhos.
+• Correções no leitor e de estabilidade.
+</pt-BR>
+<th>
+• แปลการ์ตูนดีขึ้น: บทพูดเป็นธรรมชาติขึ้น ตรวจจับภาษาญี่ปุ่นบนเว็บได้ถูกต้อง คำหลุดไปบอลลูนผิดน้อยลง
+• การดาวน์โหลดจะถามว่าจะแปลหน้าหรือไม่ และแปลเป็นภาษาใด
+• ร้านส่วนขยายใช้ง่ายขึ้น: ชื่อภาษาเป็นภาษาอังกฤษ มีตัวกรอง ติดตั้งในแตะเดียว ส่วนขยายติดตั้งภายใน Ascent แล้ว
+• บริการ AI มากขึ้นสำหรับคีย์ของคุณ บริการฟรีอยู่ก่อน
+• สไตล์ "ดั้งเดิม" ใหม่ ไม่มีกระจก
+• เปิดเร็วขึ้นบนมือถือราคาประหยัด ดาวน์โหลดทำต่อเอง
+• แก้ไขโปรแกรมอ่านและความเสถียร
+</th>
+<tr-TR>
+• Daha iyi çizgi roman çevirisi: doğal replikler, sitelerde Japonca algılanıyor, yanlış balona daha az kelime.
+• İndirmeden önce çeviri isteyip istemediğiniz ve hangi dil soruluyor.
+• Daha kolay eklenti mağazası: diller İngilizce, filtreler, tek dokunuşla kurulum. Eklentiler artık Ascent içinde.
+• Kendi anahtarınız için daha çok AI hizmeti, ücretsizler önce.
+• Yeni Orijinal stil, camsız.
+• Ucuz telefonlarda hızlı açılış; indirmeler kendiliğinden sürüyor.
+• Okuyucu ve kararlılık düzeltmeleri.
+</tr-TR>
+<vi>
+• Dịch truyện tranh tốt hơn: lời thoại tự nhiên hơn, nhận diện đúng tiếng Nhật trên web, ít từ vào nhầm bóng thoại.
+• Khi tải xuống, ứng dụng hỏi có dịch trang không, sang ngôn ngữ nào.
+• Kho tiện ích dễ dùng hơn: tên ngôn ngữ bằng tiếng Anh, bộ lọc, cài một chạm. Tiện ích giờ ở trong Ascent.
+• Nhiều dịch vụ AI hơn cho khóa của bạn, miễn phí xếp trước.
+• Kiểu Nguyên bản mới, không hiệu ứng kính.
+• Khởi động nhanh hơn trên điện thoại giá rẻ; tải xuống tự tiếp tục.
+• Sửa lỗi trình đọc và ổn định.
+</vi>
+<zh-CN>
+• 漫画翻译更好：台词更自然，网站上的日语能正确识别，串到错误气泡的文字更少。
+• 下载时会询问是否翻译页面，以及翻译成哪种语言。
+• 扩展商店更好用：语言名称以英文显示，可筛选，一键安装。扩展现在安装在 Ascent 内部。
+• 支持更多 AI 服务（使用自己的密钥），免费的排在前面。
+• 新的"原版"风格，没有玻璃效果。
+• 入门手机启动更快；下载会自动继续。
+• 阅读器和稳定性修复。
+</zh-CN>

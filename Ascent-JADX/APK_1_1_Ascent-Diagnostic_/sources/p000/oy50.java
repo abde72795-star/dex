@@ -1,0 +1,32 @@
+package p000;
+
+import android.os.RemoteException;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public final /* synthetic */ class oy50 implements Runnable {
+
+    /* JADX INFO: renamed from: c */
+    public /* synthetic */ uy50 f70390c;
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        uy50 uy50Var = this.f70390c;
+        pq40 pq40Var = uy50Var.f23349a;
+        c530 c530Var = uy50Var.f90509d;
+        if (c530Var == null) {
+            xo30 xo30Var = pq40Var.f72937f;
+            pq40.m33333l(xo30Var);
+            xo30Var.f98432f.m27315a("Failed to send storage consent settings to service");
+            return;
+        }
+        try {
+            c530Var.mo3625p3(uy50Var.m37033v(false));
+            uy50Var.m37030s();
+        } catch (RemoteException e) {
+            xo30 xo30Var2 = pq40Var.f72937f;
+            pq40.m33333l(xo30Var2);
+            xo30Var2.f98432f.m27316b(e, "Failed to send storage consent settings to the service");
+        }
+    }
+}

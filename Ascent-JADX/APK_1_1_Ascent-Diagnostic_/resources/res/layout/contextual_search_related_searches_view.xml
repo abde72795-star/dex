@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/contextual_search_related_searches_view_id"
+    android:visibility="invisible"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <org.chromium.chrome.browser.compositor.overlay_panel.contextualsearch.NoSystemGestureFrameLayout
+        android:layout_gravity="top"
+        android:id="@+id/contextual_search_related_searches_view_control_id"
+        android:background="?attr/colorSurface"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</FrameLayout>

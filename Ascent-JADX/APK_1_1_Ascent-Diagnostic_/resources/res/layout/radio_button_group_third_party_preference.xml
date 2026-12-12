@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <org.chromium.components.browser_ui.widget.RadioButtonWithDescriptionLayout
+        android:id="@+id/autofill_third_party_radio_group"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <org.chromium.components.browser_ui.widget.RadioButtonWithDescription
+            android:id="@+id/autofill_third_party_filling_default"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            app:descriptionText="@string/autofill_third_party_filling_default_description"
+            app:primaryText="@string/autofill_third_party_filling_default"/>
+        <org.chromium.components.browser_ui.widget.RadioButtonWithDescription
+            android:id="@+id/autofill_third_party_filling_opt_in"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:descriptionText="@string/autofill_third_party_filling_opt_in_description"
+            app:primaryText="@string/autofill_third_party_filling_opt_in"/>
+    </org.chromium.components.browser_ui.widget.RadioButtonWithDescriptionLayout>
+</FrameLayout>

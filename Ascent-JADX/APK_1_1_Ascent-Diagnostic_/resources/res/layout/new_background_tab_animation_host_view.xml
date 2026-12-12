@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.compositor.layouts.phone.NewBackgroundTabAnimationHostView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+    <include layout="@layout/new_background_tab_animation_tab_switcher_icon"/>
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/new_tab_background_animation_link_icon"
+        android:background="@drawable/new_tab_animation_rounded_rect"
+        android:padding="@dimen/new_bg_tab_animation_padding"
+        android:visibility="invisible"
+        android:layout_width="@dimen/new_bg_tab_animation_size"
+        android:layout_height="@dimen/new_bg_tab_animation_size"
+        android:src="@drawable/ic_link"
+        android:importantForAccessibility="no"
+        android:elevation="@dimen/new_bg_tab_animation_link_elevation"/>
+</org.chromium.chrome.browser.compositor.layouts.phone.NewBackgroundTabAnimationHostView>

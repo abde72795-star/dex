@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/price_insights_container"
+    android:background="@drawable/price_insights_sheet_background"
+    android:paddingBottom="@dimen/price_insights_bottom_padding"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/price_insights_general_padding"
+    android:paddingEnd="@dimen/price_insights_general_padding">
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:orientation="vertical"
+            android:clickable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <include layout="@layout/price_tracking_layout"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/price_insights_divider_height"/>
+            <include layout="@layout/price_history_layout"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/price_insights_divider_height"/>
+            <TextView
+                android:textAppearance="@style/TextAppearance.TextMedium.Primary"
+                android:id="@+id/open_jackpot_url_button"
+                android:background="@drawable/price_insights_sheet_bottom_corner_background"
+                android:focusable="true"
+                android:visibility="gone"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:foreground="?attr/selectableItemBackground"
+                android:text="@string/price_insights_open_url_title"
+                android:contentDescription="@string/price_insights_open_url_button_content_description"
+                android:paddingStart="@dimen/open_jackpot_url_button_text_horizontal_padding"
+                android:paddingEnd="@dimen/price_insights_general_padding"
+                android:paddingVertical="@dimen/open_jackpot_url_button_text_vertical_padding"
+                app:drawableEndCompat="@drawable/ic_open_in_new_20dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

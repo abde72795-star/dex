@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/material_ic_create_new_folder_24dp"
+        android:id="@+id/create_new_folder_menu_id"
+        android:title="@string/create_new_folder"
+        app:iconTint="@color/default_icon_color_secondary_tint_list"
+        app:showAsAction="always"/>
+</menu>

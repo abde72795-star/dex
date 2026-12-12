@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.tasks.tab_management.TabGridDialogToolbarView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tab_group_toolbar"
+    android:background="@drawable/tab_grid_dialog_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/main_content"
+        android:paddingLeft="@dimen/tab_grid_dialog_app_bar_padding"
+        android:paddingRight="@dimen/tab_grid_dialog_app_bar_padding"
+        android:layout_width="match_parent"
+        android:layout_height="56dp">
+        <include layout="@layout/toolbar_back_button"/>
+        <FrameLayout
+            android:id="@+id/tab_group_color_icon_container"
+            android:layout_width="40dp"
+            android:layout_height="@dimen/min_touch_target_size">
+            <ImageView
+                android:layout_gravity="center"
+                android:id="@+id/tab_group_color_icon"
+                android:background="@drawable/tab_group_dialog_color_icon"
+                android:layout_width="@dimen/tab_group_color_icon_item_size"
+                android:layout_height="@dimen/tab_group_color_icon_item_size"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"/>
+        </FrameLayout>
+        <EditText
+            android:theme="@style/TabGridDialogTitleTheme"
+            android:textAppearance="@style/TextAppearance.Headline.Primary"
+            android:ellipsize="end"
+            android:gravity="start|center_vertical"
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/bottom_sheet_peek_height"
+            android:hint="@string/title"
+            android:cursorVisible="false"
+            android:singleLine="true"
+            android:selectAllOnFocus="true"
+            android:layout_weight="1"
+            android:inputType="textNoSuggestions"
+            android:imeOptions="actionDone"
+            android:layout_marginStart="@dimen/tab_group_toolbar_title_margin_start"/>
+        <include layout="@layout/toolbar_new_tab_and_menu_button"/>
+    </LinearLayout>
+</org.chromium.chrome.browser.tasks.tab_management.TabGridDialogToolbarView>

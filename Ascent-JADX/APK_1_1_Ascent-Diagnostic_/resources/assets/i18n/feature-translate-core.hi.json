@@ -1,0 +1,6 @@
+{
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, or an answer comes back broken, Google is asked.": "Microsoft Translator: रोज़मर्रा की बोलचाल में स्वाभाविक। टेक्स्ट Microsoft को जाता है; विफल होने पर, या कोई अनुवाद गड़बड़ लौटने पर, Google से अनुवाद होता है।",
+ "Caiyun: Chinese comics, best into Vietnamese and Thai, not into English; everything else goes to Google. The text goes to ColorfulClouds in China; if it fails, or an answer comes back broken, Google is asked.": "Caiyun: चीनी कॉमिक्स के लिए, वियतनामी और थाई में सबसे अच्छा, अंग्रेज़ी में नहीं; बाक़ी सब Google को जाता है। टेक्स्ट चीन में ColorfulClouds को जाता है; विफल होने पर, या कोई अनुवाद गड़बड़ लौटने पर, Google से अनुवाद होता है।",
+ "Yandex: good for Russian and Turkish. Japanese and Korean go to Google, which reads them much better. The text goes to Yandex; if it fails, or an answer comes back broken, Google is asked.": "Yandex: रूसी और तुर्की के लिए अच्छा। जापानी और कोरियाई Google को जाती हैं, जो इन्हें कहीं बेहतर समझता है। टेक्स्ट Yandex को जाता है; विफल होने पर, या कोई अनुवाद गड़बड़ लौटने पर, Google से अनुवाद होता है।",
+ "Google translates %2$s better than %1$s does, so Google will.": "Google %2$s से %1$s के मुक़ाबले बेहतर अनुवाद करता है, इसलिए Google अनुवाद करेगा।"
+}

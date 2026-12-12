@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="start|center_vertical"
+    android:id="@+id/custom_tabs_minimize_button"
+    android:layout_width="@dimen/toolbar_button_width"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/custom_tab_minimize"
+    android:layout_marginStart="@dimen/toolbar_button_width"
+    android:paddingHorizontal="@dimen/custom_tabs_toolbar_button_horizontal_padding"
+    style="@style/ToolbarHoverableButton"/>

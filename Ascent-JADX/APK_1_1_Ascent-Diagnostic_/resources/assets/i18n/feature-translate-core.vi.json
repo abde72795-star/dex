@@ -1,0 +1,6 @@
+{
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, or an answer comes back broken, Google is asked.": "Microsoft Translator: tự nhiên với lời nói hằng ngày. Văn bản được gửi đến Microsoft; nếu thất bại, hoặc có bản dịch bị lỗi, Google sẽ được dùng.",
+ "Caiyun: Chinese comics, best into Vietnamese and Thai, not into English; everything else goes to Google. The text goes to ColorfulClouds in China; if it fails, or an answer comes back broken, Google is asked.": "Caiyun: dành cho truyện tranh Trung Quốc, tốt nhất khi dịch sang tiếng Việt và tiếng Thái, không dịch sang tiếng Anh; mọi thứ khác do Google dịch. Văn bản được gửi đến ColorfulClouds ở Trung Quốc; nếu thất bại, hoặc có bản dịch bị lỗi, Google sẽ được dùng.",
+ "Yandex: good for Russian and Turkish. Japanese and Korean go to Google, which reads them much better. The text goes to Yandex; if it fails, or an answer comes back broken, Google is asked.": "Yandex: tốt cho tiếng Nga và tiếng Thổ Nhĩ Kỳ. Tiếng Nhật và tiếng Hàn do Google dịch, vì Google hiểu chúng tốt hơn nhiều. Văn bản được gửi đến Yandex; nếu thất bại, hoặc có bản dịch bị lỗi, Google sẽ được dùng.",
+ "Google translates %2$s better than %1$s does, so Google will.": "Google dịch từ %2$s tốt hơn %1$s, nên Google sẽ dịch."
+}

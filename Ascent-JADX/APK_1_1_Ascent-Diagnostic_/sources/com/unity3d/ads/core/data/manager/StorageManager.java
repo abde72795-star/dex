@@ -1,0 +1,25 @@
+package com.unity3d.ads.core.data.manager;
+
+import android.content.Context;
+import com.unity3d.ads.core.domain.HandleInvocationsFromAdViewer;
+import com.unity3d.services.core.device.Storage;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(m27348d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0014\u0010\u0006\u001a\u00020\u00072\n\u0010\b\u001a\u00060\tj\u0002`\nH&J\u0018\u0010\u000b\u001a\u00060\fj\u0002`\r2\n\u0010\b\u001a\u00060\tj\u0002`\nH&J\u0014\u0010\u000e\u001a\u00020\u00032\n\u0010\b\u001a\u00060\tj\u0002`\nH&J\u001c\u0010\u000f\u001a\u00020\u00072\n\u0010\b\u001a\u00060\tj\u0002`\n2\u0006\u0010\u0010\u001a\u00020\u0011H&J\u0014\u0010\u0012\u001a\u00020\u00072\n\u0010\b\u001a\u00060\tj\u0002`\nH&J\b\u0010\u0013\u001a\u00020\u0007H&¨\u0006\u0014"}, m27349d2 = {"Lcom/unity3d/ads/core/data/manager/StorageManager;", "", "init", "", "context", "Landroid/content/Context;", "initStorage", "", HandleInvocationsFromAdViewer.KEY_AD_TYPE, "Lcom/unity3d/services/core/device/StorageManager$StorageType;", "Lcom/unity3d/ads/core/data/manager/LegacyStorageType;", "getStorage", "Lcom/unity3d/services/core/device/Storage;", "Lcom/unity3d/ads/core/data/manager/LegacyStorage;", "hasStorage", "addStorageLocation", "fileName", "", "removeStorage", "hasInitialized", "unity-ads_defaultRelease"}, m27350k = 1, m27351mv = {2, 1, 0}, m27353xi = 48)
+public interface StorageManager {
+    void addStorageLocation(com.unity3d.services.core.device.StorageManager.StorageType type, String fileName);
+
+    Storage getStorage(com.unity3d.services.core.device.StorageManager.StorageType type);
+
+    void hasInitialized();
+
+    boolean hasStorage(com.unity3d.services.core.device.StorageManager.StorageType type);
+
+    boolean init(Context context);
+
+    void initStorage(com.unity3d.services.core.device.StorageManager.StorageType type);
+
+    void removeStorage(com.unity3d.services.core.device.StorageManager.StorageType type);
+}

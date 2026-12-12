@@ -1,0 +1,10 @@
+{
+ "Google, with each balloon read beside the ones around it. The text, and the words found in pictures, go to Google; nothing else about the page is sent.": "Google، مع ترجمة كل فقاعة مع ما حولها. يُرسَل النص والكلمات الموجودة في الصور إلى Google، ولا يُرسَل أي شيء آخر من الصفحة.",
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, Google is asked.": "Microsoft Translator: طبيعي مع الكلام اليومي. يُرسَل النص إلى Microsoft، وإذا تعذّر ذلك تُستخدم Google.",
+ "Yandex: good for Russian and Turkish, weaker for Korean and Chinese. The text goes to Yandex; if it fails, Google is asked.": "Yandex: جيد للروسية والتركية وأضعف للكورية والصينية. يُرسَل النص إلى Yandex، وإذا تعذّر ذلك تُستخدم Google.",
+ "Papago, by Naver: the best with Korean, good with Japanese. The text goes to Naver in Korea; if it fails, Google is asked.": "Papago من Naver: الأفضل للكورية وجيد لليابانية. يُرسَل النص إلى Naver في كوريا، وإذا تعذّر ذلك تُستخدم Google.",
+ "DeepL: the most natural dialogue, a few balloons at a time. The text goes to DeepL in Germany; if it fails, Google is asked.": "DeepL: أكثر الحوارات طبيعية، بضع فقاعات في كل مرة. يُرسَل النص إلى DeepL في ألمانيا، وإذا تعذّر ذلك تُستخدم Google.",
+ "Caiyun: good with Chinese and Japanese, weaker with Korean. The text goes to ColorfulClouds in China; if it fails, Google is asked.": "Caiyun: جيد للصينية واليابانية وأضعف للكورية. يُرسَل النص إلى ColorfulClouds في الصين، وإذا تعذّر ذلك تُستخدم Google.",
+ "%1$s does not translate into %2$s, so Google will.": "%1$s لا يترجم إلى %2$s، لذا ستترجم Google.",
+ "%1$s does not translate from %2$s, so Google will.": "%1$s لا يترجم من %2$s، لذا ستترجم Google."
+}

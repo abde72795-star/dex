@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "ปิด \"บล็อกบางส่วน\" แล้ว ไม่ได้ซ่อนสิ่งใด",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "บล็อกโฆษณาและตัวติดตามจากเว็บไซต์อื่น และให้แต่ละเว็บไซต์โหลดไฟล์ของตัวเองได้ ช่วยแก้ปัญหาเว็บไซต์ส่วนใหญ่ที่แสดงผลผิดพลาด",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "ไม่มีการบล็อกหรือซ่อนสิ่งใด ยกเว้นในเว็บไซต์ที่มีการตั้งค่าของตัวเอง",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "บล็อกโฆษณาและตัวติดตามทุกรายการที่อยู่ในรายการตัวกรอง รวมถึงที่เว็บไซต์ให้บริการเอง"
+}

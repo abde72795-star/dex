@@ -1,0 +1,79 @@
+.class public final Lae60;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public final a:Landroid/os/Messenger;
+
+.field public final b:Lcom/google/android/gms/cloudmessaging/zzd;
+
+
+# direct methods
+.method public constructor <init>(Landroid/os/IBinder;)V
+    .registers 5
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-interface {p1}, Landroid/os/IBinder;->getInterfaceDescriptor()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "android.os.IMessenger"
+
+    invoke-static {v0, v1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_1a
+
+    new-instance v0, Landroid/os/Messenger;
+
+    invoke-direct {v0, p1}, Landroid/os/Messenger;-><init>(Landroid/os/IBinder;)V
+
+    iput-object v0, p0, Lae60;->a:Landroid/os/Messenger;
+
+    iput-object v2, p0, Lae60;->b:Lcom/google/android/gms/cloudmessaging/zzd;
+
+    return-void
+
+    :cond_1a
+    const-string v1, "com.google.android.gms.iid.IMessengerCompat"
+
+    invoke-static {v0, v1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2c
+
+    new-instance v0, Lcom/google/android/gms/cloudmessaging/zzd;
+
+    invoke-direct {v0, p1}, Lcom/google/android/gms/cloudmessaging/zzd;-><init>(Landroid/os/IBinder;)V
+
+    iput-object v0, p0, Lae60;->b:Lcom/google/android/gms/cloudmessaging/zzd;
+
+    iput-object v2, p0, Lae60;->a:Landroid/os/Messenger;
+
+    return-void
+
+    :cond_2c
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "MessengerIpcClient"
+
+    const-string v0, "Invalid interface descriptor: "
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {}, Ln130;->f()V
+
+    throw v2
+.end method

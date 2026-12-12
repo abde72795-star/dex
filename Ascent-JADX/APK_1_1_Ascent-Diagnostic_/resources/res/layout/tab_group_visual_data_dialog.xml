@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clickable="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/visual_data_dialog_layout"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.DialogTitle
+            android:textAppearance="@style/TextAppearance.Headline.Primary"
+            android:id="@+id/visual_data_dialog_title"
+            android:paddingLeft="@dimen/tab_group_visual_data_dialog_margin_padding"
+            android:paddingRight="@dimen/tab_group_visual_data_dialog_margin_padding"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:accessibilityHeading="true"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:id="@+id/visual_data_dialog_description"
+            android:paddingLeft="@dimen/tab_group_visual_data_dialog_margin_padding"
+            android:paddingRight="@dimen/tab_group_visual_data_dialog_margin_padding"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
+        <include layout="@layout/tab_group_visual_data_text_input_layout"/>
+    </LinearLayout>
+</ScrollView>

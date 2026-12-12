@@ -1,0 +1,121 @@
+.class public final Lyads/kb4;
+.super Lyads/pe2;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# static fields
+.field public static final a:Lyads/kb4;
+
+.field public static final b:Ljava/util/List;
+
+.field public static final c:Lyads/l22;
+
+.field public static final d:Z
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 3
+
+    new-instance v0, Lyads/kb4;
+
+    invoke-direct {v0}, Lyads/kb4;-><init>()V
+
+    sput-object v0, Lyads/kb4;->a:Lyads/kb4;
+
+    new-instance v0, Lyads/re2;
+
+    sget-object v1, Lyads/l22;->d:Lyads/l22;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2}, Lyads/re2;-><init>(Lyads/l22;I)V
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    sput-object v0, Lyads/kb4;->b:Ljava/util/List;
+
+    sget-object v0, Lyads/l22;->h:Lyads/l22;
+
+    sput-object v0, Lyads/kb4;->c:Lyads/l22;
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lyads/kb4;->d:Z
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Lyads/pe2;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lyads/m22;Lyads/i22;Ljava/util/List;)Ljava/lang/Object;
+    .registers 6
+
+    invoke-static {p3}, Lkotlin/collections/CollectionsKt;->first(Ljava/util/List;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    check-cast p0, Ljava/lang/Long;
+
+    invoke-virtual {p0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide p0
+
+    new-instance p2, Lyads/zg0;
+
+    const-wide/16 v0, 0x3e8
+
+    mul-long/2addr p0, v0
+
+    invoke-static {}, Ljava/util/TimeZone;->getDefault()Ljava/util/TimeZone;
+
+    move-result-object p3
+
+    invoke-direct {p2, p0, p1, p3}, Lyads/zg0;-><init>(JLjava/util/TimeZone;)V
+
+    return-object p2
+.end method
+
+.method public final a()Ljava/util/List;
+    .registers 1
+
+    sget-object p0, Lyads/kb4;->b:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public final b()Ljava/lang/String;
+    .registers 1
+
+    const-string p0, "parseUnixTimeAsLocal"
+
+    return-object p0
+.end method
+
+.method public final c()Lyads/l22;
+    .registers 1
+
+    sget-object p0, Lyads/kb4;->c:Lyads/l22;
+
+    return-object p0
+.end method
+
+.method public final d()Z
+    .registers 1
+
+    sget-boolean p0, Lyads/kb4;->d:Z
+
+    return p0
+.end method

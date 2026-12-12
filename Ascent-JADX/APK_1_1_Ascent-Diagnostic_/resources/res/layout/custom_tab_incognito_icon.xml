@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="start"
+    android:id="@+id/incognito_cct_logo_image_view"
+    android:layout_width="@dimen/custom_tabs_incognito_icon_width"
+    android:layout_height="match_parent"
+    android:scaleType="center"
+    android:contentDescription="@string/accessibility_incognito_badge"
+    android:paddingEnd="8dp"
+    app:srcCompat="@drawable/ic_incognito_fill_18dp"
+    app:tint="@color/default_icon_color_light"
+    style="@style/LocationBarButton"/>

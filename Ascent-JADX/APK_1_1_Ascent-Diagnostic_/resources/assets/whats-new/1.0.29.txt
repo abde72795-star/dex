@@ -1,0 +1,72 @@
+<en-US>
+• Translated pictures: a thin outline keeps every word readable on any background, and you can choose the colour of the translated text.
+• Opens faster, most of all on phones with less memory.
+• Pages saved for offline reading keep every picture and section, and the translation.
+• Reader: chapters load faster, and more extensions work.
+• Saved videos no longer show image addresses as captions.
+• Crash and freeze fixes.
+</en-US>
+<ar>
+• الصور المترجمة: حدّ رفيع حول كل كلمة يبقيها واضحة على أي خلفية، ويمكنك اختيار لون النص المترجم.
+• يفتح أسرع، وخاصة على الهواتف ذات الذاكرة الأقل.
+• الصفحات المحفوظة للقراءة دون اتصال تحتفظ بكل صورة وكل قسم، وبالترجمة.
+• القارئ: تُحمَّل الفصول أسرع، وتعمل إضافات أكثر.
+• لم تعد الفيديوهات المحفوظة تعرض عناوين صور بدل الترجمة النصية.
+• إصلاحات للأعطال والتجمّد.
+</ar>
+<hi-IN>
+• अनुवादित तस्वीरें: हर शब्द के चारों ओर पतली रेखा उसे किसी भी पृष्ठभूमि पर पढ़ने लायक रखती है, और आप अनुवाद का रंग चुन सकते हैं।
+• तेज़ी से खुलता है, खासकर कम मेमोरी वाले फ़ोन पर।
+• ऑफ़लाइन पढ़ने के लिए सेव किए गए पेज हर तस्वीर, हर हिस्सा और अनुवाद रखते हैं।
+• रीडर: चैप्टर तेज़ी से लोड होते हैं, और ज़्यादा एक्सटेंशन काम करते हैं।
+• सेव किए गए वीडियो अब कैप्शन की जगह तस्वीरों के पते नहीं दिखाते।
+• क्रैश और अटकने के सुधार।
+</hi-IN>
+<id>
+• Gambar terjemahan: garis tepi tipis membuat setiap kata tetap terbaca di latar apa pun, dan Anda bisa memilih warna teks terjemahan.
+• Terbuka lebih cepat, terutama di ponsel dengan memori kecil.
+• Halaman yang disimpan untuk dibaca offline menyimpan setiap gambar, bagian, dan terjemahannya.
+• Pembaca: bab dimuat lebih cepat, dan lebih banyak ekstensi berfungsi.
+• Video yang disimpan tidak lagi menampilkan alamat gambar sebagai teks.
+• Perbaikan crash dan macet.
+</id>
+<pt-BR>
+• Imagens traduzidas: um contorno fino deixa cada palavra legível em qualquer fundo, e você pode escolher a cor do texto traduzido.
+• Abre mais rápido, principalmente em celulares com menos memória.
+• Páginas salvas para ler offline guardam cada imagem, cada seção e a tradução.
+• Leitor: capítulos carregam mais rápido e mais extensões funcionam.
+• Vídeos salvos não mostram mais endereços de imagens como legendas.
+• Correções de falhas e travamentos.
+</pt-BR>
+<th>
+• รูปที่แปลแล้ว: เส้นขอบบาง ๆ รอบทุกคำช่วยให้อ่านง่ายบนพื้นหลังใดก็ได้ และเลือกสีของข้อความแปลได้
+• เปิดเร็วขึ้น โดยเฉพาะบนมือถือที่มีหน่วยความจำน้อย
+• หน้าที่บันทึกไว้อ่านแบบออฟไลน์เก็บครบทุกรูป ทุกส่วน และคำแปล
+• โปรแกรมอ่าน: โหลดตอนได้เร็วขึ้น และส่วนขยายใช้งานได้มากขึ้น
+• วิดีโอที่บันทึกไว้ไม่แสดงที่อยู่รูปภาพแทนคำบรรยายอีกต่อไป
+• แก้ไขปัญหาแอปปิดเองและค้าง
+</th>
+<tr-TR>
+• Çevrilmiş resimler: ince bir kenarlık her kelimeyi her arka planda okunur tutuyor ve çeviri yazısının rengini seçebilirsiniz.
+• Daha hızlı açılıyor, özellikle belleği az telefonlarda.
+• Çevrimdışı okumak için kaydedilen sayfalar her resmi, bölümü ve çeviriyi saklıyor.
+• Okuyucu: bölümler daha hızlı yükleniyor, daha çok eklenti çalışıyor.
+• Kaydedilen videolar artık altyazı yerine resim adresi göstermiyor.
+• Çökme ve donma düzeltmeleri.
+</tr-TR>
+<vi>
+• Hình ảnh đã dịch: viền mỏng quanh mỗi chữ giúp dễ đọc trên mọi nền, và bạn có thể chọn màu chữ bản dịch.
+• Mở nhanh hơn, nhất là trên điện thoại ít bộ nhớ.
+• Trang lưu để đọc ngoại tuyến giữ trọn mọi hình ảnh, mọi phần nội dung và bản dịch.
+• Trình đọc: tải chương nhanh hơn, nhiều tiện ích hoạt động hơn.
+• Video đã lưu không còn hiện địa chỉ hình ảnh thay cho phụ đề.
+• Sửa lỗi văng ứng dụng và treo.
+</vi>
+<zh-CN>
+• 翻译后的图片：每个字都带细描边，在任何背景上都清晰可读，还可以选择译文颜色。
+• 启动更快，内存较小的手机上尤其明显。
+• 保存供离线阅读的页面会保留每张图片、每个部分以及译文。
+• 阅读器：章节加载更快，可用的扩展更多。
+• 保存的视频不再把图片地址显示为字幕。
+• 修复崩溃和卡死问题。
+</zh-CN>

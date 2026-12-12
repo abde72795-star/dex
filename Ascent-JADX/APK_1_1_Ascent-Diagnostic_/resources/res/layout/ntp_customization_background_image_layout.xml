@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.ntp_customization.theme.NtpBackgroundImageLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ntp_customization_background_image_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/image_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"/>
+    <View
+        android:layout_gravity="top"
+        android:id="@+id/gradient_view"
+        android:background="@drawable/ntp_customized_background_image_gradient_overlay"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/ntp_customization_gradient_toolbar_height"/>
+</org.chromium.chrome.browser.ntp_customization.theme.NtpBackgroundImageLayout>

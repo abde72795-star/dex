@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.p044ui.widget.TextViewWithClickableSpans xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+    android:gravity="center"
+    android:id="@+id/bnpl_terms_label"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ttf_for_payments_terms_label_margin_top"
+    android:layout_marginBottom="@dimen/bnpl_terms_margin_bottom"
+    android:layout_marginHorizontal="@dimen/ttf_for_payments_terms_label_margin_horizontal"
+    android:screenReaderFocusable="true"/>

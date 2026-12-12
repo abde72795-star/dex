@@ -1,0 +1,5 @@
+{
+ "Could not download the %1$s text recogniser; it will be tried again later": "%1$s टेक्स्ट पहचानकर्ता डाउनलोड नहीं हो सका; बाद में फिर से कोशिश की जाएगी",
+ "Could not download the text recogniser; it will be tried again later": "टेक्स्ट पहचानकर्ता डाउनलोड नहीं हो सका; बाद में फिर से कोशिश की जाएगी",
+ "Text recognition for this language is not available on this phone": "इस भाषा के लिए टेक्स्ट पहचान इस फ़ोन पर उपलब्ध नहीं है"
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/_toolbar_position_top_to_bottom__0_res_0x7f0900c2">
+    <target
+        android:name="address_bar"
+        android:animation="@drawable/_toolbar_position_top_to_bottom__1_res_0x7f0900c3"/>
+    <target
+        android:name="highlight_group"
+        android:animation="@drawable/_toolbar_position_top_to_bottom__2_res_0x7f0900c4"/>
+</animated-vector>

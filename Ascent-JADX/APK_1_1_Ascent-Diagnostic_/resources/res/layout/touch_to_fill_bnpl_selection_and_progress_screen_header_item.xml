@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/bnpl_header_margin_bottom"
+    android:layout_marginHorizontal="@dimen/ttf_for_sheet_item_margin_horizontal">
+    <ImageButton
+        android:id="@+id/bnpl_header_back_button"
+        android:background="?attr/actionBarItemBackground"
+        android:layout_width="wrap_content"
+        android:layout_height="?attr/actionBarSize"
+        android:src="@drawable/ic_arrow_back_24dp"
+        android:layout_centerVertical="true"
+        android:contentDescription="@string/autofill_bottom_sheet_back_button_description"
+        android:paddingEnd="@dimen/bnpl_back_button_padding_end"
+        android:layout_alignParentStart="true"
+        app:tint="?attr/colorOnSurface"/>
+    <TextView
+        android:ellipsize="end"
+        android:id="@+id/bnpl_header_title"
+        android:focusable="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/autofill_bnpl_pay_later_options_text"
+        android:singleLine="true"
+        android:layout_centerVertical="true"
+        android:layout_toEndOf="@+id/bnpl_header_back_button"
+        style="@style/TextAppearance.Headline.Primary"/>
+</RelativeLayout>

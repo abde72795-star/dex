@@ -1,0 +1,23 @@
+.class public final Lyads/g12;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public final a:Lyads/rt0;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    new-instance v0, Lyads/rt0;
+
+    invoke-direct {v0}, Lyads/rt0;-><init>()V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object v0, p0, Lyads/g12;->a:Lyads/rt0;
+
+    return-void
+.end method

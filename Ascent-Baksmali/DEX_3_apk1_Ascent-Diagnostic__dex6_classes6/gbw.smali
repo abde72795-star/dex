@@ -1,0 +1,22 @@
+.class public final synthetic Lgbw;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public synthetic c:Lyads/rn0;
+
+
+# virtual methods
+.method public final run()V
+    .registers 1
+
+    iget-object p0, p0, Lgbw;->c:Lyads/rn0;
+
+    invoke-virtual {p0}, Lyads/rn0;->b()V
+
+    return-void
+.end method

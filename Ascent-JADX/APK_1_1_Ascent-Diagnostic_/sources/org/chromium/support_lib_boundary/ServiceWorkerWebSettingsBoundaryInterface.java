@@ -1,0 +1,25 @@
+package org.chromium.support_lib_boundary;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes.dex */
+public interface ServiceWorkerWebSettingsBoundaryInterface {
+    boolean getAllowContentAccess();
+
+    boolean getAllowFileAccess();
+
+    boolean getBlockNetworkLoads();
+
+    int getCacheMode();
+
+    boolean getIncludeCookiesOnIntercept();
+
+    void setAllowContentAccess(boolean z);
+
+    void setAllowFileAccess(boolean z);
+
+    void setBlockNetworkLoads(boolean z);
+
+    void setCacheMode(int i);
+
+    void setIncludeCookiesOnIntercept(boolean z);
+}

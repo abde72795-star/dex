@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.ui.autofill.AtMemoryBottomSheetTextWithClickableLinkView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="0dp"
+    android:paddingVertical="@dimen/at_memory_suggestion_item_padding_vertical">
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+        android:id="@+id/text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</org.chromium.chrome.browser.ui.autofill.AtMemoryBottomSheetTextWithClickableLinkView>

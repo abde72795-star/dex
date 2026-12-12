@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+    android:gravity="center_vertical"
+    android:id="@+id/account_picker_add_account_text"
+    android:background="?attr/selectableItemBackground"
+    android:paddingTop="10dp"
+    android:paddingBottom="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/signin_add_account_to_device"
+    android:drawablePadding="20dp"
+    android:textDirection="locale"
+    android:paddingStart="28dp"
+    android:paddingEnd="10dp"
+    app:drawableStartCompat="@drawable/ic_person_add_40dp"/>

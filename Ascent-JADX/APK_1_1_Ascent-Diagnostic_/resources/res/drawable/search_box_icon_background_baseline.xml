@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/white_alpha_20">
+    <item
+        android:gravity="center"
+        android:id="@android:id/content"
+        android:height="@dimen/search_box_icon_background_height"
+        android:width="@dimen/search_box_icon_background_width"
+        android:drawable="@drawable/search_box_icon_background_selector_baseline"/>
+</ripple>

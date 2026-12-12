@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/bnpl_tos_header_item_layout_margin_bottom"
+    android:layout_marginHorizontal="@dimen/bnpl_tos_header_item_layout_margin_horizontal">
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/bnpl_tos_branding_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/bnpl_tos_header_item_icon_height"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:layout_marginVertical="@dimen/bnpl_tos_header_item_icon_margin_vertical"/>
+    <androidx.appcompat.widget.DialogTitle
+        android:textAppearance="@style/TextAppearance.AlertDialogTitleStyle"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/bnpl_tos_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"/>
+</LinearLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.bookmarks.bar.BookmarkBarButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/bookmark_bar_ripple"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/bookmark_bar_button_padding_horizontal"
+    android:paddingVertical="@dimen/bookmark_bar_button_padding_vertical">
+    <ImageView
+        android:id="@+id/bookmark_bar_button_icon"
+        android:layout_width="@dimen/bookmark_bar_button_icon_size"
+        android:layout_height="@dimen/bookmark_bar_button_icon_size"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        android:layout_marginEnd="@dimen/bookmark_bar_button_icon_margin_end"/>
+    <TextView
+        android:ellipsize="end"
+        android:id="@+id/bookmark_bar_button_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        style="@style/TextAppearance.TextSmall.Primary.Baseline"/>
+</org.chromium.chrome.browser.bookmarks.bar.BookmarkBarButton>

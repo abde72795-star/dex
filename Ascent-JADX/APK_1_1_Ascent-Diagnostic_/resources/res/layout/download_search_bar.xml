@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/download_search_bar"
+    android:background="@drawable/search_row_modern_bg"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:layout_marginBottom="2dp"
+    android:paddingStart="16dp"
+    android:layout_marginStart="@dimen/search_box_embedder_margin_horizontal">
+    <include
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        layout="@layout/search_toolbar"/>
+</LinearLayout>

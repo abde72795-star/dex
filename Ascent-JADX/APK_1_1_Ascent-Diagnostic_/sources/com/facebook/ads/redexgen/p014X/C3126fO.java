@@ -1,0 +1,61 @@
+package com.facebook.ads.redexgen.p014X;
+
+import java.io.Serializable;
+import java.util.Arrays;
+import org.json.JSONObject;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes.dex
+ */
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.fO */
+/* JADX INFO: loaded from: assets.dex */
+public final class C3126fO implements Serializable {
+    public static byte[] A03 = null;
+    public static final long serialVersionUID = 6010729991575063286L;
+    public final int A00;
+    public final int A01;
+    public final String A02;
+
+    static {
+        A02();
+    }
+
+    public static String A01(int i, int i2, int i3) {
+        byte[] bArrCopyOfRange = Arrays.copyOfRange(A03, i, i + i2);
+        for (int i4 = 0; i4 < bArrCopyOfRange.length; i4++) {
+            bArrCopyOfRange[i4] = (byte) ((bArrCopyOfRange[i4] - i3) - 88);
+        }
+        return new String(bArrCopyOfRange);
+    }
+
+    public static void A02() {
+        A03 = new byte[]{-15, -18, -14, -16, -15, -3, 69, 66, 60, -43, -57, -62, -46, -58};
+    }
+
+    public C3126fO(String str, int i, int i2) {
+        this.A02 = str;
+        this.A01 = i;
+        this.A00 = i2;
+    }
+
+    public static C3126fO A00(JSONObject jSONObject) {
+        String strOptString;
+        if (jSONObject == null || (strOptString = jSONObject.optString(A01(6, 3, 120))) == null) {
+            return null;
+        }
+        return new C3126fO(strOptString, jSONObject.optInt(A01(9, 5, 6), 0), jSONObject.optInt(A01(0, 6, 49), 0));
+    }
+
+    public final int A03() {
+        return this.A00;
+    }
+
+    public final int A04() {
+        return this.A01;
+    }
+
+    public final String A05() {
+        return this.A02;
+    }
+}

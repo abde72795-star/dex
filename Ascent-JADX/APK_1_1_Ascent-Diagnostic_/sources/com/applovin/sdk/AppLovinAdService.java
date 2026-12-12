@@ -1,0 +1,16 @@
+package com.applovin.sdk;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes.dex */
+public interface AppLovinAdService {
+    void collectBidToken(AppLovinBidTokenCollectionListener appLovinBidTokenCollectionListener);
+
+    @Deprecated
+    String getBidToken();
+
+    void loadNextAd(AppLovinAdSize appLovinAdSize, AppLovinAdLoadListener appLovinAdLoadListener);
+
+    void loadNextAdForAdToken(String str, AppLovinAdLoadListener appLovinAdLoadListener);
+
+    void loadNextAdForZoneId(String str, AppLovinAdLoadListener appLovinAdLoadListener);
+}

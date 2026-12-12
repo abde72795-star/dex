@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:id="@+id/tab_group_list_new_group_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:background="@drawable/tab_group_start_icon_bg"
+        android:layout_width="@dimen/tab_group_cluster_size"
+        android:layout_height="@dimen/tab_group_list_new_group_icon_button_height"
+        android:layout_marginStart="@dimen/tab_group_list_first_element_horizontal_margin">
+        <ImageView
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/tab_group_list_new_group_icon_height"
+            android:src="@drawable/plus"
+            android:contentDescription="@null"
+            app:tint="?attr/colorOnSurface"/>
+    </FrameLayout>
+    <Space
+        android:layout_width="@dimen/tab_group_list_first_element_horizontal_margin"
+        android:layout_height="match_parent"/>
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:id="@+id/tab_group_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/tab_group_list_new_group_row_height"
+            android:text="@string/create_new_group_row_title"
+            android:maxLines="1"/>
+    </LinearLayout>
+</LinearLayout>

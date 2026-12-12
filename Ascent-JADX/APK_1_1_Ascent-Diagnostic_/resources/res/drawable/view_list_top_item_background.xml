@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tint="?attr/colorSurfaceContainerLow"
+    android:shape="rectangle">
+    <corners
+        android:topLeftRadius="@dimen/view_list_item_large_radius"
+        android:topRightRadius="@dimen/view_list_item_large_radius"
+        android:bottomLeftRadius="@dimen/view_list_item_small_radius"
+        android:bottomRightRadius="@dimen/view_list_item_small_radius"/>
+</shape>

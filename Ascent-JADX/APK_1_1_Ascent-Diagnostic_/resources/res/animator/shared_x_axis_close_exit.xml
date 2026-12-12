@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:ordering="together">
+    <objectAnimator
+        android:interpolator="@interpolator/m3_sys_motion_easing_standard_accelerate"
+        android:duration="@integer/shared_x_axis_exit_duration"
+        android:valueFrom="1"
+        android:valueTo="0"
+        android:valueType="floatType"
+        android:propertyName="alpha"/>
+    <objectAnimator
+        android:interpolator="@interpolator/m3_sys_motion_easing_emphasized"
+        android:duration="@integer/shared_x_axis_transition_duration"
+        android:valueFrom="0"
+        android:valueTo="30dp"
+        android:valueType="floatType"
+        android:propertyName="translationX"/>
+</set>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:drawable="@drawable/ntp_theme_promo_logo_background"
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp"/>
+    <item
+        android:drawable="@drawable/ntp_theme_promo_logo_background_highlight"
+        android:left="12dp"
+        android:top="12dp"
+        android:right="12dp"
+        android:bottom="12dp"/>
+    <item
+        android:gravity="center"
+        android:height="48dp"
+        android:width="48dp"
+        android:drawable="@drawable/ntp_theme_promo_logo_icon"
+        android:left="16dp"
+        android:top="16dp"
+        android:right="16dp"
+        android:bottom="16dp"/>
+</layer-list>

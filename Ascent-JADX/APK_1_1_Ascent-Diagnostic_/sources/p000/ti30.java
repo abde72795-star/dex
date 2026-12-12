@@ -1,0 +1,46 @@
+package p000;
+
+import com.unity3d.ads.metadata.MediationMetaData;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class ti30 implements whh {
+
+    /* JADX INFO: renamed from: a */
+    public static final ti30 f86260a = new ti30();
+
+    static {
+        nh9 nh9VarM31417a = oh9.m31417a("pipelineNamespace");
+        q6x q6xVar = new q6x();
+        q6xVar.f74320E0 = (byte) 1;
+        nh9 nh9VarM46016f = yhv.m46016f(nh9VarM31417a, q6xVar, MediationMetaData.KEY_NAME);
+        q6x q6xVar2 = new q6x();
+        q6xVar2.f74320E0 = (byte) 2;
+        nh9 nh9VarM46016f2 = yhv.m46016f(nh9VarM46016f, q6xVar2, "clientLibraryName");
+        q6x q6xVar3 = new q6x();
+        q6xVar3.f74320E0 = (byte) 3;
+        nh9 nh9VarM46016f3 = yhv.m46016f(nh9VarM46016f2, q6xVar3, "clientLibraryVersion");
+        q6x q6xVar4 = new q6x();
+        q6xVar4.f74320E0 = (byte) 4;
+        nh9 nh9VarM46016f4 = yhv.m46016f(nh9VarM46016f3, q6xVar4, "minClientLibraryVersion");
+        q6x q6xVar5 = new q6x();
+        q6xVar5.f74320E0 = (byte) 5;
+        nh9 nh9VarM46016f5 = yhv.m46016f(nh9VarM46016f4, q6xVar5, "maxClientLibraryVersion");
+        q6x q6xVar6 = new q6x();
+        q6xVar6.f74320E0 = (byte) 6;
+        nh9 nh9VarM46016f6 = yhv.m46016f(nh9VarM46016f5, q6xVar6, "sourceProduct");
+        q6x q6xVar7 = new q6x();
+        q6xVar7.f74320E0 = (byte) 7;
+        nh9VarM46016f6.m30669b(q6xVar7);
+        nh9VarM46016f6.m30668a();
+    }
+
+    @Override // p000.li8
+    /* JADX INFO: renamed from: a */
+    public final /* synthetic */ void mo29a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
+}

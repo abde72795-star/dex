@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?android:attr/colorControlHighlight">
+    <item
+        android:gravity="center"
+        android:id="@android:id/content"
+        android:height="@dimen/modern_toolbar_background_size"
+        android:drawable="@drawable/optional_button_background_selector_baseline"
+        android:left="@dimen/toolbar_phone_optional_button_background_padding"
+        android:right="@dimen/toolbar_phone_optional_button_background_padding"/>
+</ripple>

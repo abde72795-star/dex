@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:color="@color/tab_strip_button_hover_bg_color"
+        android:alpha="@dimen/tab_strip_button_bg_hover_alpha"/>
+</selector>

@@ -1,0 +1,19 @@
+{
+ "%1$s (Error %2$s)": "%1$s (Lỗi %2$s)",
+ "%1$sK": "%1$s N",
+ "%1$sM": "%1$s Tr",
+ "%1$sB": "%1$s T",
+ "%1$s KB": "%1$s KB",
+ "%1$s MB": "%1$s MB",
+ "%1$s GB": "%1$s GB",
+ "%1$s s": "%1$s giây",
+ "%1$s min": "%1$s phút",
+ "%1$s h": "%1$s giờ",
+ "%1$s days": "%1$s ngày",
+ "Close": "Đóng",
+ "%1$s: %2$s at the left, %3$s at the right": "%1$s: %2$s ở bên trái, %3$s ở bên phải",
+ "%1$s: %2$s at the right, %3$s at the left": "%1$s: %2$s ở bên phải, %3$s ở bên trái",
+ "What's new": "Có gì mới",
+ "Version %1$s": "Phiên bản %1$s",
+ "See all changes": "Xem tất cả thay đổi"
+}

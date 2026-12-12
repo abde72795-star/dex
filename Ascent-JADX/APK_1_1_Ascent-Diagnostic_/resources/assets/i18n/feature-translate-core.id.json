@@ -1,0 +1,6 @@
+{
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, or an answer comes back broken, Google is asked.": "Microsoft Translator: terasa alami untuk bahasa sehari-hari. Teks dikirim ke Microsoft; jika gagal, atau ada hasil terjemahan yang rusak, Google yang dipakai.",
+ "Caiyun: Chinese comics, best into Vietnamese and Thai, not into English; everything else goes to Google. The text goes to ColorfulClouds in China; if it fails, or an answer comes back broken, Google is asked.": "Caiyun: untuk komik Mandarin, paling bagus ke bahasa Vietnam dan Thai, tidak ke bahasa Inggris; selebihnya diterjemahkan Google. Teks dikirim ke ColorfulClouds di Tiongkok; jika gagal, atau ada hasil terjemahan yang rusak, Google yang dipakai.",
+ "Yandex: good for Russian and Turkish. Japanese and Korean go to Google, which reads them much better. The text goes to Yandex; if it fails, or an answer comes back broken, Google is asked.": "Yandex: bagus untuk bahasa Rusia dan Turki. Bahasa Jepang dan Korea diterjemahkan Google, yang jauh lebih memahaminya. Teks dikirim ke Yandex; jika gagal, atau ada hasil terjemahan yang rusak, Google yang dipakai.",
+ "Google translates %2$s better than %1$s does, so Google will.": "Google menerjemahkan dari bahasa %2$s lebih baik daripada %1$s, jadi Google yang menerjemahkan."
+}

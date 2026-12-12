@@ -1,0 +1,17 @@
+.class public final Lio/appmetrica/analytics/impl/Vb;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public a:Ljava/util/List;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

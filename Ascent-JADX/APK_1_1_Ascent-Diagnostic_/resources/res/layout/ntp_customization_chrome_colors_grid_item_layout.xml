@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/chrome_color_icon_list_selector"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="@dimen/ntp_customization_chrome_colors_selector_size"
+    android:layout_height="@dimen/ntp_customization_chrome_colors_selector_size"
+    android:layout_margin="@dimen/ntp_customization_chrome_colors_grid_lateral_margin">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/color_circle"
+        android:layout_width="@dimen/ntp_customization_back_button_clickable_size"
+        android:layout_height="@dimen/ntp_customization_back_button_clickable_size"
+        android:importantForAccessibility="no"/>
+</FrameLayout>

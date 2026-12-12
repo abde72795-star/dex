@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:descendantFocusability="afterDescendants"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ViewStub
+        android:id="@+id/menu_item_container_stub"
+        android:inflatedId="@+id/menu_item_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toStartOf="@+id/action_icon_container"
+        android:layout_alignParentStart="true"/>
+    <FrameLayout
+        android:id="@+id/action_icon_container"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_alignTop="@+id/menu_item_container"
+        android:layout_alignBottom="@+id/menu_item_container"
+        android:layout_alignParentEnd="true">
+        <org.chromium.chrome.browser.ui.appmenu.AppMenuItemIcon
+            android:id="@+id/checkbox"
+            android:background="?attr/listChoiceBackgroundIndicator"
+            android:layout_width="?attr/minInteractTargetSize"
+            android:layout_height="match_parent"
+            android:src="?android:attr/listChoiceIndicatorMultiple"
+            android:scaleType="fitCenter"
+            android:layout_marginEnd="4dp"
+            android:paddingHorizontal="?attr/listItemControlPadding"/>
+        <org.chromium.p044ui.widget.ChromeImageButton
+            android:id="@+id/button"
+            android:background="?attr/listChoiceBackgroundIndicator"
+            android:layout_width="?attr/minInteractTargetSize"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:layout_marginEnd="?attr/listItemIconPadding"
+            android:paddingHorizontal="?attr/listItemIconPadding"/>
+    </FrameLayout>
+</RelativeLayout>

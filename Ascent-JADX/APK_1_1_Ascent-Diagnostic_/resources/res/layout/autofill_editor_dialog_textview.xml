@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/editor_dialog_section_small_spacing"
+    android:layout_marginBottom="@dimen/editor_dialog_textview_margin_bottom">
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/text_input_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@+id/text_view"
+        app:errorTextAppearance="@style/TextAppearance.ErrorCaption">
+        <AutoCompleteTextView
+            android:id="@+id/text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/editor_dialog_textview_min_height"
+            android:singleLine="true"
+            android:imeOptions="flagNoExtractUi"
+            android:textAlignment="viewStart"/>
+    </com.google.android.material.textfield.TextInputLayout>
+</FrameLayout>

@@ -1,0 +1,13 @@
+package io.appmetrica.analytics.coreapi.internal.servicecomponents.batteryinfo;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+public class BatteryInfo {
+    public final Integer batteryLevel;
+    public final ChargeType chargeType;
+
+    public BatteryInfo(Integer num, ChargeType chargeType) {
+        this.batteryLevel = num;
+        this.chargeType = chargeType;
+    }
+}

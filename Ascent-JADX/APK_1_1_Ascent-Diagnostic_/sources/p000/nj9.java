@@ -1,0 +1,151 @@
+package p000;
+
+import android.net.Uri;
+import java.util.ArrayList;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public abstract class nj9 {
+    /* JADX INFO: renamed from: a */
+    public static int m30687a(String str) {
+        String str2 = str;
+        if (str2 == null) {
+            return -1;
+        }
+        ArrayList arrayList = axf.f5052a;
+        switch (str2) {
+            case "audio/x-flac":
+                str2 = "audio/flac";
+                break;
+            case "audio/x-wav":
+                str2 = "audio/wav";
+                break;
+            case "audio/mp3":
+                str2 = "audio/mpeg";
+                break;
+        }
+        switch (str2) {
+            case "audio/eac3-joc":
+            case "audio/ac3":
+            case "audio/eac3":
+                return 0;
+            case "video/mp2p":
+                return 10;
+            case "video/mp2t":
+                return 11;
+            case "video/webm":
+            case "audio/x-matroska":
+            case "application/webm":
+            case "audio/webm":
+            case "video/x-matroska":
+                return 6;
+            case "audio/amr-wb":
+            case "audio/amr":
+            case "audio/3gpp":
+                return 3;
+            case "image/heif":
+                return 20;
+            case "image/jpeg":
+                return 14;
+            case "image/webp":
+                return 18;
+            case "application/mp4":
+            case "audio/mp4":
+            case "video/mp4":
+                return 8;
+            case "video/x-msvideo":
+                return 16;
+            case "text/vtt":
+                return 13;
+            case "image/bmp":
+                return 19;
+            case "image/png":
+                return 17;
+            case "video/x-flv":
+                return 5;
+            case "audio/ac4":
+                return 1;
+            case "audio/ogg":
+                return 9;
+            case "audio/wav":
+                return 12;
+            case "audio/flac":
+                return 4;
+            case "audio/midi":
+                return 15;
+            case "audio/mpeg":
+                return 7;
+            default:
+                return -1;
+        }
+    }
+
+    /* JADX INFO: renamed from: b */
+    public static int m30688b(Uri uri) {
+        String lastPathSegment = uri.getLastPathSegment();
+        if (lastPathSegment == null) {
+            return -1;
+        }
+        if (lastPathSegment.endsWith(".ac3") || lastPathSegment.endsWith(".ec3")) {
+            return 0;
+        }
+        if (lastPathSegment.endsWith(".ac4")) {
+            return 1;
+        }
+        if (lastPathSegment.endsWith(".adts") || lastPathSegment.endsWith(".aac")) {
+            return 2;
+        }
+        if (lastPathSegment.endsWith(".amr")) {
+            return 3;
+        }
+        if (lastPathSegment.endsWith(".flac")) {
+            return 4;
+        }
+        if (lastPathSegment.endsWith(".flv")) {
+            return 5;
+        }
+        if (lastPathSegment.endsWith(".mid") || lastPathSegment.endsWith(".midi") || lastPathSegment.endsWith(".smf")) {
+            return 15;
+        }
+        if (lastPathSegment.startsWith(".mk", lastPathSegment.length() - 4) || lastPathSegment.endsWith(".webm")) {
+            return 6;
+        }
+        if (lastPathSegment.endsWith(".mp3")) {
+            return 7;
+        }
+        if (lastPathSegment.endsWith(".mp4") || lastPathSegment.startsWith(".m4", lastPathSegment.length() - 4) || lastPathSegment.startsWith(".mp4", lastPathSegment.length() - 5) || lastPathSegment.startsWith(".cmf", lastPathSegment.length() - 5)) {
+            return 8;
+        }
+        if (lastPathSegment.startsWith(".og", lastPathSegment.length() - 4) || lastPathSegment.endsWith(".opus")) {
+            return 9;
+        }
+        if (lastPathSegment.endsWith(".ps") || lastPathSegment.endsWith(".mpeg") || lastPathSegment.endsWith(".mpg") || lastPathSegment.endsWith(".m2p")) {
+            return 10;
+        }
+        if (lastPathSegment.endsWith(".ts") || lastPathSegment.startsWith(".ts", lastPathSegment.length() - 4)) {
+            return 11;
+        }
+        if (lastPathSegment.endsWith(".wav") || lastPathSegment.endsWith(".wave")) {
+            return 12;
+        }
+        if (lastPathSegment.endsWith(".vtt") || lastPathSegment.endsWith(".webvtt")) {
+            return 13;
+        }
+        if (lastPathSegment.endsWith(".jpg") || lastPathSegment.endsWith(".jpeg")) {
+            return 14;
+        }
+        if (lastPathSegment.endsWith(".avi")) {
+            return 16;
+        }
+        if (lastPathSegment.endsWith(".png")) {
+            return 17;
+        }
+        if (lastPathSegment.endsWith(".webp")) {
+            return 18;
+        }
+        if (lastPathSegment.endsWith(".bmp") || lastPathSegment.endsWith(".dib")) {
+            return 19;
+        }
+        return lastPathSegment.endsWith(".heic") ? 20 : -1;
+    }
+}

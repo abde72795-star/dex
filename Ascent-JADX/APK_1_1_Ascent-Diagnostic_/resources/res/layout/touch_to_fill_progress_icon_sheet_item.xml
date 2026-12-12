@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/progress_spinner"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/bnpl_progress_bar_margin_top"
+        android:layout_marginBottom="@dimen/bnpl_progress_bar_margin_bottom"
+        android:indeterminate="true"
+        android:accessibilityLiveRegion="polite"
+        app:indeterminateTrackVisible="true"
+        app:indicatorColor="?attr/colorPrimary"
+        app:indicatorSize="@dimen/bnpl_progress_bar_size"
+        app:trackThickness="@dimen/bnpl_progress_bar_track_thickness"/>
+</FrameLayout>

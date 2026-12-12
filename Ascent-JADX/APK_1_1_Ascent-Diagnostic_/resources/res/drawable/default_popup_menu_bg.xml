@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="@dimen/app_menu_shadow_length"
+        android:top="@dimen/app_menu_shadow_length"
+        android:right="@dimen/app_menu_shadow_length"
+        android:bottom="@dimen/app_menu_shadow_length">
+        <shape android:shape="rectangle">
+            <corners android:radius="?attr/popupBgCornerRadius"/>
+            <solid android:color="?attr/colorSurfaceBright"/>
+            <padding
+                android:left="@dimen/app_menu_shadow_length"
+                android:top="@dimen/app_menu_padding"
+                android:right="@dimen/app_menu_shadow_length"
+                android:bottom="@dimen/app_menu_padding"/>
+        </shape>
+    </item>
+</layer-list>

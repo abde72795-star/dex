@@ -1,0 +1,1279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="AIModeSettingsEntries">
+        <item>Allow AI Mode integrations.</item>
+        <item>Do not allow AI Mode integrations.</item>
+    </array>
+    <array name="AIModeSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="AccessControlAllowMethodsInCORSPreflightSpecConformantEntries">
+        <item>Do not uppercase request methods except for DELETE/GET/HEAD/OPTIONS/POST/PUT</item>
+        <item>Always uppercase request methods</item>
+    </array>
+    <array name="AccessControlAllowMethodsInCORSPreflightSpecConformantValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AccessibilityPerformanceFilteringAllowedEntries">
+        <item>Allow Accessibility Performance Filtering to be used.</item>
+        <item>Disallow Accessibility Performance Filtering to be used.</item>
+    </array>
+    <array name="AccessibilityPerformanceFilteringAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AdditionalDnsQueryTypesEnabledEntries">
+        <item>Allow additional DNS query types</item>
+        <item>Prevent additional DNS query types</item>
+    </array>
+    <array name="AdditionalDnsQueryTypesEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AdsSettingForIntrusiveAdsSitesEntries">
+        <item>Allow ads on all sites</item>
+        <item>Do not allow ads on sites with intrusive ads</item>
+    </array>
+    <array name="AdsSettingForIntrusiveAdsSitesValues">
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="AllowBackForwardCacheForCacheControlNoStorePageEnabledEntries">
+        <item>Allow pages with Cache-Control: no-store header to be stored in back/forward cache.</item>
+        <item>Disallow pages with Cache-Control: no-store header to be stored in back/forward cache.</item>
+    </array>
+    <array name="AllowBackForwardCacheForCacheControlNoStorePageEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AllowSocketPoolSizeRandomizationForProxiesEntries">
+        <item>Allow socket pool randomization for proxies</item>
+        <item>Prevent socket pool randomization for proxies</item>
+    </array>
+    <array name="AllowSocketPoolSizeRandomizationForProxiesValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AllowWebAuthnWithBrokenTlsCertsEntries">
+        <item>Allow WebAuthn API requests on sites with broken TLS certificates.</item>
+        <item>Do not allow WebAuthn API requests on sites with broken TLS certificates.</item>
+    </array>
+    <array name="AllowWebAuthnWithBrokenTlsCertsValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AlternateErrorPagesEnabledEntries">
+        <item>Enable alternate error pages</item>
+        <item>Disable alternate error pages</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="AlternateErrorPagesEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="AndroidEntraSsoEnabledEntries">
+        <item>Disable Microsoft® cloud authentication</item>
+        <item>Enable Microsoft® cloud authentication</item>
+    </array>
+    <array name="AndroidEntraSsoEnabledValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="AutofillAddressEnabledEntries">
+        <item>Enable AutoFill for addresses</item>
+        <item>Disable AutoFill for addresses</item>
+    </array>
+    <array name="AutofillAddressEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AutofillCreditCardEnabledEntries">
+        <item>Enable AutoFill for credit cards</item>
+        <item>Disable AutoFill for credit cards</item>
+    </array>
+    <array name="AutofillCreditCardEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="AutofillPredictionSettingsEntries">
+        <item>Allow enhanced autofill without improving AI models (improves AI models prior to M153).</item>
+        <item>Allow enhanced autofill without improving AI models.</item>
+        <item>Do not allow enhanced autofill.</item>
+    </array>
+    <array name="AutofillPredictionSettingsValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="AutoplayAllowedEntries">
+        <item>Allow Chrome to autoplay media</item>
+        <item>Do not allow Chrome to autoplay media</item>
+        <item>Do not allow Chrome to autoplay media unless the URL is specified in the AutoplayAllowlist policy</item>
+    </array>
+    <array name="AutoplayAllowedValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="BackForwardCacheEnabledEntries">
+        <item>Allow the back-forward cache to be used</item>
+        <item>Do not allow the back-forward cache to be used</item>
+    </array>
+    <array name="BackForwardCacheEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="BackForwardCacheForWebSocketsAllowedEntries">
+        <item>Allow Back/Forward Cache for WebSockets (disconnect them when entering cache).</item>
+        <item>Active WebSocket connections will prevent pages from entering Back/Forward Cache.</item>
+    </array>
+    <array name="BackForwardCacheForWebSocketsAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="BlockExternalExtensionsEntries">
+        <item>Block installation of external extensions</item>
+        <item>Allow installation of external extensions</item>
+    </array>
+    <array name="BlockExternalExtensionsValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="BlockThirdPartyCookiesEntries">
+        <item>Block 3rd party cookies</item>
+        <item>Allow 3rd party cookies</item>
+        <item>Allow 3rd party cookies, but allow the user to change this setting</item>
+    </array>
+    <array name="BlockThirdPartyCookiesValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="BookmarkBarEnabledEntries">
+        <item>Enable bookmark bar</item>
+        <item>Disable bookmark bar</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="BookmarkBarEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="BrowserSigninEntries">
+        <item>Disable browser sign-in</item>
+        <item>Enable browser sign-in</item>
+        <item>Force users to sign-in to use the browser</item>
+    </array>
+    <array name="BrowserSigninValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="BuiltInDnsClientEnabledEntries">
+        <item>Always use the built-in DNS client</item>
+        <item>Never use the built-in DNS client</item>
+        <item>Always use the built-in DNS client</item>
+    </array>
+    <array name="BuiltInDnsClientEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="CAPlatformIntegrationEnabledEntries">
+        <item>Import user-added TLS server certificates from platform trust stores.</item>
+        <item>Do not import user-added TLS server certificates from platform trust stores.</item>
+    </array>
+    <array name="CAPlatformIntegrationEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="CORSNonWildcardRequestHeadersSupportEntries">
+        <item>Support CORS non-wildcard request headers.</item>
+        <item>Do not support CORS non-wildcard request headers.</item>
+    </array>
+    <array name="CORSNonWildcardRequestHeadersSupportValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ChromeForTestingAllowedEntries">
+        <item>Allow use of the Chrome for Testing</item>
+        <item>Do not allow use of the Chrome for Testing</item>
+    </array>
+    <array name="ChromeForTestingAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ChromeVariationsEntries">
+        <item>Enable all variations</item>
+        <item>Enable variations concerning critical fixes only</item>
+        <item>Disable all variations</item>
+    </array>
+    <array name="ChromeVariationsValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="CloudPolicyOverridesPlatformPolicyEntries">
+        <item>Cloud machine policies take precedence over platform machine policies</item>
+        <item>Platform machine policies take precedence over cloud machine policies</item>
+    </array>
+    <array name="CloudPolicyOverridesPlatformPolicyValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="CloudUserPolicyMergeEntries">
+        <item>Enable merging of user-level cloud policies.</item>
+        <item>Disable merging of user-level cloud policies.</item>
+    </array>
+    <array name="CloudUserPolicyMergeValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="CloudUserPolicyOverridesCloudMachinePolicyEntries">
+        <item>Allow user cloud policies to override machine cloud policies.</item>
+        <item>Prevent user cloud policies from overriding machine cloud policies.</item>
+    </array>
+    <array name="CloudUserPolicyOverridesCloudMachinePolicyValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ComponentUpdatesEnabledEntries">
+        <item>Enable updates for all components</item>
+        <item>Disable updates for non-critical components</item>
+    </array>
+    <array name="ComponentUpdatesEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ContextualSearchEnabledEntries">
+        <item>Allow users to use Touch to Search</item>
+        <item>Prevent users from using Touch to Search</item>
+    </array>
+    <array name="ContextualSearchEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DataURLWhitespacePreservationEnabledEntries">
+        <item>Keep whitespace for all mime-types</item>
+        <item>Only keep whitespace for text and xml mime-types</item>
+    </array>
+    <array name="DataURLWhitespacePreservationEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DataUrlInSvgUseEnabledEntries">
+        <item>Enable Data URL support in SVGUseElement.</item>
+        <item>Disable Data URL support in SVGUseElement.</item>
+    </array>
+    <array name="DataUrlInSvgUseEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DataUrlInWebWorkerOpaqueOriginEnabledEntries">
+        <item>Opaque origins for data URLs in Web Workers are enabled (new default behavior)</item>
+        <item>Opaque origins for data URLs in Web Workers are disabled (deprecated legacy behavior)</item>
+    </array>
+    <array name="DataUrlInWebWorkerOpaqueOriginEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DefaultAutomaticDownloadsSettingEntries">
+        <item>Allow sites to download multiple files automatically</item>
+        <item>Do not allow any site to download multiple files automatically</item>
+        <item>Ask whenever a site wants to download multiple files automatically</item>
+    </array>
+    <array name="DefaultAutomaticDownloadsSettingValues">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultClipboardSettingEntries">
+        <item>Do not allow any site to use the clipboard site permission</item>
+        <item>Allow sites to ask the user to grant the clipboard site permission</item>
+    </array>
+    <array name="DefaultClipboardSettingValues">
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultCookiesSettingEntries">
+        <item>Allow all sites to set local data</item>
+        <item>Do not allow any site to set local data</item>
+        <item>Keep cookies for the duration of the session</item>
+    </array>
+    <array name="DefaultCookiesSettingValues">
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+    </array>
+    <array name="DefaultGeolocationSettingEntries">
+        <item>Allow sites to track the users\' physical location</item>
+        <item>Do not allow any site to track the users\' physical location</item>
+        <item>Ask whenever a site wants to track the users\' physical location</item>
+    </array>
+    <array name="DefaultGeolocationSettingValues">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultIdleDetectionSettingEntries">
+        <item>Allow sites to detect idle state without asking the user</item>
+        <item>Do not allow any site to detect the user\'s idle state</item>
+        <item>Ask every time a site wants to detect the user\'s idle state</item>
+    </array>
+    <array name="DefaultIdleDetectionSettingValues">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultJavaScriptJitSettingEntries">
+        <item>Allow any site to run JavaScript JIT</item>
+        <item>Do not allow any site to run JavaScript JIT</item>
+    </array>
+    <array name="DefaultJavaScriptJitSettingValues">
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="DefaultJavaScriptOptimizerSettingEntries">
+        <item>Enable advanced JavaScript optimizations on all sites</item>
+        <item>Disable advanced JavaScript optimizations on all sites</item>
+    </array>
+    <array name="DefaultJavaScriptOptimizerSettingValues">
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="DefaultJavaScriptSettingEntries">
+        <item>Allow all sites to run JavaScript</item>
+        <item>Do not allow any site to run JavaScript</item>
+    </array>
+    <array name="DefaultJavaScriptSettingValues">
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="DefaultNotificationsSettingEntries">
+        <item>Allow sites to show desktop notifications</item>
+        <item>Do not allow any site to show desktop notifications</item>
+        <item>Ask every time a site wants to show desktop notifications</item>
+    </array>
+    <array name="DefaultNotificationsSettingValues">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultPopupsSettingEntries">
+        <item>Allow all sites to show pop-ups</item>
+        <item>Do not allow any site to show pop-ups</item>
+    </array>
+    <array name="DefaultPopupsSettingValues">
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="DefaultSearchProviderEnabledEntries">
+        <item>Enable the default search provider</item>
+        <item>Disable the default search provider</item>
+        <item>Enable the default search provider and allow users to modify the search provier list</item>
+    </array>
+    <array name="DefaultSearchProviderEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="DefaultSensorsSettingEntries">
+        <item>Allow sites to access sensors</item>
+        <item>Do not allow any site to access sensors</item>
+        <item>Ask whenever a site wants to access sensors</item>
+    </array>
+    <array name="DefaultSensorsSettingValues">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultSerialGuardSettingEntries">
+        <item>Do not allow any site to request access to serial ports via the Serial API</item>
+        <item>Allow sites to ask the user to grant access to a serial port</item>
+    </array>
+    <array name="DefaultSerialGuardSettingValues">
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultWebBluetoothGuardSettingEntries">
+        <item>Do not allow any site to request access to Bluetooth devices via the Web Bluetooth API</item>
+        <item>Allow sites to ask the user to grant access to a nearby Bluetooth device</item>
+    </array>
+    <array name="DefaultWebBluetoothGuardSettingValues">
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultWebHidGuardSettingEntries">
+        <item>Do not allow any site to request access to HID devices via the WebHID API</item>
+        <item>Allow sites to ask the user to grant access to a HID device</item>
+    </array>
+    <array name="DefaultWebHidGuardSettingValues">
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DefaultWebUsbGuardSettingEntries">
+        <item>Do not allow any site to request access to USB devices via the WebUSB API</item>
+        <item>Allow sites to ask the user to grant access to a connected USB device</item>
+    </array>
+    <array name="DefaultWebUsbGuardSettingValues">
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="DeveloperToolsAvailabilityEntries">
+        <item>Disallow usage of Chrome DevTools on apps and extensions installed by enterprise policy or, since version 114 and if this is a managed user, extensions built into the browser. Allow usage of Chrome DevTools in other contexts</item>
+        <item>Allow usage of Chrome DevTools</item>
+        <item>Disallow usage of Chrome DevTools</item>
+    </array>
+    <array name="DeveloperToolsAvailabilityValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="DisableAuthNegotiateCnameLookupEntries">
+        <item>Disable CNAME lookup during Kerberos authentication</item>
+        <item>Use CNAME lookup during Kerberos authentication</item>
+    </array>
+    <array name="DisableAuthNegotiateCnameLookupValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DisableSafeBrowsingProceedAnywayEntries">
+        <item>Do not allow user to bypass Safe Browsing warning</item>
+        <item>Allow user to bypass Safe Browsing warning</item>
+    </array>
+    <array name="DisableSafeBrowsingProceedAnywayValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DisableScreenshotsEntries">
+        <item>Do not allow users to take screenshots or video recordings</item>
+        <item>Allow users to take screenshots and video recordings</item>
+    </array>
+    <array name="DisableScreenshotsValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DnsOverHttpsModeEntries">
+        <item>Disable DNS-over-HTTPS</item>
+        <item>Enable DNS-over-HTTPS with insecure fallback</item>
+        <item>Enable DNS-over-HTTPS without insecure fallback</item>
+    </array>
+    <array name="DnsOverHttpsModeValues">
+        <item>off</item>
+        <item>automatic</item>
+        <item>secure</item>
+    </array>
+    <array name="DomainReliabilityAllowedEntries">
+        <item>Domain Reliability data may be sent to Google depending on Chrome User Metrics (UMA) policy</item>
+        <item>Never send domain reliability data to Google</item>
+    </array>
+    <array name="DomainReliabilityAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="DownloadRestrictionsEntries">
+        <item>No special restrictions. Default.</item>
+        <item>Block malicious downloads and dangerous file types.</item>
+        <item>Block malicious downloads, uncommon or unwanted downloads and dangerous file types.</item>
+        <item>Block all downloads.</item>
+        <item>Block malicious downloads. Recommended.</item>
+    </array>
+    <array name="DownloadRestrictionsValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </array>
+    <array name="EditBookmarksEnabledEntries">
+        <item>Enable bookmark editing</item>
+        <item>Disable bookmark editing</item>
+    </array>
+    <array name="EditBookmarksEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="EnableMediaRouterEntries">
+        <item>Allow users to use Google Cast</item>
+        <item>Do not allow users to use Google Cast</item>
+    </array>
+    <array name="EnableMediaRouterValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="EncryptedClientHelloEnabledEntries">
+        <item>Enable the TLS Encrypted ClientHello experiment</item>
+        <item>Disable the TLS Encrypted ClientHello experiment</item>
+    </array>
+    <array name="EncryptedClientHelloEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="EnterpriseHardwarePlatformAPIEnabledEntries">
+        <item>Allow managed extensions to use the Enterprise Hardware Platform API</item>
+        <item>Do not allow managed extensions to use the Enterprise Hardware Platform API</item>
+    </array>
+    <array name="EnterpriseHardwarePlatformAPIEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ExplicitlyAllowedNetworkPortsEntries">
+    </array>
+    <array name="ExplicitlyAllowedNetworkPortsValues">
+    </array>
+    <array name="ExtensionAllowedTypesEntries">
+        <item>Extension</item>
+        <item>Theme</item>
+        <item>User script</item>
+        <item>Hosted app</item>
+        <item>Legacy packaged app</item>
+        <item>Platform app</item>
+    </array>
+    <array name="ExtensionAllowedTypesValues">
+        <item>extension</item>
+        <item>theme</item>
+        <item>user_script</item>
+        <item>hosted_app</item>
+        <item>legacy_packaged_app</item>
+        <item>platform_app</item>
+    </array>
+    <array name="ExtensionDeveloperModeSettingsEntries">
+        <item>Allow the usage of developer mode on extensions page</item>
+        <item>Do not allow the usage of developer mode on extensions page</item>
+    </array>
+    <array name="ExtensionDeveloperModeSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="ExtensionReviewPromptsEnabledEntries">
+        <item>Enable native extension review prompts and rating links</item>
+        <item>Disable native extension review prompts and rating links</item>
+    </array>
+    <array name="ExtensionReviewPromptsEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="FeedbackSurveysEnabledEntries">
+        <item>Enable in-product surveys</item>
+        <item>Disable in-product surveys</item>
+    </array>
+    <array name="FeedbackSurveysEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="FindsSettingsEntries">
+        <item>Allow Chrome Finds and improve AI models.</item>
+        <item>Allow Chrome Finds without improving AI models.</item>
+        <item>Do not allow Chrome Finds.</item>
+    </array>
+    <array name="FindsSettingsValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="ForceGoogleSafeSearchEntries">
+        <item>Force the use of SafeSearch in Google Search</item>
+        <item>Do not enforce the use of SafeSearch in Google Search</item>
+    </array>
+    <array name="ForceGoogleSafeSearchValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ForcePermissionPolicyUnloadDefaultEnabledEntries">
+        <item>Force unload event handlers to remain enabled by default during deprecation</item>
+        <item>Allow unload event handlers to be disabled by default during deprecation</item>
+    </array>
+    <array name="ForcePermissionPolicyUnloadDefaultEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ForceYouTubeRestrictEntries">
+        <item>Do not enforce Restricted Mode on YouTube</item>
+        <item>Enforce at least Moderate Restricted Mode on YouTube</item>
+        <item>Enforce Strict Restricted Mode for YouTube</item>
+    </array>
+    <array name="ForceYouTubeRestrictValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="GeminiActOnWebSettingsEntries">
+        <item>Allow the Gemini app to take action on the web pages.</item>
+        <item>Disallow the Gemini app to take action on the web pages.</item>
+    </array>
+    <array name="GeminiActOnWebSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="GeminiSettingsEntries">
+        <item>Allow Gemini integrations.</item>
+        <item>Do not allow Gemini integrations.</item>
+    </array>
+    <array name="GeminiSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="GenAILocalFoundationalModelSettingsEntries">
+        <item>Downloads model automatically</item>
+        <item>Do not download model</item>
+    </array>
+    <array name="GenAILocalFoundationalModelSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="GloballyScopeHTTPAuthCacheEnabledEntries">
+        <item>Enable globally scoped HTTP authentication cache</item>
+        <item>Disable globally scoped HTTP authentication cache</item>
+    </array>
+    <array name="GloballyScopeHTTPAuthCacheEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="HappyEyeballsV3EnabledEntries">
+        <item>Using the Happy Eyeballs V3 algorithm.</item>
+        <item>Do not use the Happy Eyeballs V3 algorithm.</item>
+        <item>Allow Google Chrome to decide</item>
+    </array>
+    <array name="HappyEyeballsV3EnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="HistoryClustersVisibleEntries">
+        <item>Chrome history page organized into groups will be visible at chrome://history/grouped.</item>
+        <item>Chrome history page organized into groups will not be visible at chrome://history/grouped.</item>
+        <item>Chrome history page organized into groups will be visible at chrome://history/grouped by default.</item>
+    </array>
+    <array name="HistoryClustersVisibleValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="HomepageIsNewTabPageEntries">
+        <item>Use New Tab Page as homepage</item>
+        <item>Do not use New Tab Page as homepage</item>
+        <item>Allow users to choose</item>
+    </array>
+    <array name="HomepageIsNewTabPageValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="HttpsOnlyModeEntries">
+        <item>Do not restrict users\' HTTPS-Only Mode setting</item>
+        <item>Disable HTTPS-Only Mode</item>
+        <item>Enable HTTPS-Only Mode in Strict mode</item>
+        <item>Enable HTTPS-Only Mode in Balanced Mode</item>
+    </array>
+    <array name="HttpsOnlyModeValues">
+        <item>allowed</item>
+        <item>disallowed</item>
+        <item>force_enabled</item>
+        <item>force_balanced_enabled</item>
+    </array>
+    <array name="HttpsUpgradesEnabledEntries">
+        <item>HTTPS Upgrades may be applied depending on feature launch status.</item>
+        <item>Disable HTTPS Upgrades.</item>
+        <item>HTTPS Upgrades may be applied depending on feature launch status.</item>
+    </array>
+    <array name="HttpsUpgradesEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="IPv6ReachabilityOverrideEnabledEntries">
+        <item>Override the IPv6 reachability check. Always query AAAA record for host name resolution.</item>
+        <item>Do not override the IPv6 reachability check. Only query AAAA record for host name resolution when the device is reachable to a global IPv6 host.</item>
+    </array>
+    <array name="IPv6ReachabilityOverrideEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="IncognitoModeAvailabilityEntries">
+        <item>Incognito mode available</item>
+        <item>Incognito mode disabled</item>
+    </array>
+    <array name="IncognitoModeAvailabilityValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="IntensiveWakeUpThrottlingEnabledEntries">
+        <item>Force throttling of background JavaScript timers</item>
+        <item>Force no throttling of background JavaScript timers</item>
+        <item>Allow throttling of background JavaScript timers to be controlled by Chrome logic and configured by users</item>
+    </array>
+    <array name="IntensiveWakeUpThrottlingEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="ListenToThisPageEnabledEntries">
+        <item>Always allow read aloud</item>
+        <item>Never allow read aloud</item>
+    </array>
+    <array name="ListenToThisPageEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="LocalNetworkAccessPermissionsPolicyDefaultEnabledEntries">
+        <item>Allow LNA requests in subframes without explicit delegation</item>
+        <item>Do not allow LNA requests in subframes without explicit delegation</item>
+    </array>
+    <array name="LocalNetworkAccessPermissionsPolicyDefaultEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="LocalNetworkAccessRestrictionsTemporaryOptOutEntries">
+        <item>Temporarily opt out of restrictions on requests to local network endpoints</item>
+        <item>Use default behavior when determining if websites can make requests to local network endpoints</item>
+    </array>
+    <array name="LocalNetworkAccessRestrictionsTemporaryOptOutValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="MetricsReportingEnabledEntries">
+        <item>Enable reporting of usage and crash-related data</item>
+        <item>Disable reporting of usage and crash-related data</item>
+        <item>Allow users to choose</item>
+    </array>
+    <array name="MetricsReportingEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="NTPContentSuggestionsEnabledEntries">
+        <item>Show content suggestions on the New Tab page</item>
+        <item>Do not show content suggestions on the New Tab page</item>
+    </array>
+    <array name="NTPContentSuggestionsEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="NTPCustomBackgroundEnabledEntries">
+        <item>Users can customize the New Tab page background</item>
+        <item>Users can not customize the New Tab page background</item>
+    </array>
+    <array name="NTPCustomBackgroundEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="NetworkPredictionOptionsEntries">
+        <item>Predict network actions on any network connection</item>
+        <item>Predict network actions on any network that is not cellular. (Deprecated in 50, removed in 52. After 52, if value 1 is set, it will be treated as 0 - predict network actions on any network connection.)</item>
+        <item>Do not predict network actions on any network connection</item>
+    </array>
+    <array name="NetworkPredictionOptionsValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="NtlmV2EnabledEntries">
+        <item>Turn NTLMv2 on</item>
+        <item>Turn NTLMv2 off</item>
+    </array>
+    <array name="NtlmV2EnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="OutOfProcessSystemDnsResolutionEnabledEntries">
+        <item>System DNS resolution may be run in or out of the network process depending on system configuration and feature flags.</item>
+        <item>System DNS resolution will be run in the network process.</item>
+        <item>System DNS resolution may be run in or out of the network process, or partially in and partially out of the network process, depending on system configuration and feature flags.</item>
+    </array>
+    <array name="OutOfProcessSystemDnsResolutionEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="PartitionedBlobUrlUsageEntries">
+        <item>Partition Blob URLs during fetching and navigation.</item>
+        <item>Do not partition Blob URLs during fetching and navigation.</item>
+    </array>
+    <array name="PartitionedBlobUrlUsageValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PasswordLeakDetectionEnabledEntries">
+        <item>Enable password leak detection</item>
+        <item>Disable password leak detection</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="PasswordLeakDetectionEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="PasswordManagerEnabledEntries">
+        <item>Enable saving passwords using the password manager</item>
+        <item>Disable saving passwords using the password manager</item>
+    </array>
+    <array name="PasswordManagerEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PasswordSharingEnabledEntries">
+        <item>Enable sharing user credentials</item>
+        <item>Disable sharing user credentials</item>
+    </array>
+    <array name="PasswordSharingEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PaymentMethodQueryEnabledEntries">
+        <item>Allow websites to check if the user has payment methods saved</item>
+        <item>Always tell websites that no payment methods are saved</item>
+    </array>
+    <array name="PaymentMethodQueryEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PolicyAtomicGroupsEnabledEntries">
+        <item>Enable policy atomic groups</item>
+        <item>Disable policy atomic groups</item>
+    </array>
+    <array name="PolicyAtomicGroupsEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PolicyDictionaryMultipleSourceMergeListEntries">
+        <item>Managed user manual exception URLs</item>
+        <item>Power management on the login screen</item>
+        <item>Extension management settings</item>
+        <item>Key Permissions</item>
+        <item>Power management settings when the user becomes idle</item>
+        <item>Screen brightness percent</item>
+        <item>Screen lock delays</item>
+    </array>
+    <array name="PolicyDictionaryMultipleSourceMergeListValues">
+        <item>ContentPackManualBehaviorURLs</item>
+        <item>DeviceLoginScreenPowerManagement</item>
+        <item>ExtensionSettings</item>
+        <item>KeyPermissions</item>
+        <item>PowerManagementIdleSettings</item>
+        <item>ScreenBrightnessPercent</item>
+        <item>ScreenLockDelays</item>
+    </array>
+    <array name="PreferSlowCiphersEntries">
+        <item>Prefer ciphers satisfying the requirements of CNSA 1.0 and 2.0</item>
+        <item>Use Google Chrome\'s default cipher order</item>
+    </array>
+    <array name="PreferSlowCiphersValues">
+        <item>cnsa</item>
+        <item>default</item>
+    </array>
+    <array name="PreferSlowKexAlgorithmsEntries">
+        <item>Prefer key exchange methods satisfying the requirements of CNSA 2.0</item>
+        <item>Use Google Chrome\'s default supported groups</item>
+    </array>
+    <array name="PreferSlowKexAlgorithmsValues">
+        <item>cnsa2</item>
+        <item>default</item>
+    </array>
+    <array name="PrefetchWithServiceWorkerEnabledEntries">
+        <item>SpeculationRules prefetch can be sent to ServiceWorker-controlled URLs.</item>
+        <item>SpeculationRules prefetch cannot be sent to ServiceWorker-controlled URLs (legacy behavior).</item>
+    </array>
+    <array name="PrefetchWithServiceWorkerEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PrintingEnabledEntries">
+        <item>Enable printing</item>
+        <item>Disable printing</item>
+    </array>
+    <array name="PrintingEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="PromptForDownloadLocationEntries">
+        <item>Ask the user where to save the file before downloading</item>
+        <item>Do not ask the user (downloads start immediately)</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="PromptForDownloadLocationValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="ProtectedContentIdentifiersAllowedEntries">
+        <item>Allow the use of protected content identifiers with sites, which can help enable higher quality of protected content playback.</item>
+        <item>Disable the use of protected content identifiers with sites, which might lead to lower quality of protected content playback.</item>
+    </array>
+    <array name="ProtectedContentIdentifiersAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="QRCodeGeneratorEnabledEntries">
+        <item>The QR Code Generator feature is enabled.</item>
+        <item>The QR Code Generator feature is disabled.</item>
+    </array>
+    <array name="QRCodeGeneratorEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ReduceAcceptLanguageEnabledEntries">
+        <item>Enable Accept-Language Reduction</item>
+        <item>Disable Accept-Language Reduction</item>
+    </array>
+    <array name="ReduceAcceptLanguageEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="RemoteDebuggingAllowedEntries">
+        <item>Allow use of the remote debugging</item>
+        <item>Do not allow use of the remote debugging</item>
+    </array>
+    <array name="RemoteDebuggingAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="RestrictBackgroundFetchFromServiceWorkerEnabledEntries">
+        <item>Enabled: Background Fetch from Service Workers is restricted.</item>
+        <item>Disabled: Background Fetch from Service Workers is allowed without restrictions.</item>
+    </array>
+    <array name="RestrictBackgroundFetchFromServiceWorkerEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SSLErrorOverrideAllowedEntries">
+        <item>Allow users to click through SSL warning pages</item>
+        <item>Prevent users from clicking through SSL warning pages</item>
+    </array>
+    <array name="SSLErrorOverrideAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SafeBrowsingExtendedReportingEnabledEntries">
+        <item>Enable reporting of system information and page content to help improve Safe Browsing</item>
+        <item>Disable reporting of system information and page content which are used to help improve Safe Browsing</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="SafeBrowsingExtendedReportingEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="SafeBrowsingProtectionLevelEntries">
+        <item>Safe Browsing is never active.</item>
+        <item>Safe Browsing is active in the standard mode.</item>
+        <item>Safe Browsing is active in the enhanced mode. This mode provides better security, but requires sharing more browsing information with Google.</item>
+    </array>
+    <array name="SafeBrowsingProtectionLevelValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="SafeBrowsingProxiedRealTimeChecksAllowedEntries">
+        <item>Allow higher-protection proxied lookups</item>
+        <item>Don\'t allow higher-protection proxied lookups</item>
+    </array>
+    <array name="SafeBrowsingProxiedRealTimeChecksAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SafeSitesFilterBehaviorEntries">
+        <item>Do not filter sites for adult content</item>
+        <item>Filter sites for adult content</item>
+    </array>
+    <array name="SafeSitesFilterBehaviorValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="SavingBrowserHistoryDisabledEntries">
+        <item>Disable saving browser history</item>
+        <item>Enable saving browser history</item>
+    </array>
+    <array name="SavingBrowserHistoryDisabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ScreenCaptureAllowedEntries">
+        <item>Allow sites to prompt the user to share a video stream of their screen</item>
+        <item>Do not allow sites to prompt the user to share a video stream of their screen</item>
+    </array>
+    <array name="ScreenCaptureAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ScrollToTextFragmentEnabledEntries">
+        <item>Allow sites to scroll to specific text fragments via URL</item>
+        <item>Do not allow sites to scroll to specific text fragments via URL</item>
+    </array>
+    <array name="ScrollToTextFragmentEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SearchContentSharingSettingsEntries">
+        <item>Allow content sharing with Google AI Mode integrations.</item>
+        <item>Do not allow content sharing with Google AI Mode integrations.</item>
+    </array>
+    <array name="SearchContentSharingSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="SearchSuggestEnabledEntries">
+        <item>Enable search suggestions</item>
+        <item>Disable search suggestions</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="SearchSuggestEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="ServiceWorkerAutoPreloadEnabledEntries">
+        <item>Enable ServiceWorkerAutoPreload</item>
+        <item>Disable ServiceWorkerAutoPreload</item>
+    </array>
+    <array name="ServiceWorkerAutoPreloadEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ServiceWorkerToControlSrcdocIframeEnabledEntries">
+        <item>ServiceWorker can control srcdoc iframes</item>
+        <item>ServiceWorker won\'t control srcdoc iframes</item>
+    </array>
+    <array name="ServiceWorkerToControlSrcdocIframeEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SharedWorkerBlobURLFixEnabledEntries">
+        <item>A blob URL SharedWorker inherits a controller.</item>
+        <item>A blob URL SharedWorker does not inherit a controller. (legacy behavior)</item>
+    </array>
+    <array name="SharedWorkerBlobURLFixEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SharedWorkerExtendedLifetimeEnabledEntries">
+        <item>SharedWorkers can have an extended lifetime.</item>
+        <item>SharedWorkers cannot have an extended lifetime.</item>
+    </array>
+    <array name="SharedWorkerExtendedLifetimeEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ShoppingListEnabledEntries">
+        <item>The shopping list feature will be available to users.</item>
+        <item>The shopping list feature will not be available to users.</item>
+    </array>
+    <array name="ShoppingListEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ShowHomeButtonEntries">
+        <item>Show the Home button on the toolbar</item>
+        <item>Hide the Home button from the toolbar</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="ShowHomeButtonValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="SitePerProcessAndroidEntries">
+        <item>Require site isolation for all websites</item>
+        <item>Disable site isolation for all websites, but allow the user to enable it</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="SitePerProcessAndroidValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="StandardizedBrowserZoomEnabledEntries">
+        <item>Enabled: CSS zoom conforms to the standard specification.</item>
+        <item>Disabled: CSS zoom preserves its legacy pre-standard behavior.</item>
+    </array>
+    <array name="StandardizedBrowserZoomEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="StaticStorageQuotaEnabledEntries">
+        <item>Storage quota APIs return static values.</item>
+        <item>Storage quota APIs return dynamic values.</item>
+        <item>Storage quota APIs return values based on feature launch process.</item>
+    </array>
+    <array name="StaticStorageQuotaEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="StrictMimetypeCheckForWorkerScriptsEnabledEntries">
+        <item>Scripts for workers (Web Workers, Service Workers, etc.) require a JavaScript MIME type, like text/javascript. Worker scripts with legacy MIME types, like text/ascii, will be rejected.</item>
+        <item>Scripts for workers (Web Workers, Service Workers, etc.) use lax MIME type checking. Worker scripts with legacy MIME types, like text/ascii, will work.</item>
+    </array>
+    <array name="StrictMimetypeCheckForWorkerScriptsEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="SuppressDifferentOriginSubframeDialogsEntries">
+        <item>Block JavaScript dialogs triggered from a different origin subframe.</item>
+        <item>Allow JavaScript dialogs triggered from a different origin subframe.</item>
+    </array>
+    <array name="SuppressDifferentOriginSubframeDialogsValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="TLS13EarlyDataEnabledEntries">
+        <item>Enable the TLS 1.3 Early Data</item>
+        <item>Disable the TLS 1.3 Early Data</item>
+    </array>
+    <array name="TLS13EarlyDataEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="ThirdPartyAiChatSettingsEntries">
+        <item>Allow 3rd party AI Mode integrations.</item>
+        <item>Do not allow 3rd party AI Mode integrations.</item>
+    </array>
+    <array name="ThirdPartyAiChatSettingsValues">
+        <item>0</item>
+        <item>1</item>
+    </array>
+    <array name="ThirdPartyPasswordManagersAllowedEntries">
+        <item>Allow using third-party password manager in Chrome</item>
+        <item>Block switching to a third-party password manager</item>
+    </array>
+    <array name="ThirdPartyPasswordManagersAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="TosDialogBehaviorEntries">
+        <item>Use default browser behavior, shows the ToS and waits for the user to accept.</item>
+        <item>Automatically skips ToS and loads the browser.</item>
+    </array>
+    <array name="TosDialogBehaviorValues">
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="TranslateEnabledEntries">
+        <item>Always offer translation</item>
+        <item>Never offer translation</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="TranslateEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="UrlKeyedAnonymizedDataCollectionEnabledEntries">
+        <item>URL-keyed anonymized data collection is always active</item>
+        <item>URL-keyed anonymized data collection is never active</item>
+        <item>Allow the user to decide</item>
+    </array>
+    <array name="UrlKeyedAnonymizedDataCollectionEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="UserFeedbackAllowedEntries">
+        <item>Allow users to file feedback</item>
+        <item>Prevent users from filing feedback</item>
+    </array>
+    <array name="UserFeedbackAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="VirtualKeyboardResizesLayoutByDefaultEntries">
+        <item>The default virtual keyboard resize behavior is changed to resize the layout viewport</item>
+        <item>The default virtual keyboard resize behavior is not modified</item>
+    </array>
+    <array name="VirtualKeyboardResizesLayoutByDefaultValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="WebRtcEventLogCollectionAllowedEntries">
+        <item>Allow WebRTC event log collection from Google services</item>
+        <item>Do not allow WebRTC event log collection from Google services</item>
+    </array>
+    <array name="WebRtcEventLogCollectionAllowedValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="WebXRImmersiveArEnabledEntries">
+        <item>Allow creating WebXR\'s \"immersive-ar\" sessions</item>
+        <item>Prevent creating WebXR\'s \"immersive-ar\" sessions</item>
+    </array>
+    <array name="WebXRImmersiveArEnabledValues">
+        <item>True</item>
+        <item>False</item>
+    </array>
+    <array name="XSLTEnabledEntries">
+        <item>Enabled: XSLT is explicitly enabled.</item>
+        <item>Disabled: XSLT is explicitly disabled.</item>
+        <item>Default: XSLT availability will be determined by browser defaults and field trials.</item>
+    </array>
+    <array name="XSLTEnabledValues">
+        <item>True</item>
+        <item>False</item>
+        <item>None</item>
+    </array>
+    <array name="assume_strong_biometrics_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="cast_expanded_controller_default_control_buttons">
+        <item>@id/cast_button_type_closed_caption</item>
+        <item>@id/cast_button_type_skip_previous</item>
+        <item>@id/cast_button_type_skip_next</item>
+        <item>@id/cast_button_type_mute_toggle</item>
+    </array>
+    <array name="cast_mini_controller_default_control_buttons">
+        <item>@id/cast_button_type_empty</item>
+        <item>@id/cast_button_type_empty</item>
+        <item>@id/cast_button_type_play_pause_toggle</item>
+    </array>
+    <array name="crypto_fingerprint_fallback_prefixes">
+    </array>
+    <array name="crypto_fingerprint_fallback_vendors">
+        <item>samsung</item>
+    </array>
+    <array name="delay_showing_prompt_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>Normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="hide_fingerprint_instantly_prefixes">
+        <item>SM-A50</item>
+        <item>SM-G973</item>
+        <item>SM-G975</item>
+        <item>SM-G977</item>
+        <item>SM-G770</item>
+        <item>SM-N970</item>
+        <item>SM-N971</item>
+        <item>SM-N975</item>
+        <item>SM-N976</item>
+        <item>SM-N770</item>
+        <item>SC-03L</item>
+        <item>SC-04L</item>
+        <item>SC-05L</item>
+        <item>SC-01M</item>
+        <item>SCV41</item>
+        <item>SCV42</item>
+        <item>SCV45</item>
+    </array>
+    <array name="keyguard_biometric_and_credential_exclude_vendors">
+    </array>
+    <array name="ui_com_google_android_gms_fonts_certs">
+        <item>@array/ui_com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/ui_com_google_android_gms_fonts_certs_prod</item>
+    </array>
+    <array name="ui_com_google_android_gms_fonts_certs_dev">
+        <item>MIIEqDCCA5CgAwIBAgIJANWFuGx90071MA0GCSqGSIb3DQEBBAUAMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbTAeFw0wODA0MTUyMzM2NTZaFw0zNTA5MDEyMzM2NTZaMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbTCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBANbOLggKv+IxTdGNs8/TGFy0PTP6DHThvbbR24kT9ixcOd9W+EaBPWW+wPPKQmsHxajtWjmQwWfna8mZuSeJS48LIgAZlKkpFeVyxW0qMBujb8X8ETrWy550NaFtI6t9+u7hZeTfHwqNvacKhp1RbE6dBRGWynwMVX8XW8N1+UjFaq6GCJukT4qmpN2afb8sCjUigq0GuMwYXrFVee74bQgLHWGJwPmvmLHC69EH6kWr22ijx4OKXlSIx2xT1AsSHee70w5iDBiK4aph27yH3TxkXy9V89TDdexAcKk/cVHYNnDBapcavl7y0RiQ4biu8ymM8Ga/nmzhRKya6G0cGw8CAQOjgfwwgfkwHQYDVR0OBBYEFI0cxb6VTEM8YYY6FbBMvAPyT+CyMIHJBgNVHSMEgcEwgb6AFI0cxb6VTEM8YYY6FbBMvAPyT+CyoYGapIGXMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbYIJANWFuGx90071MAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQEEBQADggEBABnTDPEF+3iSP0wNfdIjIz1AlnrPzgAIHVvXxunW7SBrDhEglQZBbKJEk5kT0mtKoOD1JMrSu1xuTKEBahWRbqHsXclaXjoBADb0kkjVEJu/Lh5hgYZnOjvlba8Ld7HCKePCVePoTJBdI4fvugnL8TsgK05aIskyY0hKI9L8KfqfGTl1lzOv2KoWD0KWwtAWPoGChZxmQ+nBli+gwYMzM1vAkP+aayLe0a1EQimlOalO762r0GXO0ks+UeXde2Z4e+8S/pf7pITEI/tP+MxJTALw9QUWEv9lKTk+jkbqxbsh8nfBUapfKqYn0eidpwq2AzVp3juYl7//fKnaPhJD9gs=</item>
+    </array>
+    <array name="ui_com_google_android_gms_fonts_certs_prod">
+        <item>MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK</item>
+    </array>
+</resources>

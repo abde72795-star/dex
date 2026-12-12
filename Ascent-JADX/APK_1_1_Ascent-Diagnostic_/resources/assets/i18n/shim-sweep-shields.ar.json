@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "تم إغلاق «حظر جزء». لم يُخفَ أي شيء.",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "يحظر الإعلانات وأدوات التتبّع من المواقع الأخرى، ويسمح لكل موقع بتحميل ملفاته الخاصة. يُصلح معظم المواقع التي تتعطّل.",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "لا يتم حظر أو إخفاء أي شيء، إلا على المواقع التي لها إعدادها الخاص.",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "يحظر كل إعلان وأداة تتبّع تذكرها قوائم الفلترة، بما فيها تلك التي يقدّمها الموقع بنفسه."
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:title="@string/safe_browsing_standard_protection_subtitle"
+        android:key="subtitle"
+        app:allowDividerBelow="false"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/safe_browsing_standard_protection_extended_reporting_title"
+        android:key="extended_reporting"
+        android:summary="@string/safe_browsing_standard_protection_extended_reporting_summary"
+        app:allowDividerBelow="false"/>
+</PreferenceScreen>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.components.browser_ui.settings.TextMessagePreference android:key="parent_account_category"/>
+    <org.chromium.chrome.browser.sync.settings.IdentityErrorCardPreference
+        android:key="identity_error_card"
+        app:isPreferenceVisible="false"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreferenceCategory
+        android:title="@string/account_management_title"
+        android:key="accounts_category"/>
+    <Preference
+        android:layout="@layout/horizontal_divider"
+        android:key="sign_out_divider"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+        android:title="@string/account_management_sign_out"
+        android:key="sign_out"/>
+</PreferenceScreen>

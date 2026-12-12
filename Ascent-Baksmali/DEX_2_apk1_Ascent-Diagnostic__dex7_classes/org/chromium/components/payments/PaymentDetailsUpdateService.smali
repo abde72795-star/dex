@@ -1,0 +1,15 @@
+.class public Lorg/chromium/components/payments/PaymentDetailsUpdateService;
+.super Lu1p;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    const-string v0, "q0j"
+
+    invoke-direct {p0, v0}, Lu1p;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method

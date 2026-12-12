@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.MaterialCardViewNoShadow xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/account_menu_promo_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/account_menu_card_margin_top"
+    android:layout_marginBottom="@dimen/account_menu_card_margin_bottom"
+    android:layout_marginHorizontal="@dimen/account_menu_card_margin_horizontal"
+    app:cornerRadius="@dimen/account_menu_containment_corner_radius"
+    style="@style/MaterialCardStyle">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/account_menu_card_padding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/account_menu_promo_avatar"
+            android:background="@drawable/oval_surface_0"
+            android:padding="14dp"
+            android:layout_width="@dimen/account_menu_avatar_size"
+            android:layout_height="@dimen/account_menu_avatar_size"
+            android:src="@drawable/account_circle"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            app:tint="@color/default_icon_color_accent1_tint_list"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:gravity="center"
+            android:id="@+id/account_menu_promo_description"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/account_menu_promo_card_description"/>
+        <org.chromium.p044ui.widget.ButtonCompat
+            android:id="@+id/account_menu_signin_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/sign_in_to_chrome"
+            style="@style/FilledButton"/>
+    </LinearLayout>
+</org.chromium.components.browser_ui.widget.MaterialCardViewNoShadow>

@@ -1,0 +1,20 @@
+package p000;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class wmb implements Function1 {
+
+    /* JADX INFO: renamed from: c */
+    public /* synthetic */ String f95107c;
+
+    @Override // kotlin.jvm.functions.Function1
+    public final Object invoke(Object obj) {
+        scn scnVar = (scn) obj;
+        ocn.m31360f(this.f95107c, scnVar);
+        ocn.m31367m(scnVar, 5);
+        return Unit.INSTANCE;
+    }
+}

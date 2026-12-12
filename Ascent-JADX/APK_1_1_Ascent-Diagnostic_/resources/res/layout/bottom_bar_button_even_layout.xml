@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="center_vertical"
+    android:background="?android:attr/actionBarItemBackground"
+    android:padding="@dimen/google_bottom_bar_button_padding"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/google_bottom_bar_button_size"
+    android:layout_marginTop="@dimen/google_bottom_bar_button_margin_vertical"
+    android:layout_marginBottom="@dimen/google_bottom_bar_button_margin_vertical"
+    android:scaleType="centerInside"
+    android:layout_weight="1"
+    android:contentDescription="@null"
+    android:importantForAccessibility="yes"/>

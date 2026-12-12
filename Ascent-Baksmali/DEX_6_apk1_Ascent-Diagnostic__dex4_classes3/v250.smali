@@ -1,0 +1,57 @@
+.class public final Lv250;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lo9x;
+
+
+# static fields
+.field public static final a:Lv250;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    new-instance v0, Lv250;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Lv250;->a:Lv250;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(I)Z
+    .registers 3
+
+    const/4 p0, 0x1
+
+    if-eqz p1, :cond_12
+
+    if-eq p1, p0, :cond_12
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_12
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_12
+
+    const/4 v0, 0x4
+
+    if-eq p1, v0, :cond_12
+
+    const/4 v0, 0x5
+
+    if-eq p1, v0, :cond_12
+
+    const/4 p0, 0x0
+
+    :cond_12
+    return p0
+.end method

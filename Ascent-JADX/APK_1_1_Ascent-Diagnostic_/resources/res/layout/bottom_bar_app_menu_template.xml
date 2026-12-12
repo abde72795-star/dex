@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.ui.bottombar.BottomBarAppMenu xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/BottomToolbarButton">
+    <org.chromium.p044ui.widget.ChromeImageButton
+        android:id="@+id/bottom_bar_menu_image_button"
+        android:background="@null"
+        android:focusable="false"
+        android:clickable="false"
+        android:duplicateParentState="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="center"
+        android:importantForAccessibility="no"/>
+    <ImageView
+        android:id="@+id/menu_badge"
+        android:background="@null"
+        android:focusable="false"
+        android:visibility="invisible"
+        android:clickable="false"
+        android:duplicateParentState="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="center"
+        android:importantForAccessibility="no"/>
+</org.chromium.chrome.browser.ui.bottombar.BottomBarAppMenu>

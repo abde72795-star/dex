@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/list_content"
+    android:paddingTop="@dimen/min_touch_target_size"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.recyclerview.widget.RecyclerView
+        android:orientation="vertical"
+        android:id="@+id/appfilter_item_list"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+    <View
+        android:importantForAccessibility="no"
+        android:layout_marginStart="@dimen/list_item_default_margin"
+        android:layout_marginEnd="@dimen/list_item_default_margin"
+        style="@style/HorizontalDivider"/>
+    <TextView
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/close_button"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/min_touch_target_size"
+        android:text="@string/close"
+        style="@style/TextButton"/>
+</LinearLayout>

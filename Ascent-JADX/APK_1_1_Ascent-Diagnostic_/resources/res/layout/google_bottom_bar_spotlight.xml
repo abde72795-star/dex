@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:id="@+id/google_bottom_bar_container"
+    android:background="@color/google_bottom_bar_background_color"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/google_bottom_bar_buttons_container_height"
+    android:baselineAligned="false"
+    android:paddingStart="@dimen/google_bottom_bar_padding"
+    android:paddingEnd="@dimen/google_bottom_bar_padding">
+    <LinearLayout
+        android:gravity="end"
+        android:layout_gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/google_bottom_bar_non_spotlit_buttons_container"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"/>
+</LinearLayout>

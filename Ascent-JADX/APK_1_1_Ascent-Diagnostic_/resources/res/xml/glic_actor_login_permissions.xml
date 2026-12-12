@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:title="@string/settings_glic_actor_login_permissions_section_title">
+    <org.chromium.components.browser_ui.settings.ChromeBasePreferenceCategory
+        android:title="@string/settings_glic_login_permissions_page_title"
+        android:key="actor_login_permissions_category">
+        <org.chromium.components.browser_ui.settings.TextMessagePreference
+            android:key="actor_login_permissions_description"
+            android:summary="@string/settings_glic_login_permissions_page_description"/>
+        <org.chromium.components.browser_ui.settings.CardPreference
+            android:key="actor_login_permissions_empty"
+            app:allowDividerAbove="false"
+            app:allowDividerBelow="false"
+            app:backgroundColor="?attr/colorSurfaceContainerHighest"
+            app:backgroundStyle="card"
+            app:isPreferenceVisible="false"/>
+        <org.chromium.components.browser_ui.settings.CardPreference
+            android:key="actor_login_permissions_managed"
+            app:allowDividerAbove="false"
+            app:allowDividerBelow="false"
+            app:backgroundColor="?attr/colorSurfaceContainerHighest"
+            app:backgroundStyle="card"
+            app:isPreferenceVisible="false"/>
+    </org.chromium.components.browser_ui.settings.ChromeBasePreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="?attr/selectableItemBackground"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/page_info_popup_padding_sides"
+    android:paddingVertical="@dimen/page_info_popup_padding_vertical">
+    <ImageView
+        android:id="@+id/page_info_row_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="24dp"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+            android:id="@+id/page_info_row_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:id="@+id/page_info_row_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:leading="@dimen/text_size_medium_leading"/>
+    </LinearLayout>
+</LinearLayout>

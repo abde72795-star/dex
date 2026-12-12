@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="8dp"
+        android:importantForAccessibility="no"
+        app:srcCompat="@drawable/chrome_sync_logo"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.Headline.Primary"
+        android:gravity="center_horizontal"
+        android:id="@+id/account_picker_confirm_management_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/sign_in_managed_account"/>
+    <org.chromium.p044ui.widget.TextViewWithLeading
+        android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+        android:gravity="center_horizontal"
+        android:id="@+id/account_picker_confirm_management_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        app:leading="@dimen/text_size_medium_leading"/>
+    <org.chromium.components.browser_ui.widget.DualControlLayout
+        android:id="@+id/account_picker_confirm_management_button_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"/>
+</LinearLayout>

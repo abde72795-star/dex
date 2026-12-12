@@ -1,0 +1,17 @@
+.class public interface abstract Lcom/google/protobuf/DescriptorProtos$FeatureSet$ProtoLimitsFeatureOrBuilder;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lcom/google/protobuf/MessageLiteOrBuilder;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/protobuf/DescriptorProtos$FeatureSet;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "ProtoLimitsFeatureOrBuilder"
+.end annotation

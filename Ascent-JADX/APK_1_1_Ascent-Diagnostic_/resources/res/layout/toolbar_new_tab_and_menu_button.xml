@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView
+        android:id="@+id/toolbar_new_tab_button"
+        android:layout_height="@dimen/min_touch_target_size"
+        android:src="@drawable/plus"
+        android:contentDescription="@string/bottom_tab_grid_new_tab"
+        app:tint="@color/default_icon_color_tint_list"
+        style="@style/ToolbarHoverableButton"/>
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/toolbar_menu_button"
+        android:layout_height="@dimen/min_touch_target_size"
+        android:src="@drawable/ic_more_vert_24dp"
+        android:contentDescription="@string/accessibility_toolbar_btn_menu"
+        app:tint="@color/default_icon_color_tint_list"
+        style="@style/ToolbarMenuButton"/>
+</merge>

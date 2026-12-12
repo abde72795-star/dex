@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.text.TextViewWithCompoundDrawables xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:drawableHeight="@dimen/account_menu_item_icon_size"
+    app:drawableWidth="@dimen/account_menu_item_icon_size"
+    style="@style/AccountMenuControlRow"/>

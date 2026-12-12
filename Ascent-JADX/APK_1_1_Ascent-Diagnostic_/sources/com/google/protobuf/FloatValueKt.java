@@ -1,0 +1,62 @@
+package com.google.protobuf;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(m27348d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u0003B\u0007\b\u0002¢\u0006\u0002\u0010\u0002¨\u0006\u0004"}, m27349d2 = {"Lcom/google/protobuf/FloatValueKt;", "", "()V", "Dsl", "java_kotlin-lite-well_known_protos_kotlin_lite"}, m27350k = 1, m27351mv = {1, 8, 0}, m27353xi = 48)
+public final class FloatValueKt {
+    public static final FloatValueKt INSTANCE = new FloatValueKt();
+
+    /* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27348d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000b\u001a\u00020\fH\u0001J\u0006\u0010\r\u001a\u00020\u000eR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00068G@GX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u0010"}, m27349d2 = {"Lcom/google/protobuf/FloatValueKt$Dsl;", "", "_builder", "Lcom/google/protobuf/FloatValue$Builder;", "(Lcom/google/protobuf/FloatValue$Builder;)V", "value", "", "getValue", "()F", "setValue", "(F)V", "_build", "Lcom/google/protobuf/FloatValue;", "clearValue", "", "Companion", "java_kotlin-lite-well_known_protos_kotlin_lite"}, m27350k = 1, m27351mv = {1, 8, 0}, m27353xi = 48)
+    public static final class Dsl {
+
+        /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+        public static final Companion INSTANCE = new Companion(null);
+        private final FloatValue.Builder _builder;
+
+        /* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+        @Metadata(m27348d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0001¨\u0006\u0007"}, m27349d2 = {"Lcom/google/protobuf/FloatValueKt$Dsl$Companion;", "", "()V", "_create", "Lcom/google/protobuf/FloatValueKt$Dsl;", "builder", "Lcom/google/protobuf/FloatValue$Builder;", "java_kotlin-lite-well_known_protos_kotlin_lite"}, m27350k = 1, m27351mv = {1, 8, 0}, m27353xi = 48)
+        public static final class Companion {
+            private Companion() {
+            }
+
+            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            public final /* synthetic */ Dsl _create(FloatValue.Builder builder) {
+                return new Dsl(builder, null);
+            }
+        }
+
+        private Dsl(FloatValue.Builder builder) {
+            this._builder = builder;
+        }
+
+        public /* synthetic */ Dsl(FloatValue.Builder builder, DefaultConstructorMarker defaultConstructorMarker) {
+            this(builder);
+        }
+
+        public final /* synthetic */ FloatValue _build() {
+            return this._builder.build();
+        }
+
+        public final void clearValue() {
+            this._builder.clearValue();
+        }
+
+        public final float getValue() {
+            return this._builder.getValue();
+        }
+
+        public final void setValue(float f) {
+            this._builder.setValue(f);
+        }
+    }
+
+    private FloatValueKt() {
+    }
+}

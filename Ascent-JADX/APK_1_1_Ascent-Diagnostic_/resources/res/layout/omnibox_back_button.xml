@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.p044ui.widget.ChromeImageButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/omnibox_back_button"
+    android:background="@null"
+    android:padding="0dp"
+    android:visibility="gone"
+    android:layout_width="@dimen/min_touch_target_size"
+    android:layout_height="match_parent"
+    android:src="@drawable/btn_back"
+    android:scaleType="centerInside"
+    android:minHeight="@dimen/min_touch_target_size"
+    android:contentDescription="@string/accessibility_toolbar_btn_back"
+    android:tooltipText="@string/accessibility_toolbar_btn_back"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toStartOf="@+id/location_bar_status"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:tint="@color/default_icon_color_tint_list"/>

@@ -1,0 +1,87 @@
+.class public final Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public final a:Lkotlin/reflect/KClass;
+
+
+# direct methods
+.method public constructor <init>(Lkotlin/reflect/KClass;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkotlin/reflect/KClass<",
+            "+",
+            "Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtension;",
+            ">;)V"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;->a:Lkotlin/reflect/KClass;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .registers 3
+
+    instance-of v0, p1, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;
+
+    if-eqz v0, :cond_12
+
+    check-cast p1, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;
+
+    iget-object p1, p1, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;->a:Lkotlin/reflect/KClass;
+
+    iget-object p0, p0, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;->a:Lkotlin/reflect/KClass;
+
+    invoke-static {p0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_12
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_12
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public hashCode()I
+    .registers 1
+
+    iget-object p0, p0, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;->a:Lkotlin/reflect/KClass;
+
+    invoke-interface {p0}, Lkotlin/reflect/KClass;->hashCode()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 1
+
+    iget-object p0, p0, Lkotlin/reflect/jvm/internal/impl/km/internal/extensions/KmExtensionType;->a:Lkotlin/reflect/KClass;
+
+    invoke-static {p0}, Lkotlin/jvm/JvmClassMappingKt;->getJavaClass(Lkotlin/reflect/KClass;)Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method

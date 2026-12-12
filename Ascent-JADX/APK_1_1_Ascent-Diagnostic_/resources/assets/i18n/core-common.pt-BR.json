@@ -1,0 +1,19 @@
+{
+ "%1$s (Error %2$s)": "%1$s (Erro %2$s)",
+ "%1$sK": "%1$s mil",
+ "%1$sM": "%1$s mi",
+ "%1$sB": "%1$s bi",
+ "%1$s KB": "%1$s KB",
+ "%1$s MB": "%1$s MB",
+ "%1$s GB": "%1$s GB",
+ "%1$s s": "%1$s s",
+ "%1$s min": "%1$s min",
+ "%1$s h": "%1$s h",
+ "%1$s days": "%1$s dias",
+ "Close": "Fechar",
+ "%1$s: %2$s at the left, %3$s at the right": "%1$s: %2$s à esquerda, %3$s à direita",
+ "%1$s: %2$s at the right, %3$s at the left": "%1$s: %2$s à direita, %3$s à esquerda",
+ "What's new": "Novidades",
+ "Version %1$s": "Versão %1$s",
+ "See all changes": "Ver todas as mudanças"
+}

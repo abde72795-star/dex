@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.data_sharing.ui.shared_image_tiles.SharedImageTilesView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:id="@+id/dialog_data_sharing_shared_image_tiles"
+    android:clipToPadding="false"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingEnd="@dimen/shared_image_tiles_overlap_margin">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/last_tile_container"
+        android:background="@drawable/round_image_filled"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/shared_image_tiles_icon_total_height"
+        android:minWidth="@dimen/shared_image_tiles_icon_total_height"
+        android:layout_marginEnd="@dimen/shared_image_tiles_overlap_margin_negative">
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextAccentMediumThick.Primary"
+            android:id="@+id/tiles_count"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxHeight="@dimen/shared_image_tiles_icon_total_height"
+            android:paddingStart="@dimen/shared_image_tiles_text_padding"
+            android:paddingEnd="@dimen/shared_image_tiles_text_padding"/>
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/shared_image_tiles_manage"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_person_manage_24dp"
+            android:scaleType="centerInside"
+            android:contentDescription="@string/collaboration_manage_icon"
+            app:tint="@color/default_icon_color_secondary_tint_list"/>
+    </LinearLayout>
+</org.chromium.chrome.browser.data_sharing.ui.shared_image_tiles.SharedImageTilesView>

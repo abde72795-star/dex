@@ -1,0 +1,71 @@
+package com.applovin.sdk;
+
+import android.content.Context;
+import com.applovin.impl.sdk.AppLovinSdkInitializationConfigurationImpl;
+import com.applovin.mediation.MaxSegmentCollection;
+import java.util.List;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes.dex */
+public interface AppLovinSdkInitializationConfiguration {
+
+    /* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    public interface Builder {
+        AppLovinSdkInitializationConfiguration build();
+
+        List<String> getAdUnitIds();
+
+        String getMediationProvider();
+
+        String getPluginVersion();
+
+        String getSdkKey();
+
+        MaxSegmentCollection getSegmentCollection();
+
+        List<String> getTestDeviceAdvertisingIds();
+
+        boolean isExceptionHandlerEnabled();
+
+        Builder setAdUnitIds(List<String> list);
+
+        Builder setExceptionHandlerEnabled(boolean z);
+
+        Builder setMediationProvider(String str);
+
+        Builder setPluginVersion(String str);
+
+        Builder setSegmentCollection(MaxSegmentCollection maxSegmentCollection);
+
+        Builder setTestDeviceAdvertisingIds(List<String> list);
+    }
+
+    static Builder builder(String str) {
+        return builder(str, "");
+    }
+
+    @Deprecated
+    static Builder builder(String str, Context context) {
+        return builder(str, "");
+    }
+
+    static Builder builder(String str, String str2) {
+        return new AppLovinSdkInitializationConfigurationImpl.BuilderImpl(str, str2);
+    }
+
+    List<String> getAdUnitIds();
+
+    String getAxonEventKey();
+
+    String getMediationProvider();
+
+    String getPluginVersion();
+
+    String getSdkKey();
+
+    MaxSegmentCollection getSegmentCollection();
+
+    List<String> getTestDeviceAdvertisingIds();
+
+    boolean isExceptionHandlerEnabled();
+}

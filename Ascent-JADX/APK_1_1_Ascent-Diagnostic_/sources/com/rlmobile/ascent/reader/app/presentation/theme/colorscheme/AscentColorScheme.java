@@ -1,0 +1,28 @@
+package com.rlmobile.ascent.reader.app.presentation.theme.colorscheme;
+
+import kotlin.Metadata;
+import p000.gv4;
+import p000.yu4;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(m27348d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0005\u001a\u00020\u00048\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0005\u0010\u0006\u001a\u0004\b\u0007\u0010\bR\u001a\u0010\t\u001a\u00020\u00048\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\t\u0010\u0006\u001a\u0004\b\n\u0010\b¨\u0006\u000b"}, m27349d2 = {"Lcom/rlmobile/ascent/reader/app/presentation/theme/colorscheme/AscentColorScheme;", "Lcom/rlmobile/ascent/reader/app/presentation/theme/colorscheme/BaseColorScheme;", "<init>", "()V", "Lyu4;", "darkScheme", "Lyu4;", "getDarkScheme", "()Lyu4;", "lightScheme", "getLightScheme", "app"}, m27350k = 1, m27351mv = {2, 4, 0}, m27353xi = 48)
+public final class AscentColorScheme extends BaseColorScheme {
+    public static final int $stable = 0;
+    public static final AscentColorScheme INSTANCE = new AscentColorScheme();
+    private static final yu4 darkScheme = gv4.m21694c(-24272913184063488L, -67785647766634496L, -59877865650388992L, -11572385652146176L, -54222944204750848L, -10774269059399680L, -55409613603864576L, -49755838914494464L, -2857686555164672L, -31852143187066880L, -71994805911027712L, -63232673195229184L, -23939941549473792L, -66120106693885952L, -8193663729401856L, -66120106693885952L, -8193663729401856L, -63858364030910464L, -17232851900563456L, -24272913184063488L, -8193663729401856L, -66120106693885952L, -82828444303360L, -42502700008472576L, -30680729511788544L, -40862318854144L, -32492106199072768L, -53402940458663936L, 0, 0, -63858364030910464L, -61314046879596544L, -58487150944976896L, -64706104675794944L, -67533000610414592L, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 805306368, 65528);
+    private static final yu4 lightScheme = gv4.m21697f(-54222944204750848L, -4294967296L, -11572385652146176L, -68927035325546496L, -24272913184063488L, -37615950643593216L, -4294967296L, -2857686555164672L, -59080938763583488L, -58971966853349376L, -4294967296L, -23939941549473792L, -72021250024669184L, -1412885326594048L, -64708320878919680L, -1412885326594048L, -64708320878919680L, -4801610228170752L, -53402940458663936L, -54222944204750848L, -58774162134532096L, -3957193887973376L, -19674549398274048L, -4294967296L, -40862318854144L, -53761711961800704L, -39839158859988992L, -17232851900563456L, 0, 0, -4801610228170752L, -6497082928005120L, -8192555627839488L, -3108353731461120L, -4294967296L, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 805306368, 65528);
+
+    private AscentColorScheme() {
+    }
+
+    @Override // com.rlmobile.ascent.reader.app.presentation.theme.colorscheme.BaseColorScheme
+    public yu4 getDarkScheme() {
+        return darkScheme;
+    }
+
+    @Override // com.rlmobile.ascent.reader.app.presentation.theme.colorscheme.BaseColorScheme
+    public yu4 getLightScheme() {
+        return lightScheme;
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/account_row_background_rounded_all"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/safety_fre_card_gap"
+    android:minHeight="@dimen/safety_fre_card_height"
+    android:paddingHorizontal="@dimen/safety_fre_card_padding_horizontal"
+    android:paddingVertical="@dimen/safety_fre_card_padding_vertical">
+    <ImageView
+        android:id="@+id/card_icon"
+        android:layout_width="@dimen/safety_fre_card_icon_size"
+        android:layout_height="@dimen/safety_fre_card_icon_size"
+        android:importantForAccessibility="no"
+        android:layout_marginEnd="@dimen/safety_fre_card_padding_horizontal"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+        <TextView
+            android:textAppearance="@style/TextAppearance.Headline2Thick.Primary"
+            android:id="@+id/card_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+            android:id="@+id/card_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/safety_fre_card_subtitle_margin_top"/>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/card_chevron"
+        android:layout_width="@dimen/safety_fre_card_chevron_size"
+        android:layout_height="@dimen/safety_fre_card_chevron_size"
+        android:src="@drawable/outline_chevron_right_24dp"
+        android:importantForAccessibility="no"
+        android:layout_marginStart="@dimen/safety_fre_card_padding_horizontal"
+        app:tint="?attr/colorOnSurfaceVariant"/>
+</LinearLayout>

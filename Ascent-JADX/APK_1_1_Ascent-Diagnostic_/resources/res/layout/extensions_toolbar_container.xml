@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="?attr/toolbarButtonHeight"
+    android:layout_marginVertical="?attr/toolbarButtonMarginVertical">
+    <org.chromium.chrome.browser.toolbar.extensions.ExtensionActionListRecyclerView
+        android:layout_gravity="end"
+        android:orientation="horizontal"
+        android:id="@+id/extension_action_list"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.ExtensionsRequestAccessButton"
+        android:gravity="center"
+        android:id="@+id/extensions_request_access_button"
+        android:background="@drawable/extension_request_access_button_bg"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingStart="@dimen/extensions_request_access_button_padding_start"
+        android:paddingEnd="@dimen/extensions_request_access_button_padding_end"
+        android:layout_marginEnd="@dimen/extensions_request_access_button_margin_end"/>
+    <org.chromium.p044ui.listmenu.ListMenuButton
+        android:id="@+id/extensions_menu_button"
+        android:layout_width="@dimen/toolbar_button_width"
+        android:layout_height="match_parent"
+        android:src="@drawable/chrome_extension"
+        android:tooltipText="@string/acc_name_extensions_button"
+        app:menuVerticalOverlapAnchor="false"
+        app:tint="@color/default_icon_color_tint_list"
+        style="@style/ToolbarHoverableButton"/>
+</LinearLayout>

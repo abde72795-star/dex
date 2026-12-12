@@ -1,0 +1,10 @@
+{
+ "Google, with each balloon read beside the ones around it. The text, and the words found in pictures, go to Google; nothing else about the page is sent.": "Google，每个气泡都会结合周围的气泡一起翻译。文字和图片中识别出的文字会发送给 Google；不会发送页面的其他内容。",
+ "Microsoft Translator: natural with everyday speech. The text goes to Microsoft; if it fails, Google is asked.": "Microsoft 翻译：日常口语自然流畅。文字会发送给 Microsoft；失败时改用 Google。",
+ "Yandex: good for Russian and Turkish, weaker for Korean and Chinese. The text goes to Yandex; if it fails, Google is asked.": "Yandex：俄语和土耳其语效果好，韩语和中文较弱。文字会发送给 Yandex；失败时改用 Google。",
+ "Papago, by Naver: the best with Korean, good with Japanese. The text goes to Naver in Korea; if it fails, Google is asked.": "Naver 的 Papago：韩语最佳，日语也不错。文字会发送给韩国的 Naver；失败时改用 Google。",
+ "DeepL: the most natural dialogue, a few balloons at a time. The text goes to DeepL in Germany; if it fails, Google is asked.": "DeepL：对白最自然，每次翻译几个气泡。文字会发送给德国的 DeepL；失败时改用 Google。",
+ "Caiyun: good with Chinese and Japanese, weaker with Korean. The text goes to ColorfulClouds in China; if it fails, Google is asked.": "彩云小译：中文和日语效果好，韩语较弱。文字会发送给中国的彩云科技（ColorfulClouds）；失败时改用 Google。",
+ "%1$s does not translate into %2$s, so Google will.": "%1$s 不支持翻译成%2$s，因此将由 Google 翻译。",
+ "%1$s does not translate from %2$s, so Google will.": "%1$s 不支持从%2$s翻译，因此将由 Google 翻译。"
+}

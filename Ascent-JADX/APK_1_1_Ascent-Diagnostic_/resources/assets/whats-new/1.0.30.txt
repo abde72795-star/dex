@@ -1,0 +1,45 @@
+<en-US>
+• Fixed: on slower phones the browser could freeze, or show "isn't responding", just after opening.
+• Fewer freezes while pictures are translated, when opening the menu and while pages load.
+• Fixed crashes: in the Reader on some phones, when a site plays audio or video, and when closing the last Incognito tab.
+</en-US>
+<ar>
+• تم الإصلاح: على الهواتف الأبطأ كان المتصفح قد يتجمّد أو تظهر رسالة «لا يستجيب» بعد فتحه مباشرة.
+• تجمّد أقل أثناء ترجمة الصور، وعند فتح القائمة، وأثناء تحميل الصفحات.
+• إصلاح أعطال: في القارئ على بعض الهواتف، وعندما يشغّل موقع صوتًا أو فيديو، وعند إغلاق آخر علامة تبويب متخفية.
+</ar>
+<hi-IN>
+• सुधार: धीमे फ़ोन पर ब्राउज़र खुलते ही अटक सकता था या "जवाब नहीं दे रहा" दिखा सकता था।
+• तस्वीरों के अनुवाद के दौरान, मेन्यू खोलते समय और पेज लोड होते समय अब कम अटकता है।
+• क्रैश ठीक किए गए: कुछ फ़ोन पर रीडर में, किसी साइट पर ऑडियो या वीडियो चलते समय, और आख़िरी गुप्त टैब बंद करते समय।
+</hi-IN>
+<id>
+• Diperbaiki: di ponsel yang lebih lambat, browser bisa macet atau menampilkan "tidak merespons" tepat setelah dibuka.
+• Lebih jarang macet saat gambar diterjemahkan, saat membuka menu, dan saat halaman dimuat.
+• Perbaikan crash: di Pembaca pada beberapa ponsel, saat situs memutar audio atau video, dan saat menutup tab Samaran terakhir.
+</id>
+<pt-BR>
+• Corrigido: em celulares mais lentos, o navegador podia travar ou mostrar "não está respondendo" logo depois de abrir.
+• Menos travamentos ao traduzir imagens, ao abrir o menu e enquanto as páginas carregam.
+• Falhas corrigidas: no Leitor em alguns celulares, quando um site toca áudio ou vídeo e ao fechar a última guia anônima.
+</pt-BR>
+<th>
+• แก้ไขแล้ว: บนมือถือที่ช้า เบราว์เซอร์อาจค้างหรือขึ้นข้อความ "ไม่ตอบสนอง" ทันทีหลังเปิด
+• ค้างน้อยลงขณะแปลรูปภาพ เมื่อเปิดเมนู และขณะโหลดหน้าเว็บ
+• แก้ไขการแครช: ในโปรแกรมอ่านบนมือถือบางรุ่น เมื่อเว็บไซต์เล่นเสียงหรือวิดีโอ และเมื่อปิดแท็บไม่ระบุตัวตนแท็บสุดท้าย
+</th>
+<tr-TR>
+• Düzeltildi: yavaş telefonlarda tarayıcı açıldıktan hemen sonra donabiliyor veya "yanıt vermiyor" uyarısı çıkabiliyordu.
+• Resimler çevrilirken, menü açılırken ve sayfalar yüklenirken daha az donma.
+• Çökmeler düzeltildi: bazı telefonlarda Okuyucu'da, bir site ses veya video oynatırken ve son Gizli sekme kapatılırken.
+</tr-TR>
+<vi>
+• Đã sửa: trên điện thoại chậm, trình duyệt có thể bị treo hoặc báo "không phản hồi" ngay sau khi mở.
+• Ít bị treo hơn khi dịch hình ảnh, khi mở menu và khi trang đang tải.
+• Đã sửa lỗi văng ứng dụng: trong Trình đọc trên một số điện thoại, khi trang web phát âm thanh hoặc video, và khi đóng thẻ Ẩn danh cuối cùng.
+</vi>
+<zh-CN>
+• 已修复：在较慢的手机上，浏览器刚打开时可能卡住或提示“无响应”。
+• 翻译图片时、打开菜单时和加载页面时更少卡顿。
+• 修复崩溃：在部分手机上的阅读器中、网站播放音频或视频时，以及关闭最后一个无痕标签页时。
+</zh-CN>

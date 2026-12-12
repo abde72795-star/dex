@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.MaterialSwitchWithText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ntp_cards_list_item_text_with_switch"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ntp_customization_feed_margin_top"
+    android:paddingHorizontal="@dimen/ntp_customization_edit_icon_margin"/>

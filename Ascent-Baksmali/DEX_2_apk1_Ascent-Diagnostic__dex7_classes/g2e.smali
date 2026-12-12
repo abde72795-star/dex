@@ -1,0 +1,28 @@
+.class public final Lg2e;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# instance fields
+.field public synthetic c:Lcom/google/common/util/concurrent/ListenableFuture;
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+
+    check-cast p1, Ljava/lang/Throwable;
+
+    iget-object p0, p0, Lg2e;->c:Lcom/google/common/util/concurrent/ListenableFuture;
+
+    const/4 p1, 0x0
+
+    invoke-interface {p0, p1}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+.end method

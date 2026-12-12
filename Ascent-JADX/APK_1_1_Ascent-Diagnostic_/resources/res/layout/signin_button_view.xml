@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.toolbar.signin_button.SigninButtonView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/signin_button"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent">
+    <org.chromium.p044ui.listmenu.ListMenuButton
+        android:id="@+id/avatar_button"
+        android:visibility="gone"
+        android:layout_width="@dimen/signin_button_width"
+        app:tint="@color/default_icon_color_tint_list"
+        style="@style/ToolbarHoverableButton"/>
+    <org.chromium.p044ui.widget.ButtonCompat
+        android:id="@+id/signin_text_button"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:text="@string/signin_promo_sign_in"
+        android:importantForAutofill="no"
+        style="@style/TextButton"/>
+</org.chromium.chrome.browser.toolbar.signin_button.SigninButtonView>

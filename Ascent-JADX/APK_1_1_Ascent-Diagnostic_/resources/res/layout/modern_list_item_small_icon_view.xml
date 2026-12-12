@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/content"
+    style="@style/ListItemSmallIconContainer">
+    <ImageView
+        android:id="@+id/start_icon"
+        android:importantForAccessibility="no"
+        style="@style/ListItemSmallStartIcon"/>
+    <include layout="@layout/title_and_description_layout"/>
+    <org.chromium.p044ui.widget.ChromeImageButton
+        android:id="@+id/end_button"
+        android:visibility="gone"
+        style="@style/ListItemEndIcon"/>
+</LinearLayout>

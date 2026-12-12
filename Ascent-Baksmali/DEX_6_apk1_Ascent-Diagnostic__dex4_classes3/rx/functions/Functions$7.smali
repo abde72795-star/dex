@@ -1,0 +1,89 @@
+.class final Lrx/functions/Functions$7;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lrx/functions/FuncN;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lrx/functions/Functions;->fromFunc(Lrx/functions/Func6;)Lrx/functions/FuncN;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lrx/functions/FuncN<",
+        "TR;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field public synthetic c:Lrx/functions/Func6;
+
+
+# virtual methods
+.method public varargs call([Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 11
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "([",
+            "Ljava/lang/Object;",
+            ")TR;"
+        }
+    .end annotation
+
+    array-length v0, p1
+
+    const/4 v1, 0x6
+
+    if-ne v0, v1, :cond_1d
+
+    iget-object v2, p0, Lrx/functions/Functions$7;->c:Lrx/functions/Func6;
+
+    const/4 p0, 0x0
+
+    aget-object v3, p1, p0
+
+    const/4 p0, 0x1
+
+    aget-object v4, p1, p0
+
+    const/4 p0, 0x2
+
+    aget-object v5, p1, p0
+
+    const/4 p0, 0x3
+
+    aget-object v6, p1, p0
+
+    const/4 p0, 0x4
+
+    aget-object v7, p1, p0
+
+    const/4 p0, 0x5
+
+    aget-object v8, p1, p0
+
+    invoke-interface/range {v2 .. v8}, Lrx/functions/Func6;->call(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_1d
+    const-string p0, "Func6 expecting 6 arguments."
+
+    invoke-static {p0}, Lkhv;->x(Ljava/lang/String;)V
+
+    const/4 p0, 0x0
+
+    return-object p0
+.end method

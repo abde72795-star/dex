@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.p044ui.listmenu.ListMenuButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/more"
+    android:background="@drawable/default_icon_background"
+    android:layout_width="@dimen/min_touch_target_size"
+    android:layout_height="match_parent"
+    android:src="@drawable/ic_more_vert_24dp"
+    android:layout_marginEnd="4dp"
+    app:tint="@color/default_icon_color_tint_list"/>

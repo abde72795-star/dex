@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.suggestions.tile.tile_edit_dialog.CustomTileEditView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="0dp"
+            android:layout_marginHorizontal="22dp">
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/edit_shortcut_hint_name"
+                android:labelFor="@+id/name_field"
+                app:errorEnabled="true"
+                app:errorTextAppearance="@style/TextAppearance.ErrorCaption">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/name_field"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:inputType="textAutoCorrect"
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/edit_shortcut_hint_url"
+                android:labelFor="@+id/url_field"
+                app:errorEnabled="true"
+                app:errorTextAppearance="@style/TextAppearance.ErrorCaption">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/url_field"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </ScrollView>
+</org.chromium.chrome.browser.suggestions.tile.tile_edit_dialog.CustomTileEditView>

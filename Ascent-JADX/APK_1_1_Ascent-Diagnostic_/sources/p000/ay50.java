@@ -1,0 +1,49 @@
+package p000;
+
+import android.os.Bundle;
+import android.os.RemoteException;
+import com.google.android.gms.measurement.internal.zzr;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public final /* synthetic */ class ay50 implements Runnable {
+
+    /* JADX INFO: renamed from: c */
+    public /* synthetic */ uy50 f5094c;
+
+    /* JADX INFO: renamed from: d */
+    public /* synthetic */ AtomicReference f5095d;
+
+    /* JADX INFO: renamed from: e */
+    public /* synthetic */ zzr f5096e;
+
+    /* JADX INFO: renamed from: f */
+    public /* synthetic */ Bundle f5097f;
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        uy50 uy50Var = this.f5094c;
+        AtomicReference atomicReference = this.f5095d;
+        zzr zzrVar = this.f5096e;
+        Bundle bundle = this.f5097f;
+        synchronized (atomicReference) {
+            try {
+                c530 c530Var = uy50Var.f90509d;
+                if (c530Var != null) {
+                    c530Var.mo3623l4(zzrVar, bundle, new vq50(uy50Var, atomicReference));
+                    uy50Var.m37030s();
+                } else {
+                    xo30 xo30Var = uy50Var.f23349a.f72937f;
+                    pq40.m33333l(xo30Var);
+                    xo30Var.f98432f.m27315a("Failed to request trigger URIs; not connected to service");
+                }
+            } catch (RemoteException e) {
+                xo30 xo30Var2 = uy50Var.f23349a.f72937f;
+                pq40.m33333l(xo30Var2);
+                xo30Var2.f98432f.m27316b(e, "Failed to request trigger URIs; remote exception");
+                atomicReference.notifyAll();
+            }
+        }
+    }
+}

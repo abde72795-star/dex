@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.tasks.tab_management.TabCardLabelView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:background="@drawable/tab_label_background"
+    android:visibility="gone"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/tab_card_label_height"
+    android:elevation="@dimen/tab_card_label_elev"
+    android:paddingHorizontal="4dp"
+    android:clipToOutline="true">
+    <org.chromium.components.browser_ui.widget.async_image.AsyncImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/tab_label_icon"
+        android:background="@drawable/tab_label_icon_background"
+        android:visibility="gone"
+        android:layout_width="@dimen/tab_card_label_icon_size"
+        android:layout_height="@dimen/tab_card_label_icon_size"
+        android:importantForAccessibility="no"
+        android:clipToOutline="true"
+        app:cornerRadiusBottomEnd="@dimen/tab_card_label_icon_radius"
+        app:cornerRadiusBottomStart="@dimen/tab_card_label_icon_radius"
+        app:cornerRadiusTopEnd="@dimen/tab_card_label_icon_radius"
+        app:cornerRadiusTopStart="@dimen/tab_card_label_icon_radius"/>
+    <TextView
+        android:ellipsize="end"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/tab_label_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:layout_marginHorizontal="4dp"
+        style="@style/TextAppearance.TextSmall.Primary"/>
+</org.chromium.chrome.browser.tasks.tab_management.TabCardLabelView>

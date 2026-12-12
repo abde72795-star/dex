@@ -1,0 +1,44 @@
+.class public final synthetic Lab00;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lmy30;
+
+
+# instance fields
+.field public synthetic a:Landroid/net/Uri$Builder;
+
+
+# virtual methods
+.method public final a(Ljava/lang/Object;)Lcom/google/common/util/concurrent/ListenableFuture;
+    .registers 3
+
+    sget-object p1, La5z;->Pb:Lg4z;
+
+    sget-object v0, Lbry;->e:Lbry;
+
+    iget-object v0, v0, Lbry;->c:Ly4z;
+
+    invoke-virtual {v0, p1}, Ly4z;->a(Lh4z;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/String;
+
+    iget-object p0, p0, Lab00;->a:Landroid/net/Uri$Builder;
+
+    const-string v0, "12"
+
+    invoke-virtual {p0, p1, v0}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
+
+    invoke-virtual {p0}, Landroid/net/Uri$Builder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lxy30;->a(Ljava/lang/Object;)Lgz30;
+
+    move-result-object p0
+
+    return-object p0
+.end method

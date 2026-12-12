@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="QuickActionSearchWidget.SmallDinoButton" parent="@style/QuickActionSearchWidgetSmallButton">
+        <item name="android:visibility">2</item>
+    </style>
+    <style name="QuickActionSearchWidget.SmallLensButton" parent="@style/QuickActionSearchWidgetSmallButton">
+        <item name="android:visibility">2</item>
+    </style>
+</resources>

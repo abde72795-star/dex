@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.p044ui.widget.ViewLookupCachingFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <ImageButton
+        android:id="@+id/tab_strip_item_button"
+        android:contentDescription="@string/accessibility_tabstrip_btn_close_tab"
+        style="@style/BottomToolbarButton"/>
+    <ImageView
+        android:layout_gravity="top|right"
+        android:id="@+id/tab_strip_notification_bubble"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:layout_marginRight="8dp"
+        android:src="@drawable/tab_strip_item_notification_bubble"
+        android:importantForAccessibility="no"/>
+</org.chromium.p044ui.widget.ViewLookupCachingFrameLayout>

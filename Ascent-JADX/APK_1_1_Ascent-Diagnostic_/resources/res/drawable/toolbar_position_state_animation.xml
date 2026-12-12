@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_selected="true"
+        android:id="@+id/top"
+        android:drawable="@drawable/toolbar_on_top"/>
+    <item
+        android:state_selected="false"
+        android:id="@+id/bottom"
+        android:drawable="@drawable/toolbar_on_bottom"/>
+    <transition
+        android:drawable="@drawable/toolbar_position_top_to_bottom"
+        android:toId="@+id/bottom"
+        android:fromId="@+id/top"/>
+    <transition
+        android:drawable="@drawable/toolbar_position_bottom_to_top"
+        android:toId="@+id/top"
+        android:fromId="@+id/bottom"/>
+</animated-selector>

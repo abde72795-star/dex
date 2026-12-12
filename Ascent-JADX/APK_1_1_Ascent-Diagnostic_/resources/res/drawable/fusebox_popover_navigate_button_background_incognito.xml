@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/fusebox_popover_navigate_button_ripple_color_incognito">
+    <item
+        android:gravity="center"
+        android:id="@android:id/content"
+        android:height="@dimen/fusebox_popover_pill_button_bg_height"
+        android:width="@dimen/fusebox_popover_pill_button_bg_width">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/baseline_primary_80"/>
+            <corners android:radius="@dimen/fusebox_popover_pill_button_bg_corner_radius"/>
+        </shape>
+    </item>
+</ripple>

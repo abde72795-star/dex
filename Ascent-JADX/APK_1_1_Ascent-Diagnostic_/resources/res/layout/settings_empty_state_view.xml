@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingBottom="@dimen/settings_empty_view_bottom_padding"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:id="@+id/empty_state_content"
+        android:clipChildren="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp">
+        <ImageView
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/empty_state_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.Headline2Thick.Secondary"
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/empty_state_text_title"
+            android:paddingTop="@dimen/empty_state_heading_padding_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="@dimen/empty_state_text_width"
+            android:textAlignment="center"
+            app:leading="@dimen/headline2_size_leading"/>
+        <org.chromium.p044ui.widget.ButtonCompat
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/empty_state_text_description"
+            android:paddingTop="@dimen/empty_state_subheading_padding_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="@dimen/empty_state_text_width"
+            android:textAlignment="center"
+            style="@style/TextButton"/>
+    </LinearLayout>
+</ScrollView>

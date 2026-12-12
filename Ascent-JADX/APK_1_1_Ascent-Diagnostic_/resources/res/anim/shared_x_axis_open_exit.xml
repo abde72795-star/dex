@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <alpha
+        android:interpolator="@interpolator/m3_sys_motion_easing_standard_accelerate"
+        android:duration="@integer/shared_x_axis_exit_duration"
+        android:fillBefore="true"
+        android:fillAfter="true"
+        android:startOffset="0"
+        android:fromAlpha="1"
+        android:toAlpha="0"
+        android:fillEnabled="true"/>
+    <translate
+        android:interpolator="@interpolator/m3_sys_motion_easing_emphasized"
+        android:duration="@integer/shared_x_axis_transition_duration"
+        android:fillBefore="true"
+        android:fillAfter="true"
+        android:fromXDelta="0"
+        android:toXDelta="-25%"
+        android:fillEnabled="true"/>
+</set>

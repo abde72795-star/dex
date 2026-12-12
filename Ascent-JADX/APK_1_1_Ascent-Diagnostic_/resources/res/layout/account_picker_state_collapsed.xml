@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <include layout="@layout/account_picker_bottom_sheet_header"/>
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/account_picker_selected_account"
+        android:background="@drawable/account_row_background_rounded_all"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:foreground="?attr/selectableItemBackground"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:clipToOutline="true">
+        <include layout="@layout/account_row"/>
+        <ImageView
+            android:id="@+id/account_picker_selected_account_expand_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="16dp"
+            app:srcCompat="@drawable/ic_expand_more_black_24dp"
+            app:tint="?attr/colorOnSurfaceVariant"/>
+    </LinearLayout>
+    <include layout="@layout/account_picker_bottom_sheet_continue_button"/>
+    <org.chromium.p044ui.widget.ButtonCompat
+        android:id="@+id/account_picker_dismiss_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/signin_account_picker_dismiss_button"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        style="@style/TextButton"/>
+    <Space
+        android:id="@+id/account_picker_dismiss_button_gone_margin_space"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"/>
+</LinearLayout>

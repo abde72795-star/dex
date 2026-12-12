@@ -1,0 +1,45 @@
+.class public final Lwzh;
+.super Lh0i;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# static fields
+.field public static final c:Lwzh;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 3
+
+    new-instance v0, Lwzh;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, v1, v2, v2}, Lh0i;-><init>(III)V
+
+    sput-object v0, Lwzh;->c:Lwzh;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lr0i;Ld61;Lpmo;Lrfl;Lj0i;)V
+    .registers 6
+
+    const/4 p0, 0x0
+
+    invoke-virtual {p1, p0}, Lr0i;->b(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lkotlin/jvm/functions/Function0;
+
+    iget-object p1, p4, Lrfl;->g:Likg;
+
+    invoke-virtual {p1, p0}, Likg;->b(Ljava/lang/Object;)V
+
+    return-void
+.end method

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/_anim_history_enter__0_res_0x7f090019">
+    <target
+        android:name="arrow_head"
+        android:animation="@drawable/_anim_history_enter__1_res_0x7f09001a"/>
+</animated-vector>

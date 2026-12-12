@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="?attr/colorSurfaceContainerLow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <View style="@style/HorizontalDivider"/>
+    <org.chromium.chrome.browser.share.send_tab_to_self.ManageAccountDevicesLinkView
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/manage_account_devices_link"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="29dp"
+        android:paddingEnd="34dp"
+        app:showLink="true"/>
+</LinearLayout>

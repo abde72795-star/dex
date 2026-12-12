@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector>
+    <item>
+        <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+            <item android:drawable="@drawable/fastscroll_background"/>
+            <item
+                android:gravity="center"
+                android:height="24dp"
+                android:width="24dp"
+                android:drawable="@drawable/drag_indicator"
+                android:left="8dp"/>
+        </layer-list>
+    </item>
+</selector>

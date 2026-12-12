@@ -1,0 +1,61 @@
+.class public final Lht;
+.super Landroid/os/Handler;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public a:Ljava/lang/ref/WeakReference;
+
+
+# virtual methods
+.method public final handleMessage(Landroid/os/Message;)V
+    .registers 4
+
+    iget v0, p1, Landroid/os/Message;->what:I
+
+    const/4 v1, -0x3
+
+    if-eq v0, v1, :cond_17
+
+    const/4 v1, -0x2
+
+    if-eq v0, v1, :cond_17
+
+    const/4 v1, -0x1
+
+    if-eq v0, v1, :cond_17
+
+    const/4 p0, 0x1
+
+    if-eq v0, p0, :cond_f
+
+    return-void
+
+    :cond_f
+    iget-object p0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+
+    check-cast p0, Landroid/content/DialogInterface;
+
+    invoke-interface {p0}, Landroid/content/DialogInterface;->dismiss()V
+
+    return-void
+
+    :cond_17
+    iget-object v0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+
+    check-cast v0, Landroid/content/DialogInterface$OnClickListener;
+
+    iget-object p0, p0, Lht;->a:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/content/DialogInterface;
+
+    iget p1, p1, Landroid/os/Message;->what:I
+
+    invoke-interface {v0, p0, p1}, Landroid/content/DialogInterface$OnClickListener;->onClick(Landroid/content/DialogInterface;I)V
+
+    return-void
+.end method

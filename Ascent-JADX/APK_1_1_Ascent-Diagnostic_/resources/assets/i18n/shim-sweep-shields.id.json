@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "Blokir bagian ditutup. Tidak ada yang disembunyikan.",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "Memblokir iklan dan pelacak dari situs lain, dan mengizinkan setiap situs memuat filenya sendiri. Memperbaiki sebagian besar situs yang rusak.",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "Tidak ada yang diblokir atau disembunyikan, kecuali di situs dengan setelannya sendiri.",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "Memblokir setiap iklan dan pelacak yang disebut daftar filter, termasuk yang disajikan oleh situs itu sendiri."
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <fraction name="material_switch_scale_fraction">0.8</fraction>
+    <fraction name="menu_animation_pivot_x">95%</fraction>
+    <fraction name="menu_start_animation_pivot_x">5%</fraction>
+    <fraction name="omnibox_suggestion_bg_hover_overlay_fraction">8%</fraction>
+</resources>

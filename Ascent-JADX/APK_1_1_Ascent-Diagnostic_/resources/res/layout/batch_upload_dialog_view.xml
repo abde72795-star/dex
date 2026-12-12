@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:scrollbarStyle="outsideOverlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/AlertDialogContent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/batch_upload_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textDirection="locale">
+        <org.chromium.components.browser_ui.widget.MaterialSwitchWithTitleAndSummary
+            android:id="@+id/batch_upload_dialog_bookmarks"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <View
+            android:id="@+id/batch_upload_dialog_reading_list_top_separator"
+            android:visibility="gone"
+            style="@style/HorizontalDivider"/>
+        <org.chromium.components.browser_ui.widget.MaterialSwitchWithTitleAndSummary
+            android:id="@+id/batch_upload_dialog_reading_list"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <View
+            android:id="@+id/batch_upload_dialog_passwords_top_separator"
+            android:visibility="gone"
+            style="@style/HorizontalDivider"/>
+        <org.chromium.components.browser_ui.widget.MaterialSwitchWithTitleAndSummary
+            android:id="@+id/batch_upload_dialog_passwords"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

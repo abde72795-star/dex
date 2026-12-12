@@ -1,0 +1,71 @@
+package com.facebook.ads.redexgen.p014X;
+
+import com.google.common.collect.ParametricNullness;
+import java.util.Collection;
+import java.util.ConcurrentModificationException;
+import java.util.Iterator;
+
+/* JADX INFO: Add missing generic type declarations: [V] */
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes.dex
+ */
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.WC */
+/* JADX INFO: loaded from: assets.dex */
+public class C2565WC<V> implements Iterator<V> {
+    public final Collection<V> A00;
+    public final Iterator<V> A01;
+    public final /* synthetic */ C2563WA A02;
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    public C2565WC(final C2563WA this$1) {
+        this.A02 = this$1;
+        this.A00 = this.A02.A00;
+        this.A01 = AbstractC09034f.A05(this$1.A00);
+    }
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    public C2565WC(final C2563WA this$1, Iterator<V> delegateIterator) {
+        this.A02 = this$1;
+        this.A00 = this.A02.A00;
+        this.A01 = delegateIterator;
+    }
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    private final void A01() {
+        this.A02.A04();
+        if (this.A02.A00 == this.A00) {
+        } else {
+            throw new ConcurrentModificationException();
+        }
+    }
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    public final Iterator<V> A02() {
+        A01();
+        return this.A01;
+    }
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        A01();
+        return this.A01.hasNext();
+    }
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    @Override // java.util.Iterator
+    @ParametricNullness
+    public final V next() {
+        A01();
+        return this.A01.next();
+    }
+
+    /* JADX WARN: Generic types in debug info not equals: com.facebook.ads.redexgen.X.WC != com.google.common.collect.AbstractMapBasedMultimap<K, V>$WrappedCollection$WrappedIterator */
+    @Override // java.util.Iterator
+    public final void remove() {
+        this.A01.remove();
+        AbstractC09034f.A01(this.A02.A04);
+        this.A02.A05();
+    }
+}

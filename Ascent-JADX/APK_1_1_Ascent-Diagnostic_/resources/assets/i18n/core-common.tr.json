@@ -1,0 +1,19 @@
+{
+ "%1$s (Error %2$s)": "%1$s (Hata %2$s)",
+ "%1$sK": "%1$s B",
+ "%1$sM": "%1$s Mn",
+ "%1$sB": "%1$s Mr",
+ "%1$s KB": "%1$s KB",
+ "%1$s MB": "%1$s MB",
+ "%1$s GB": "%1$s GB",
+ "%1$s s": "%1$s sn",
+ "%1$s min": "%1$s dk",
+ "%1$s h": "%1$s sa",
+ "%1$s days": "%1$s gün",
+ "Close": "Kapat",
+ "%1$s: %2$s at the left, %3$s at the right": "%1$s: solda %2$s, sağda %3$s",
+ "%1$s: %2$s at the right, %3$s at the left": "%1$s: sağda %2$s, solda %3$s",
+ "What's new": "Yenilikler",
+ "Version %1$s": "Sürüm %1$s",
+ "See all changes": "Tüm değişiklikleri gör"
+}

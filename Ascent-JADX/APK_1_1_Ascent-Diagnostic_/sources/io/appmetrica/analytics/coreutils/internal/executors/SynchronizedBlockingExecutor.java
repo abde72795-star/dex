@@ -1,0 +1,10 @@
+package io.appmetrica.analytics.coreutils.internal.executors;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+public class SynchronizedBlockingExecutor extends BlockingExecutor {
+    @Override // io.appmetrica.analytics.coreutils.internal.executors.BlockingExecutor, java.util.concurrent.Executor
+    public synchronized void execute(Runnable runnable) {
+        super.execute(runnable);
+    }
+}

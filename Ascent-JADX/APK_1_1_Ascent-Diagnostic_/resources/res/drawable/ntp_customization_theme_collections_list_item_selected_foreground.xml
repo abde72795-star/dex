@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape
+            android:tint="?attr/colorPrimary"
+            android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+            <stroke
+                android:width="@dimen/ntp_customization_theme_collections_list_item_selected_background_width"
+                android:color="@android:color/white"/>
+            <corners android:radius="@dimen/ntp_customization_theme_collections_list_item_selected_background_outer_radius"/>
+        </shape>
+    </item>
+    <item
+        android:left="@dimen/ntp_customization_theme_collections_list_item_selected_background_width"
+        android:top="@dimen/ntp_customization_theme_collections_list_item_selected_background_width"
+        android:right="@dimen/ntp_customization_theme_collections_list_item_selected_background_width"
+        android:bottom="@dimen/ntp_customization_theme_collections_list_item_selected_background_width">
+        <shape
+            android:tint="@color/ntp_customization_bottom_sheet_list_item_selected_inner_border_color"
+            android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+            <stroke
+                android:width="@dimen/ntp_customization_theme_collections_list_item_selected_background_width"
+                android:color="@android:color/white"/>
+            <corners android:radius="@dimen/ntp_customization_theme_collections_list_item_selected_background_inner_radius"/>
+        </shape>
+    </item>
+</layer-list>

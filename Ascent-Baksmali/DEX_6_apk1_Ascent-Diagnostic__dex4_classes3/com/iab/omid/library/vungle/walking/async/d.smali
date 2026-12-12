@@ -1,0 +1,37 @@
+.class public Lcom/iab/omid/library/vungle/walking/async/d;
+.super Lcom/iab/omid/library/vungle/walking/async/b;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# direct methods
+.method public constructor <init>(Lcom/iab/omid/library/vungle/walking/async/b$b;)V
+    .registers 2
+
+    invoke-direct {p0, p1}, Lcom/iab/omid/library/vungle/walking/async/b;-><init>(Lcom/iab/omid/library/vungle/walking/async/b$b;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public varargs a([Ljava/lang/Object;)Ljava/lang/String;
+    .registers 2
+
+    iget-object p0, p0, Lcom/iab/omid/library/vungle/walking/async/b;->b:Lcom/iab/omid/library/vungle/walking/async/b$b;
+
+    const/4 p1, 0x0
+
+    invoke-interface {p0, p1}, Lcom/iab/omid/library/vungle/walking/async/b$b;->a(Lorg/json/JSONObject;)V
+
+    return-object p1
+.end method
+
+.method public bridge synthetic doInBackground([Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+
+    invoke-virtual {p0, p1}, Lcom/iab/omid/library/vungle/walking/async/d;->a([Ljava/lang/Object;)Ljava/lang/String;
+
+    const/4 p0, 0x0
+
+    return-object p0
+.end method

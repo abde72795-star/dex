@@ -1,0 +1,19 @@
+.class public final Lyads/nf3;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public final synthetic a:Lyads/pf3;
+
+
+# direct methods
+.method public constructor <init>(Lyads/pf3;)V
+    .registers 2
+
+    iput-object p1, p0, Lyads/nf3;->a:Lyads/pf3;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

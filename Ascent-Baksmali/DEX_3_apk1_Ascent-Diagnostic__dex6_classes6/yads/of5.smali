@@ -1,0 +1,39 @@
+.class public final Lyads/of5;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field public final a:Ljava/util/concurrent/ThreadPoolExecutor;
+
+
+# direct methods
+.method public constructor <init>(Ljava/util/concurrent/ThreadFactory;)V
+    .registers 10
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Ljava/util/concurrent/ThreadPoolExecutor;
+
+    new-instance v6, Ljava/util/concurrent/SynchronousQueue;
+
+    invoke-direct {v6}, Ljava/util/concurrent/SynchronousQueue;-><init>()V
+
+    const v2, 0x7fffffff
+
+    const-wide/16 v3, 0x3c
+
+    const/4 v1, 0x0
+
+    sget-object v5, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    move-object v7, p1
+
+    invoke-direct/range {v0 .. v7}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+
+    iput-object v0, p0, Lyads/of5;->a:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    return-void
+.end method

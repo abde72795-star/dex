@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.components.browser_ui.widget.MaterialCardViewNoShadow xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/account_menu_identity_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/account_menu_card_margin_top"
+    android:layout_marginBottom="@dimen/account_menu_card_margin_bottom"
+    android:layout_marginHorizontal="@dimen/account_menu_card_margin_horizontal"
+    app:cornerRadius="@dimen/account_menu_containment_corner_radius"
+    style="@style/MaterialCardStyle">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/account_menu_card_padding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/account_menu_identity_avatar"
+            android:layout_width="@dimen/account_menu_avatar_size"
+            android:layout_height="@dimen/account_menu_avatar_size"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.Headline2Thick.Primary"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:id="@+id/account_menu_identity_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:maxLines="1"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:id="@+id/account_menu_identity_email"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:maxLines="1"/>
+    </LinearLayout>
+</org.chromium.components.browser_ui.widget.MaterialCardViewNoShadow>

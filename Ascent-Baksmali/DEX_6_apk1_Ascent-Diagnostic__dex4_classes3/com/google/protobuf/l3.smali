@@ -1,0 +1,550 @@
+.class public final Lcom/google/protobuf/l3;
+.super Lcom/google/protobuf/b;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Ljava/util/RandomAccess;
+
+
+# static fields
+.field public static final e:[Ljava/lang/Object;
+
+.field public static final f:Lcom/google/protobuf/l3;
+
+
+# instance fields
+.field public c:[Ljava/lang/Object;
+
+.field public d:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 3
+
+    const/4 v0, 0x0
+
+    new-array v1, v0, [Ljava/lang/Object;
+
+    sput-object v1, Lcom/google/protobuf/l3;->e:[Ljava/lang/Object;
+
+    new-instance v2, Lcom/google/protobuf/l3;
+
+    invoke-direct {v2, v1, v0, v0}, Lcom/google/protobuf/l3;-><init>([Ljava/lang/Object;IZ)V
+
+    sput-object v2, Lcom/google/protobuf/l3;->f:Lcom/google/protobuf/l3;
+
+    return-void
+.end method
+
+.method public constructor <init>([Ljava/lang/Object;IZ)V
+    .registers 4
+
+    invoke-direct {p0, p3}, Lcom/google/protobuf/b;-><init>(Z)V
+
+    iput-object p1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    iput p2, p0, Lcom/google/protobuf/l3;->d:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(I)V
+    .registers 7
+
+    iget-object v0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    array-length v1, v0
+
+    if-gt p1, v1, :cond_6
+
+    return-void
+
+    :cond_6
+    array-length v1, v0
+
+    const/16 v2, 0xa
+
+    if-nez v1, :cond_14
+
+    invoke-static {p1, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result p1
+
+    new-array p1, p1, [Ljava/lang/Object;
+
+    iput-object p1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    return-void
+
+    :cond_14
+    array-length v0, v0
+
+    :goto_15
+    if-ge v0, p1, :cond_1f
+
+    const/4 v1, 0x2
+
+    const/4 v3, 0x1
+
+    const/4 v4, 0x3
+
+    invoke-static {v0, v4, v1, v3, v2}, Lpxh;->b(IIIII)I
+
+    move-result v0
+
+    goto :goto_15
+
+    :cond_1f
+    iget-object p1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    invoke-static {p1, v0}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public final add(ILjava/lang/Object;)V
+    .registers 8
+
+    invoke-virtual {p0}, Lcom/google/protobuf/b;->ensureIsMutable()V
+
+    if-ltz p1, :cond_42
+
+    iget v0, p0, Lcom/google/protobuf/l3;->d:I
+
+    if-gt p1, v0, :cond_42
+
+    iget-object v1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    array-length v2, v1
+
+    const/4 v3, 0x1
+
+    if-ge v0, v2, :cond_16
+
+    add-int/lit8 v2, p1, 0x1
+
+    sub-int/2addr v0, p1
+
+    invoke-static {v1, p1, v1, v2, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    goto :goto_33
+
+    :cond_16
+    array-length v0, v1
+
+    const/4 v1, 0x2
+
+    const/16 v2, 0xa
+
+    const/4 v4, 0x3
+
+    invoke-static {v0, v4, v1, v3, v2}, Lpxh;->b(IIIII)I
+
+    move-result v0
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    iget-object v1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    const/4 v2, 0x0
+
+    invoke-static {v1, v2, v0, v2, p1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    iget-object v1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    add-int/lit8 v2, p1, 0x1
+
+    iget v4, p0, Lcom/google/protobuf/l3;->d:I
+
+    sub-int/2addr v4, p1
+
+    invoke-static {v1, p1, v0, v2, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    iput-object v0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    :goto_33
+    iget-object v0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aput-object p2, v0, p1
+
+    iget p1, p0, Lcom/google/protobuf/l3;->d:I
+
+    add-int/2addr p1, v3
+
+    iput p1, p0, Lcom/google/protobuf/l3;->d:I
+
+    iget p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    add-int/2addr p1, v3
+
+    iput p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    return-void
+
+    :cond_42
+    const-string p2, "Index:"
+
+    const-string v0, ", Size:"
+
+    invoke-static {p1, p2, v0}, Ld2;->k(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    iget p0, p0, Lcom/google/protobuf/l3;->d:I
+
+    invoke-static {p0, p1}, Lguv;->f(ILjava/lang/StringBuilder;)V
+
+    return-void
+.end method
+
+.method public final add(Ljava/lang/Object;)Z
+    .registers 7
+
+    invoke-virtual {p0}, Lcom/google/protobuf/b;->ensureIsMutable()V
+
+    iget v0, p0, Lcom/google/protobuf/l3;->d:I
+
+    iget-object v1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    array-length v2, v1
+
+    const/4 v3, 0x1
+
+    if-ne v0, v2, :cond_1c
+
+    array-length v0, v1
+
+    const/4 v1, 0x2
+
+    const/16 v2, 0xa
+
+    const/4 v4, 0x3
+
+    invoke-static {v0, v4, v1, v3, v2}, Lpxh;->b(IIIII)I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    :cond_1c
+    iget v0, p0, Lcom/google/protobuf/l3;->d:I
+
+    add-int/lit8 v2, v0, 0x1
+
+    iput v2, p0, Lcom/google/protobuf/l3;->d:I
+
+    aput-object p1, v1, v0
+
+    iget p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    add-int/2addr p1, v3
+
+    iput p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    return v3
+.end method
+
+.method public final b(I)V
+    .registers 4
+
+    if-ltz p1, :cond_7
+
+    iget v0, p0, Lcom/google/protobuf/l3;->d:I
+
+    if-ge p1, v0, :cond_7
+
+    return-void
+
+    :cond_7
+    const-string v0, "Index:"
+
+    const-string v1, ", Size:"
+
+    invoke-static {p1, v0, v1}, Ld2;->k(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    iget p0, p0, Lcom/google/protobuf/l3;->d:I
+
+    invoke-static {p0, p1}, Lguv;->f(ILjava/lang/StringBuilder;)V
+
+    return-void
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .registers 8
+
+    const/4 v0, 0x1
+
+    if-ne p1, p0, :cond_4
+
+    return v0
+
+    :cond_4
+    instance-of v1, p1, Ljava/util/List;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_a
+
+    return v2
+
+    :cond_a
+    instance-of v1, p1, Ljava/util/RandomAccess;
+
+    if-nez v1, :cond_13
+
+    invoke-super {p0, p1}, Lcom/google/protobuf/b;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+
+    :cond_13
+    move-object v1, p1
+
+    check-cast v1, Ljava/util/List;
+
+    iget v3, p0, Lcom/google/protobuf/l3;->d:I
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-eq v3, v4, :cond_1f
+
+    return v2
+
+    :cond_1f
+    instance-of v4, p1, Lcom/google/protobuf/l3;
+
+    if-eqz v4, :cond_3b
+
+    check-cast p1, Lcom/google/protobuf/l3;
+
+    move v1, v2
+
+    :goto_26
+    if-ge v1, v3, :cond_3a
+
+    iget-object v4, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object v4, v4, v1
+
+    iget-object v5, p1, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object v5, v5, v1
+
+    invoke-virtual {v4, v5}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_37
+
+    return v2
+
+    :cond_37
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_26
+
+    :cond_3a
+    return v0
+
+    :cond_3b
+    move p1, v2
+
+    :goto_3c
+    if-ge p1, v3, :cond_50
+
+    iget-object v4, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object v4, v4, p1
+
+    invoke-interface {v1, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_4d
+
+    return v2
+
+    :cond_4d
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_3c
+
+    :cond_50
+    return v0
+.end method
+
+.method public final get(I)Ljava/lang/Object;
+    .registers 2
+
+    invoke-virtual {p0, p1}, Lcom/google/protobuf/l3;->b(I)V
+
+    iget-object p0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object p0, p0, p1
+
+    return-object p0
+.end method
+
+.method public final hashCode()I
+    .registers 5
+
+    iget v0, p0, Lcom/google/protobuf/l3;->d:I
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    :goto_4
+    if-ge v2, v0, :cond_14
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v3, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object v3, v3, v2
+
+    invoke-virtual {v3}, Ljava/lang/Object;->hashCode()I
+
+    move-result v3
+
+    add-int/2addr v1, v3
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_4
+
+    :cond_14
+    return v1
+.end method
+
+.method public final mutableCopyWithCapacity(I)Lcom/google/protobuf/Internal$ProtobufList;
+    .registers 4
+
+    iget v0, p0, Lcom/google/protobuf/l3;->d:I
+
+    if-lt p1, v0, :cond_18
+
+    if-nez p1, :cond_9
+
+    sget-object p1, Lcom/google/protobuf/l3;->e:[Ljava/lang/Object;
+
+    goto :goto_f
+
+    :cond_9
+    iget-object v0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    invoke-static {v0, p1}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+
+    move-result-object p1
+
+    :goto_f
+    new-instance v0, Lcom/google/protobuf/l3;
+
+    iget p0, p0, Lcom/google/protobuf/l3;->d:I
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, p1, p0, v1}, Lcom/google/protobuf/l3;-><init>([Ljava/lang/Object;IZ)V
+
+    return-object v0
+
+    :cond_18
+    invoke-static {}, Lkhv;->o()V
+
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public final remove(I)Ljava/lang/Object;
+    .registers 6
+
+    invoke-virtual {p0}, Lcom/google/protobuf/b;->ensureIsMutable()V
+
+    invoke-virtual {p0, p1}, Lcom/google/protobuf/l3;->b(I)V
+
+    iget-object v0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object v1, v0, p1
+
+    iget v2, p0, Lcom/google/protobuf/l3;->d:I
+
+    add-int/lit8 v3, v2, -0x1
+
+    if-ge p1, v3, :cond_18
+
+    add-int/lit8 v3, p1, 0x1
+
+    sub-int/2addr v2, p1
+
+    add-int/lit8 v2, v2, -0x1
+
+    invoke-static {v0, v3, v0, p1, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    :cond_18
+    iget p1, p0, Lcom/google/protobuf/l3;->d:I
+
+    add-int/lit8 p1, p1, -0x1
+
+    iput p1, p0, Lcom/google/protobuf/l3;->d:I
+
+    iget p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    add-int/lit8 p1, p1, 0x1
+
+    iput p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    return-object v1
+.end method
+
+.method public final set(ILjava/lang/Object;)Ljava/lang/Object;
+    .registers 5
+
+    invoke-virtual {p0}, Lcom/google/protobuf/b;->ensureIsMutable()V
+
+    invoke-virtual {p0, p1}, Lcom/google/protobuf/l3;->b(I)V
+
+    iget-object v0, p0, Lcom/google/protobuf/l3;->c:[Ljava/lang/Object;
+
+    aget-object v1, v0, p1
+
+    aput-object p2, v0, p1
+
+    iget p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    add-int/lit8 p1, p1, 0x1
+
+    iput p1, p0, Ljava/util/AbstractList;->modCount:I
+
+    return-object v1
+.end method
+
+.method public final size()I
+    .registers 1
+
+    iget p0, p0, Lcom/google/protobuf/l3;->d:I
+
+    return p0
+.end method

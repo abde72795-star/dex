@@ -1,0 +1,6 @@
+{
+ "Block part was closed. Nothing was hidden.": "Đã đóng Chặn một phần. Không có gì bị ẩn.",
+ "Blocks ads and trackers from other sites, and lets each site load its own files. Fixes most sites that break.": "Chặn quảng cáo và trình theo dõi từ các trang khác, đồng thời cho phép mỗi trang tải tệp của chính nó. Khắc phục hầu hết các trang bị lỗi.",
+ "Nothing is blocked or hidden, except on sites with a setting of their own.": "Không có gì bị chặn hoặc ẩn, trừ các trang web có cài đặt riêng.",
+ "Blocks every ad and tracker the filter lists name, including ones a site serves itself.": "Chặn mọi quảng cáo và trình theo dõi có trong danh sách bộ lọc, kể cả những thứ do chính trang web cung cấp."
+}

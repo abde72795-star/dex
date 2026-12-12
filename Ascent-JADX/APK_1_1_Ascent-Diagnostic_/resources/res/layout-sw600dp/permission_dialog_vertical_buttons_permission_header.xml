@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout
+        android:gravity="start"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart">
+        <RelativeLayout
+            android:paddingBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:id="@+id/icon_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true">
+                <ImageView
+                    android:layout_gravity="top"
+                    android:id="@+id/icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"/>
+            </LinearLayout>
+            <org.chromium.p044ui.widget.ChromeImageButton
+                android:id="@+id/close_button"
+                android:background="@drawable/small_icon_background"
+                android:layout_width="@dimen/small_icon_background_size"
+                android:layout_height="@dimen/small_icon_background_size"
+                android:src="@drawable/btn_close"
+                android:layout_alignParentTop="true"
+                android:contentDescription="@string/close"
+                android:layout_alignParentEnd="true"
+                app:tint="?attr/colorOnSurface"/>
+        </RelativeLayout>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textAppearance="@style/TextAppearance.Headline2.Primary"
+            android:gravity="top|center_horizontal"
+            android:id="@+id/text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textDirection="locale"
+            android:paddingStart="12dp"
+            android:paddingEnd="0dp"/>
+    </LinearLayout>
+</merge>

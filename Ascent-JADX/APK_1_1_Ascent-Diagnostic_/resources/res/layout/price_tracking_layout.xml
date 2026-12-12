@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:background="@drawable/price_insights_sheet_top_corner_background"
+    android:padding="@dimen/price_insights_general_padding"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/price_insights_content_top_margin">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/price_tracking_title_and_description_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="@dimen/price_insights_general_padding">
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMediumThick.Primary"
+            android:ellipsize="end"
+            android:id="@+id/price_tracking_title"
+            android:focusable="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textAlignment="viewStart"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+            android:id="@+id/price_tracking_description"
+            android:focusable="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/price_insights_content_price_tracking_description"/>
+    </LinearLayout>
+    <org.chromium.p044ui.widget.ButtonCompat
+        android:textAppearance="@style/TextAppearance.TextMediumThick.Primary"
+        android:id="@+id/price_tracking_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="@dimen/price_insights_price_tracking_button_drawable_padding"
+        android:paddingStart="@dimen/price_tracking_button_padding_start"
+        android:paddingEnd="@dimen/price_tracking_button_padding_end"
+        style="@style/FilledButton"/>
+</LinearLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/allow_chrome_signin_title"
+        android:key="allow_signin"
+        android:summary="@string/allow_chrome_signin_summary"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/usage_and_crash_reports_title"
+        android:key="usage_and_crash_reports"
+        android:summary="@string/usage_and_crash_reports_summary"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/url_keyed_anonymized_data_title"
+        android:key="url_keyed_anonymized_data"
+        android:summary="@string/url_keyed_anonymized_data_summary"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/improve_search_suggestions_title"
+        android:key="search_suggestions"
+        android:summary="@string/improve_search_suggestions_summary"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:persistent="false"
+        android:title="@string/track_prices_on_tabs"
+        android:key="price_tracking_annotations"
+        android:summary="@string/track_prices_on_tabs_description"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+        android:title="@string/price_notifications_settings_title"
+        android:key="price_notifications_section"
+        android:summary="@string/price_notifications_settings_description"
+        android:fragment="org.chromium.chrome.browser.commerce.PriceNotificationSettingsFragment"
+        app:isPreferenceVisible="false"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+        android:title="@string/usage_stats_setting_title"
+        android:key="usage_stats_reporting"
+        app:isPreferenceVisible="false"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+        android:title="@string/contextual_search_title"
+        android:key="contextual_search"
+        android:fragment="org.chromium.chrome.browser.contextualsearch.ContextualSearchSettingsFragment"/>
+</PreferenceScreen>

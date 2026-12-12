@@ -1,0 +1,460 @@
+.class final Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;
+.super Lkotlin/coroutines/jvm/internal/SuspendLambda;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/coroutines/jvm/internal/SuspendLambda;",
+        "Lkotlin/jvm/functions/Function2<",
+        "Lkotlinx/coroutines/CoroutineScope;",
+        "Lkotlin/coroutines/Continuation<",
+        "-",
+        "Ln2e;",
+        ">;",
+        "Ljava/lang/Object;",
+        ">;"
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\u0010\u0003\u001a\u00070\u0001\u00a2\u0006\u0002\u0008\u0002*\u00020\u0000H\n\u00a2\u0006\u0004\u0008\u0003\u0010\u0004"
+    }
+    d2 = {
+        "Lkotlinx/coroutines/CoroutineScope;",
+        "Ln2e;",
+        "Lkotlin/jvm/internal/EnhancedNullability;",
+        "<anonymous>",
+        "(Lkotlinx/coroutines/CoroutineScope;)Ln2e;"
+    }
+    k = 0x3
+    mv = {
+        0x2,
+        0x4,
+        0x0
+    }
+.end annotation
+
+.annotation runtime Lkotlin/coroutines/jvm/internal/DebugMetadata;
+    c = "com.rlmobile.ascent.reader.app.data.library.MetadataUpdateJob$doWork$2"
+    f = "MetadataUpdateJob.kt"
+    i = {
+        0x0
+    }
+    l = {
+        0x3f
+    }
+    m = "invokeSuspend"
+    n = {
+        "$this$withIOContext"
+    }
+    nl = {
+        0x40
+    }
+    s = {
+        "L$0"
+    }
+    v = 0x2
+.end annotation
+
+
+# instance fields
+.field private synthetic L$0:Ljava/lang/Object;
+
+.field label:I
+
+.field final synthetic this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+
+# direct methods
+.method public constructor <init>(Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;Lkotlin/coroutines/Continuation;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;",
+            ">;)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1, p2}, Lkotlin/coroutines/jvm/internal/SuspendLambda;-><init>(ILkotlin/coroutines/Continuation;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            "Lkotlin/coroutines/Continuation<",
+            "*>;)",
+            "Lkotlin/coroutines/Continuation<",
+            "Lkotlin/Unit;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;
+
+    iget-object p0, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+    invoke-direct {v0, p0, p2}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;-><init>(Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;Lkotlin/coroutines/Continuation;)V
+
+    iput-object p1, v0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->L$0:Ljava/lang/Object;
+
+    return-object v0
+.end method
+
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 3
+
+    check-cast p1, Lkotlinx/coroutines/CoroutineScope;
+
+    check-cast p2, Lkotlin/coroutines/Continuation;
+
+    invoke-virtual {p0, p1, p2}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->invoke(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invoke(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkotlinx/coroutines/CoroutineScope;",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Ln2e;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    invoke-virtual {p0, p1, p2}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;
+
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    invoke-virtual {p0, p1}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 10
+
+    iget-object v0, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->L$0:Ljava/lang/Object;
+
+    check-cast v0, Lkotlinx/coroutines/CoroutineScope;
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->b()Lkotlin/coroutines/intrinsics/CoroutineSingletons;
+
+    move-result-object v1
+
+    iget v2, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->label:I
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x1
+
+    const-string v5, "notifier"
+
+    if-eqz v2, :cond_21
+
+    if-ne v2, v4, :cond_1b
+
+    :try_start_12
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+    :try_end_15
+    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_15} :catch_19
+    .catchall {:try_start_12 .. :try_end_15} :catchall_16
+
+    goto :goto_31
+
+    :catchall_16
+    move-exception p1
+
+    goto/16 :goto_ea
+
+    :catch_19
+    move-exception p1
+
+    goto :goto_45
+
+    :cond_1b
+    const-string p0, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-static {p0}, Lguv;->B(Ljava/lang/String;)V
+
+    return-object v3
+
+    :cond_21
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    :try_start_24
+    iget-object p1, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+    iput-object v0, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->L$0:Ljava/lang/Object;
+
+    iput v4, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->label:I
+
+    # invokes: Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->updateMetadata(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    invoke-static {p1, p0}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->access$updateMetadata(Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-ne p1, v1, :cond_31
+
+    return-object v1
+
+    :cond_31
+    :goto_31
+    invoke-static {}, Ln2e;->a()Lm2e;
+
+    move-result-object p1
+    :try_end_35
+    .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_35} :catch_19
+    .catchall {:try_start_24 .. :try_end_35} :catchall_16
+
+    iget-object p0, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+    # getter for: Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->notifier:Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;
+    invoke-static {p0}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->access$getNotifier$p(Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;)Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_41
+
+    invoke-virtual {p0}, Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;->cancelProgressNotification()V
+
+    return-object p1
+
+    :cond_41
+    invoke-static {v5}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    throw v3
+
+    :goto_45
+    :try_start_45
+    instance-of v1, p1, Ljava/util/concurrent/CancellationException;
+
+    if-eqz v1, :cond_4f
+
+    invoke-static {}, Ln2e;->a()Lm2e;
+
+    move-result-object p1
+
+    goto/16 :goto_da
+
+    :cond_4f
+    sget-object v1, Lpce;->h:Lpce;
+
+    sget-object v2, Lxce;->a:Lwce;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lwce;->b()Z
+
+    move-result v2
+
+    if-nez v2, :cond_5e
+
+    goto/16 :goto_d5
+
+    :cond_5e
+    invoke-static {v0}, Lcjt;->a(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v2, Lwce;->b:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-virtual {v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_6d
+    :goto_6d
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_86
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v6
+
+    move-object v7, v6
+
+    check-cast v7, Lxce;
+
+    check-cast v7, Lq60;
+
+    invoke-virtual {v7, v1}, Lq60;->a(Lpce;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_6d
+
+    invoke-virtual {v4, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_6d
+
+    :cond_86
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_d5
+
+    sget-object v2, Lxce;->a:Lwce;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v2, Lwce;->a:Lwce;
+
+    const-string v2, ""
+
+    invoke-static {v2}, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_ac
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, "\n"
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_ac
+    invoke-static {p1}, Llvr;->a(Ljava/lang/Throwable;)Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_c3
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_d5
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lxce;
+
+    check-cast v4, Lq60;
+
+    invoke-virtual {v4, v1, v0, p1}, Lq60;->b(Lpce;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_c3
+
+    :cond_d5
+    :goto_d5
+    new-instance p1, Lk2e;
+
+    invoke-direct {p1}, Lk2e;-><init>()V
+    :try_end_da
+    .catchall {:try_start_45 .. :try_end_da} :catchall_16
+
+    :goto_da
+    iget-object p0, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+    # getter for: Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->notifier:Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;
+    invoke-static {p0}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->access$getNotifier$p(Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;)Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_e6
+
+    invoke-virtual {p0}, Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;->cancelProgressNotification()V
+
+    return-object p1
+
+    :cond_e6
+    invoke-static {v5}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    throw v3
+
+    :goto_ea
+    iget-object p0, p0, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob$doWork$2;->this$0:Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;
+
+    # getter for: Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->notifier:Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;
+    invoke-static {p0}, Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;->access$getNotifier$p(Lcom/rlmobile/ascent/reader/app/data/library/MetadataUpdateJob;)Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;
+
+    move-result-object p0
+
+    if-nez p0, :cond_f6
+
+    invoke-static {v5}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    throw v3
+
+    :cond_f6
+    invoke-virtual {p0}, Lcom/rlmobile/ascent/reader/app/data/library/LibraryUpdateNotifier;->cancelProgressNotification()V
+
+    throw p1
+.end method

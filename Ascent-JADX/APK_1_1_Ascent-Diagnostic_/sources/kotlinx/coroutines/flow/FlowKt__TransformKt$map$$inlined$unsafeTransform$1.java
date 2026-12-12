@@ -1,0 +1,164 @@
+package kotlinx.coroutines.flow;
+
+import com.vungle.ads.internal.protos.Sdk;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.jvm.functions.Function2;
+import p000.guv;
+
+/* JADX INFO: Add missing generic type declarations: [R] */
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(m27348d1 = {"\u0000\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u001c\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005H\u0096@¢\u0006\u0002\u0010\u0006¨\u0006\u0007¸\u0006\b"}, m27349d2 = {"kotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1", "Lkotlinx/coroutines/flow/Flow;", "collect", "", "collector", "Lkotlinx/coroutines/flow/FlowCollector;", "(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$$inlined$unsafeFlow$1"}, m27350k = 1, m27351mv = {2, 2, 0}, m27353xi = 176)
+public final class FlowKt__TransformKt$map$$inlined$unsafeTransform$1<R> implements Flow<R> {
+
+    /* JADX INFO: renamed from: c */
+    public final /* synthetic */ Flow f53848c;
+
+    /* JADX INFO: renamed from: d */
+    public final /* synthetic */ Function2 f53849d;
+
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2 */
+    /* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+    @Metadata(m27350k = 3, m27351mv = {2, 2, 0}, m27353xi = 176)
+    public static final class C101812<T> implements FlowCollector {
+
+        /* JADX INFO: renamed from: c */
+        public final /* synthetic */ FlowCollector f53852c;
+
+        /* JADX INFO: renamed from: d */
+        public final /* synthetic */ Function2 f53853d;
+
+        /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2$1, reason: invalid class name */
+        @Metadata(m27350k = 3, m27351mv = {2, 2, 0}, m27353xi = 176)
+        @DebugMetadata(m27514c = "kotlinx.coroutines.flow.FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2", m27515f = "Transform.kt", m27516i = {0, 0, 0, 0, 0, 1, 1, 1, 1, 1}, m27517l = {Sdk.SDKError.Reason.AD_RESPONSE_TIMED_OUT_VALUE, Sdk.SDKError.Reason.AD_RESPONSE_TIMED_OUT_VALUE}, m27518m = "emit", m27519n = {"value", "$completion", "value", "$this$map_u24lambda_u240", "$i$a$-unsafeTransform-FlowKt__TransformKt$map$1", "value", "$completion", "value", "$this$map_u24lambda_u240", "$i$a$-unsafeTransform-FlowKt__TransformKt$map$1"}, m27521s = {"L$0", "L$1", "L$2", "L$3", "I$0", "L$0", "L$1", "L$2", "L$3", "I$0"}, m27522v = 1)
+        public static final class AnonymousClass1 extends ContinuationImpl {
+
+            /* JADX INFO: renamed from: r */
+            public /* synthetic */ Object f53854r;
+
+            /* JADX INFO: renamed from: s */
+            public int f53855s;
+
+            /* JADX INFO: renamed from: u */
+            public FlowCollector f53857u;
+
+            /* JADX INFO: renamed from: v */
+            public int f53858v;
+
+            public AnonymousClass1(Continuation continuation) {
+                super(continuation);
+            }
+
+            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            public final Object invokeSuspend(Object obj) {
+                this.f53854r = obj;
+                this.f53855s |= Integer.MIN_VALUE;
+                return C101812.this.emit(null, this);
+            }
+        }
+
+        public C101812(FlowCollector flowCollector, Function2 function2) {
+            this.f53852c = flowCollector;
+            this.f53853d = function2;
+        }
+
+        /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+        /* JADX WARN: Code restructure failed: missing block: B:21:0x005d, code lost:
+        
+            if (r7.emit(r8, r0) == r1) goto L22;
+         */
+        @Override // kotlinx.coroutines.flow.FlowCollector
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+        */
+        public final Object emit(T t, Continuation<? super Unit> continuation) {
+            AnonymousClass1 anonymousClass1;
+            FlowCollector flowCollector;
+            int i;
+            if (continuation instanceof AnonymousClass1) {
+                anonymousClass1 = (AnonymousClass1) continuation;
+                int i2 = anonymousClass1.f53855s;
+                if ((i2 & Integer.MIN_VALUE) != 0) {
+                    anonymousClass1.f53855s = i2 - Integer.MIN_VALUE;
+                } else {
+                    anonymousClass1 = new AnonymousClass1(continuation);
+                }
+            } else {
+                anonymousClass1 = new AnonymousClass1(continuation);
+            }
+            Object obj = anonymousClass1.f53854r;
+            Object objM27512b = IntrinsicsKt.m27512b();
+            int i3 = anonymousClass1.f53855s;
+            if (i3 != 0) {
+                if (i3 == 1) {
+                    i = anonymousClass1.f53858v;
+                    FlowCollector flowCollector2 = anonymousClass1.f53857u;
+                    ResultKt.throwOnFailure(obj);
+                    flowCollector = flowCollector2;
+                } else {
+                    if (i3 != 2) {
+                        guv.m21655B("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    ResultKt.throwOnFailure(obj);
+                }
+                return Unit.INSTANCE;
+            }
+            ResultKt.throwOnFailure(obj);
+            FlowCollector flowCollector3 = this.f53852c;
+            anonymousClass1.f53857u = flowCollector3;
+            anonymousClass1.f53858v = 0;
+            anonymousClass1.f53855s = 1;
+            Object objInvoke = this.f53853d.invoke(t, anonymousClass1);
+            if (objInvoke != objM27512b) {
+                flowCollector = flowCollector3;
+                obj = objInvoke;
+                i = 0;
+            }
+            return objM27512b;
+            anonymousClass1.f53857u = null;
+            anonymousClass1.f53858v = i;
+            anonymousClass1.f53855s = 2;
+        }
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public final Object emit$$forInline(Object obj, Continuation continuation) {
+            new AnonymousClass1(continuation);
+            this.f53852c.emit(this.f53853d.invoke(obj, continuation), continuation);
+            return Unit.INSTANCE;
+        }
+    }
+
+    public FlowKt__TransformKt$map$$inlined$unsafeTransform$1(Flow flow, Function2 function2) {
+        this.f53848c = flow;
+        this.f53849d = function2;
+    }
+
+    @Override // kotlinx.coroutines.flow.Flow
+    public Object collect(FlowCollector flowCollector, Continuation continuation) {
+        Object objCollect = this.f53848c.collect(new C101812(flowCollector, this.f53849d), continuation);
+        return objCollect == IntrinsicsKt.m27512b() ? objCollect : Unit.INSTANCE;
+    }
+
+    public Object collect$$forInline(FlowCollector flowCollector, Continuation continuation) {
+        new ContinuationImpl(continuation) { // from class: kotlinx.coroutines.flow.FlowKt__TransformKt$map$$inlined$unsafeTransform$1.1
+
+            /* JADX INFO: renamed from: r */
+            public /* synthetic */ Object f53850r;
+
+            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            public final Object invokeSuspend(Object obj) {
+                this.f53850r = obj;
+                return FlowKt__TransformKt$map$$inlined$unsafeTransform$1.this.collect(null, this);
+            }
+        };
+        this.f53848c.collect(new C101812(flowCollector, this.f53849d), continuation);
+        return Unit.INSTANCE;
+    }
+}

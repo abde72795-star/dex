@@ -1,0 +1,37 @@
+package io.appmetrica.analytics.impl;
+
+import io.appmetrica.analytics.StartupParamsItem;
+import io.appmetrica.analytics.StartupParamsItemStatus;
+import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
+import io.appmetrica.analytics.internal.IdentifiersResult;
+
+/* JADX INFO: renamed from: io.appmetrica.analytics.impl.qm */
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+public final class C9405qm {
+
+    /* JADX INFO: renamed from: a */
+    public final C9457sm f41560a = new C9457sm();
+
+    /* JADX INFO: renamed from: a */
+    public final StartupParamsItem m25014a(IdentifiersResult identifiersResult) {
+        StartupParamsItemStatus startupParamsItemStatus;
+        String str = identifiersResult.f42307id;
+        C9457sm c9457sm = this.f41560a;
+        IdentifierStatus identifierStatus = identifiersResult.status;
+        c9457sm.getClass();
+        int i = AbstractC9431rm.f41723a[identifierStatus.ordinal()];
+        if (i == 1) {
+            startupParamsItemStatus = StartupParamsItemStatus.OK;
+        } else if (i == 2) {
+            startupParamsItemStatus = StartupParamsItemStatus.PROVIDER_UNAVAILABLE;
+        } else if (i == 3) {
+            startupParamsItemStatus = StartupParamsItemStatus.INVALID_VALUE_FROM_PROVIDER;
+        } else if (i != 4) {
+            startupParamsItemStatus = i != 5 ? StartupParamsItemStatus.UNKNOWN_ERROR : StartupParamsItemStatus.FORBIDDEN_BY_CLIENT_CONFIG;
+        } else {
+            startupParamsItemStatus = StartupParamsItemStatus.FEATURE_DISABLED;
+        }
+        return new StartupParamsItem(str, startupParamsItemStatus, identifiersResult.errorExplanation);
+    }
+}

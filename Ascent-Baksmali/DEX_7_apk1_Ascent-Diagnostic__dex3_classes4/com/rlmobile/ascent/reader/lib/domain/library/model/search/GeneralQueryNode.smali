@@ -1,0 +1,233 @@
+.class public final Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/QueryNode;
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\u0008\u000b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\u0002\u0008\u0086\u0008\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u00a2\u0006\u0004\u0008\u0006\u0010\u0007J\t\u0010\u000c\u001a\u00020\u0003H\u00c6\u0003J\t\u0010\r\u001a\u00020\u0005H\u00c6\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\u0008\u0008\u0002\u0010\u0002\u001a\u00020\u00032\u0008\u0008\u0002\u0010\u0004\u001a\u00020\u0005H\u00c6\u0001J\u0014\u0010\u000f\u001a\u00020\u00052\u0008\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u00d6\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013H\u00d6\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0003H\u00d6\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0008\n\u0000\u001a\u0004\u0008\u0008\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005\u00a2\u0006\u0008\n\u0000\u001a\u0004\u0008\n\u0010\u000b\u00a8\u0006\u0015"
+    }
+    d2 = {
+        "Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;",
+        "Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/QueryNode;",
+        "value",
+        "",
+        "negated",
+        "",
+        "<init>",
+        "(Ljava/lang/String;Z)V",
+        "getValue",
+        "()Ljava/lang/String;",
+        "getNegated",
+        "()Z",
+        "component1",
+        "component2",
+        "copy",
+        "equals",
+        "other",
+        "",
+        "hashCode",
+        "",
+        "toString",
+        "domain"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x4,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field private final negated:Z
+
+.field private final value:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;Z)V
+    .registers 3
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    iput-boolean p2, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    return-void
+.end method
+
+.method public static synthetic copy$default(Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;Ljava/lang/String;ZILjava/lang/Object;)Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+    .registers 5
+
+    and-int/lit8 p4, p3, 0x1
+
+    if-eqz p4, :cond_6
+
+    iget-object p1, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    :cond_6
+    and-int/lit8 p3, p3, 0x2
+
+    if-eqz p3, :cond_c
+
+    iget-boolean p2, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    :cond_c
+    invoke-virtual {p0, p1, p2}, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->copy(Ljava/lang/String;Z)Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final component1()Ljava/lang/String;
+    .registers 1
+
+    iget-object p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public final component2()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    return p0
+.end method
+
+.method public final copy(Ljava/lang/String;Z)Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+    .registers 3
+
+    new-instance p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+
+    invoke-direct {p0, p1, p2}, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;-><init>(Ljava/lang/String;Z)V
+
+    return-object p0
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .registers 6
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_4
+
+    return v0
+
+    :cond_4
+    instance-of v1, p1, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_a
+
+    return v2
+
+    :cond_a
+    check-cast p1, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;
+
+    iget-object v1, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    iget-object v3, p1, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_17
+
+    return v2
+
+    :cond_17
+    iget-boolean p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    iget-boolean p1, p1, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    if-eq p0, p1, :cond_1e
+
+    return v2
+
+    :cond_1e
+    return v0
+.end method
+
+.method public final getNegated()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    return p0
+.end method
+
+.method public final getValue()Ljava/lang/String;
+    .registers 1
+
+    iget-object p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public hashCode()I
+    .registers 2
+
+    iget-object v0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-boolean p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    invoke-static {p0}, Ljava/lang/Boolean;->hashCode(Z)I
+
+    move-result p0
+
+    add-int/2addr p0, v0
+
+    return p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 4
+
+    iget-object v0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->value:Ljava/lang/String;
+
+    iget-boolean p0, p0, Lcom/rlmobile/ascent/reader/lib/domain/library/model/search/GeneralQueryNode;->negated:Z
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "GeneralQueryNode(value="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", negated="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string p0, ")"
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method

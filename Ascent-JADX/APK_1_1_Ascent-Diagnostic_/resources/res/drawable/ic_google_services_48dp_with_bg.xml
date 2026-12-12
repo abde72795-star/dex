@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="40dp"
+        android:width="40dp"
+        android:drawable="@drawable/oval_primary_container"
+        android:left="4dp"
+        android:top="4dp"
+        android:right="4dp"
+        android:bottom="4dp"/>
+    <item
+        android:height="48dp"
+        android:width="48dp"
+        android:drawable="@drawable/ic_google_services_48dp"/>
+</layer-list>

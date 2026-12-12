@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/drag_handle_bar"
+        android:layout_width="@dimen/default_browser_bottom_sheet_drag_handle_bar_width"
+        android:layout_height="@dimen/default_browser_bottom_sheet_drag_handel_bar_height"
+        android:src="@drawable/drag_handlebar"
+        android:importantForAccessibility="no"
+        android:layout_marginVertical="@dimen/default_browser_bottom_sheet_drag_handel_bar_margin_vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/divider_color"/>
+</merge>

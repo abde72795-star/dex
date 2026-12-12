@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="?android:attr/selectableItemBackground"
+    android:padding="6dp"
+    android:focusable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/site_search_list_item_min_height">
+    <ImageView
+        android:layout_width="@dimen/search_engine_favicon_size"
+        android:layout_height="@dimen/search_engine_favicon_size"
+        android:contentDescription="@null"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="16dp"
+        app:srcCompat="@drawable/ic_add_24dp"
+        app:tint="?android:attr/textColorLink"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/site_search_add_site_search_button_label"/>
+</LinearLayout>

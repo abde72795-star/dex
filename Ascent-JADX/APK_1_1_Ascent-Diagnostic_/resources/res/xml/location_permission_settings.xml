@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:key="page_description"
+        android:summary="@string/website_settings_permissions_geolocation_description"
+        app:allowDividerBelow="false"
+        app:iconSpaceReserved="false"/>
+    <org.chromium.components.browser_ui.site_settings.LocationPermissionOptionsPreference
+        android:key="radio_button_group"
+        app:allowDividerBelow="false"/>
+</PreferenceScreen>

@@ -1,0 +1,5 @@
+{
+ "Could not download the %1$s text recogniser; it will be tried again later": "تعذّر تنزيل أداة التعرّف على الكتابة %1$s؛ ستُعاد المحاولة لاحقًا",
+ "Could not download the text recogniser; it will be tried again later": "تعذّر تنزيل أداة التعرّف على النص؛ ستُعاد المحاولة لاحقًا",
+ "Text recognition for this language is not available on this phone": "التعرّف على النص لهذه اللغة غير متاح على هذا الهاتف"
+}

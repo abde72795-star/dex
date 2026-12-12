@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <size
+                android:height="24dp"
+                android:width="@dimen/glic_menu_end_icon_width"/>
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/ic_move_item_24dp"
+        android:start="16dp"
+        android:end="0dp"/>
+</layer-list>

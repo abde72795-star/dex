@@ -1,0 +1,16 @@
+.class public final Lhkv;
+.super Logv;
+
+
+# virtual methods
+.method public final doInBackground([Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+
+    iget-object p0, p0, Logv;->b:Lngv;
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lngv;->a:Lorg/json/JSONObject;
+
+    return-object p1
+.end method

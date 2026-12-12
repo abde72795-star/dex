@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_selected="true"
+        android:height="@dimen/fusebox_popover_pill_button_bg_height"
+        android:width="@dimen/fusebox_popover_pill_button_bg_width">
+        <inset
+            android:insetTop="6dp"
+            android:insetBottom="6dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@android:color/transparent"/>
+                <stroke
+                    android:width="2dp"
+                    android:color="?attr/colorOnSurface"/>
+                <corners android:radius="@dimen/fusebox_popover_pill_button_bg_corner_radius"/>
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+</selector>

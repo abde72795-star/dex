@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.p044ui.hierarchicalmenu.MenuItemWithSubmenuView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/OverflowMenuItem">
+    <TextView
+        android:textAppearance="@style/TextAppearance.DensityAdaptive.TextLarge.Primary"
+        android:ellipsize="end"
+        android:gravity="start|center_vertical"
+        android:id="@+id/menu_item_text"
+        android:duplicateParentState="true"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/listItemHeight"
+        android:maxLines="1"
+        android:layout_weight="1"
+        android:textAlignment="viewStart"
+        style="@style/AppMenuItemText"/>
+    <ImageView
+        android:id="@+id/submenu_arrow"
+        android:background="@android:color/transparent"
+        android:layout_width="?attr/listItemIconSize"
+        android:layout_height="match_parent"
+        android:src="@drawable/outline_chevron_right_24dp"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"/>
+</org.chromium.p044ui.hierarchicalmenu.MenuItemWithSubmenuView>

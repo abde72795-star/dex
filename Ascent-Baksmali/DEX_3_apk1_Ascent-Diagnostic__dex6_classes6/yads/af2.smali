@@ -1,0 +1,190 @@
+.class public final Lyads/af2;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# static fields
+.field public static final c:Ljava/util/regex/Pattern;
+
+
+# instance fields
+.field public a:I
+
+.field public b:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    const-string v0, "^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lyads/af2;->c:Ljava/util/regex/Pattern;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lyads/af2;->a:I
+
+    iput v0, p0, Lyads/af2;->b:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lyads/fq3;)V
+    .registers 7
+
+    const/4 v0, 0x0
+
+    :goto_1
+    iget-object v1, p1, Lyads/fq3;->c:[Lyads/eq3;
+
+    array-length v2, v1
+
+    if-ge v0, v2, :cond_45
+
+    aget-object v1, v1, v0
+
+    instance-of v2, v1, Lyads/p60;
+
+    const-string v3, "iTunSMPB"
+
+    if-eqz v2, :cond_21
+
+    check-cast v1, Lyads/p60;
+
+    iget-object v2, v1, Lyads/p60;->e:Ljava/lang/String;
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_42
+
+    iget-object v1, v1, Lyads/p60;->f:Ljava/lang/String;
+
+    invoke-virtual {p0, v1}, Lyads/af2;->a(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_42
+
+    goto :goto_45
+
+    :cond_21
+    instance-of v2, v1, Lyads/z63;
+
+    if-eqz v2, :cond_42
+
+    check-cast v1, Lyads/z63;
+
+    iget-object v2, v1, Lyads/z63;->d:Ljava/lang/String;
+
+    const-string v4, "com.apple.iTunes"
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_42
+
+    iget-object v2, v1, Lyads/z63;->e:Ljava/lang/String;
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_42
+
+    iget-object v1, v1, Lyads/z63;->f:Ljava/lang/String;
+
+    invoke-virtual {p0, v1}, Lyads/af2;->a(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_42
+
+    goto :goto_45
+
+    :cond_42
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1
+
+    :cond_45
+    :goto_45
+    return-void
+.end method
+
+.method public final a(Ljava/lang/String;)Z
+    .registers 6
+
+    sget-object v0, Lyads/af2;->c:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2b
+
+    const/4 v0, 0x1
+
+    :try_start_d
+    invoke-virtual {p1, v0}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget v2, Lyads/nq5;->a:I
+
+    const/16 v2, 0x10
+
+    invoke-static {v1, v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
+
+    move-result v1
+
+    const/4 v3, 0x2
+
+    invoke-virtual {p1, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p1, v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
+
+    move-result p1
+
+    if-gtz v1, :cond_26
+
+    if-lez p1, :cond_2b
+
+    :cond_26
+    iput v1, p0, Lyads/af2;->a:I
+
+    iput p1, p0, Lyads/af2;->b:I
+    :try_end_2a
+    .catch Ljava/lang/NumberFormatException; {:try_start_d .. :try_end_2a} :catch_2b
+
+    return v0
+
+    :catch_2b
+    :cond_2b
+    const/4 p0, 0x0
+
+    return p0
+.end method

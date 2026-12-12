@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/min_touch_target_size">
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/drag_handlebar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:src="@drawable/drag_handlebar"
+        android:importantForAccessibility="no"/>
+    <TextView
+        android:gravity="center_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:text="@string/history_filter_by_app"
+        android:textDirection="locale"
+        android:layout_marginStart="@dimen/list_item_default_margin"
+        style="@style/TextAppearance.TextAccentMediumThick.Primary"/>
+</LinearLayout>

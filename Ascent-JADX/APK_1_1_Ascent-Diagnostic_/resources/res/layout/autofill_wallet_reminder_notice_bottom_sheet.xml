@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/autofill_bottom_sheet_spacing_medium"
+    android:paddingBottom="@dimen/autofill_bottom_sheet_spacing_large"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/autofill_bottom_sheet_padding_horizontal"
+    android:paddingEnd="@dimen/autofill_bottom_sheet_padding_horizontal">
+    <ImageView
+        android:id="@+id/wallet_reminder_header_icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/autofill_bottom_sheet_spacing_medium"
+        android:importantForAccessibility="no"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.Headline.Primary"
+        android:gravity="center_horizontal"
+        android:id="@+id/wallet_reminder_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/autofill_bottom_sheet_spacing_extra_small"
+        android:textAlignment="center"/>
+    <org.chromium.p044ui.widget.TextViewWithClickableSpans
+        android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+        android:id="@+id/wallet_reminder_legal_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/autofill_bottom_sheet_spacing_medium"
+        android:textAlignment="center"
+        app:leading="@dimen/text_size_medium_leading"/>
+    <org.chromium.p044ui.widget.ButtonCompat
+        android:id="@+id/wallet_reminder_button_got_it"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/autofill_wallet_reminder_notice_confirm_button_label"
+        style="@style/FilledButton"/>
+</LinearLayout>

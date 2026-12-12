@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.history.HistoryItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/list_item_rounded_background_selector"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_gravity="start|top"
+        android:id="@+id/spark_container"
+        android:visibility="gone"
+        android:layout_width="@dimen/history_item_spark_size"
+        android:layout_height="@dimen/history_item_spark_size"
+        android:layout_marginTop="@dimen/history_item_spark_margin_top"
+        android:layout_marginStart="@dimen/history_item_spark_margin_start">
+        <View
+            android:background="@drawable/oval_surface_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <ImageView
+            android:padding="@dimen/history_item_spark_padding"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_spark_24dp"
+            app:tint="?attr/colorPrimary"/>
+    </FrameLayout>
+</org.chromium.chrome.browser.history.HistoryItemView>

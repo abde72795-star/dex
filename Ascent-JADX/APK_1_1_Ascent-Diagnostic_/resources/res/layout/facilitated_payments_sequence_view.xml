@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/ttf_sheet_margin"
+    android:paddingEnd="@dimen/ttf_sheet_margin">
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/drag_handlebar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/facilitated_payments_drag_handlebar_margin_top"
+        android:layout_marginBottom="@dimen/facilitated_payments_drag_handlebar_margin_bottom"
+        android:importantForAccessibility="no"
+        app:srcCompat="@drawable/drag_handlebar"/>
+    <FrameLayout
+        android:id="@+id/screen_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

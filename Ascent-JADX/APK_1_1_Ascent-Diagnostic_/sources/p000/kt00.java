@@ -1,0 +1,15 @@
+package p000;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public final /* synthetic */ class kt00 implements fu00 {
+
+    /* JADX INFO: renamed from: a */
+    public /* synthetic */ b3z f55625a;
+
+    @Override // p000.fu00
+    /* JADX INFO: renamed from: a */
+    public final /* synthetic */ void mo1935a(Object obj) {
+        ((zt00) obj).mo30571A0(this.f55625a);
+    }
+}

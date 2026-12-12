@@ -1,0 +1,34 @@
+.class public final Lcom/vungle/ads/internal/protos/Sdk;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vungle/ads/internal/protos/Sdk$SDKMetric;,
+        Lcom/vungle/ads/internal/protos/Sdk$SDKMetricOrBuilder;,
+        Lcom/vungle/ads/internal/protos/Sdk$MetricBatch;,
+        Lcom/vungle/ads/internal/protos/Sdk$MetricBatchOrBuilder;,
+        Lcom/vungle/ads/internal/protos/Sdk$SDKError;,
+        Lcom/vungle/ads/internal/protos/Sdk$SDKErrorOrBuilder;,
+        Lcom/vungle/ads/internal/protos/Sdk$SDKErrorBatch;,
+        Lcom/vungle/ads/internal/protos/Sdk$SDKErrorBatchOrBuilder;
+    }
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static registerAllExtensions(Lcom/google/protobuf/ExtensionRegistryLite;)V
+    .registers 1
+
+    return-void
+.end method

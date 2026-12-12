@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/facilitated_payments_progress_screen_height"
+    android:layout_marginTop="@dimen/facilitated_payments_progress_screen_margin_top">
+    <ImageView
+        android:id="@+id/gpay_icon"
+        android:focusable="true"
+        android:layout_width="@dimen/facilitated_payments_gpay_icon_width"
+        android:layout_height="@dimen/facilitated_payments_gpay_icon_height"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:contentDescription="@string/facilitated_payments_google_pay"
+        android:importantForAccessibility="yes"
+        app:srcCompat="@drawable/google_pay"/>
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:layout_centerInParent="true"
+        app:indeterminateTrackVisible="true"
+        app:indicatorColor="?attr/colorPrimary"
+        app:indicatorSize="@dimen/facilitated_payments_progress_bar_size"
+        app:trackThickness="@dimen/facilitated_payments_progress_bar_track_thickness"/>
+    <ImageView
+        android:layout_width="@dimen/facilitated_payments_progress_screen_lock_size"
+        android:layout_height="@dimen/facilitated_payments_progress_screen_lock_size"
+        android:src="@drawable/lock_icon"
+        android:layout_centerInParent="true"
+        android:importantForAccessibility="no"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+        android:id="@+id/progress_message"
+        android:focusable="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/facilitated_payments_progress_message_margin_top"
+        android:layout_below="@+id/progress_bar"
+        android:layout_centerHorizontal="true"
+        android:textAlignment="center"
+        android:accessibilityTraversalBefore="@+id/gpay_icon"/>
+</RelativeLayout>

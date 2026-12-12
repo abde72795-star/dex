@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orderingFromXml="false">
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:id="@+id/autofill_personal_context_switch"
+        android:title="@string/personal_context_autofill_settings_switch_title_android"
+        android:key="autofill_personal_context_switch"
+        android:summary="@string/personal_context_autofill_settings_switch_summary_android"
+        android:order="0"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+        android:id="@+id/autofill_personal_context_manage_connected_apps"
+        android:title="@string/personal_context_autofill_settings_manage_connected_apps_title_android"
+        android:key="autofill_personal_context_manage_connected_apps"
+        android:summary="@string/personal_context_autofill_settings_manage_connected_apps_summary_android"
+        android:order="1"
+        android:widgetLayout="@layout/preference_widget_open_in_new"/>
+    <org.chromium.chrome.browser.autofill.settings.personal_context.AutofillPersonalContextNoticePreference
+        android:title="@string/personal_context_autofill_settings_helping_improve_notice_android"
+        android:key="personal_context_notice_preference"
+        android:summary="@string/personal_context_autofill_settings_helping_improve_notice_android_summary"
+        android:order="1"
+        app:backgroundStyle="card"
+        app:expandedContentLayout="@layout/autofill_personal_context_expandable_notice"/>
+</PreferenceScreen>

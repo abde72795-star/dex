@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tint="?attr/colorSurfaceContainer"
+    android:shape="rectangle">
+    <solid android:color="@android:color/white"/>
+    <corners
+        android:topLeftRadius="@dimen/tab_group_list_item_small_radius"
+        android:topRightRadius="@dimen/tab_group_list_item_small_radius"
+        android:bottomLeftRadius="@dimen/tab_group_list_item_small_radius"
+        android:bottomRightRadius="@dimen/tab_group_list_item_small_radius"/>
+</shape>

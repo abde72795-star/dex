@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/page_zoom_view_padding"
+    android:paddingRight="@dimen/page_zoom_view_padding"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:background="@drawable/page_zoom_background"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/page_zoom_view_level_margin"
+        android:elevation="@dimen/page_zoom_view_elevation">
+        <TextView
+            android:gravity="center"
+            android:layout_gravity="center_vertical"
+            android:id="@+id/page_zoom_current_zoom_level"
+            android:padding="@dimen/page_zoom_view_level_padding"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="center"
+            android:accessibilityLiveRegion="assertive"
+            style="@style/TextAppearance.TextLarge.Primary"/>
+        <View
+            android:layout_gravity="center_vertical"
+            android:id="@+id/page_zoom_reset_divider"
+            style="@style/VerticalDivider"/>
+        <org.chromium.p044ui.widget.ButtonCompat
+            android:layout_gravity="center_vertical"
+            android:id="@+id/page_zoom_reset_zoom_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target_size"
+            android:text="@string/reset"
+            android:textAlignment="center"
+            style="@style/TextAppearance.PageZoomResetButton"/>
+    </LinearLayout>
+    <include layout="@layout/page_zoom_slider"/>
+</LinearLayout>

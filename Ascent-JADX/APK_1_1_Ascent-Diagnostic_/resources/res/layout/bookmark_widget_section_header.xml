@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textAppearance="@style/TextAppearance.TextSmall.Secondary"
+    android:gravity="center_vertical"
+    android:id="@+id/title"
+    android:background="@android:color/transparent"
+    android:focusable="false"
+    android:clickable="false"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/bookmark_widget_section_header_min_height"
+    android:layout_marginTop="4dp"
+    android:singleLine="true"
+    android:paddingStart="@dimen/bookmark_widget_section_header_padding_start"
+    android:paddingEnd="16dp"/>

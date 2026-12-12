@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <org.chromium.p044ui.widget.LoadingView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/autofill_ai_loading_view"
+        android:layout_width="@dimen/autofill_loading_dialog_spinner_size"
+        android:layout_height="@dimen/autofill_loading_dialog_spinner_size"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextMedium.Primary"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/autofill_ai_loading_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"/>
+</LinearLayout>

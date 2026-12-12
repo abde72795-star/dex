@@ -1,0 +1,19 @@
+package kotlinx.datetime.format;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.MutablePropertyReference0Impl;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(m27350k = 3, m27351mv = {2, 1, 0}, m27353xi = 48)
+public /* synthetic */ class DateTimeComponents$second$2 extends MutablePropertyReference0Impl {
+    @Override // kotlin.jvm.internal.MutablePropertyReference0Impl, kotlin.reflect.KProperty0
+    public Object get() {
+        return ((IncompleteLocalTime) this.receiver).getSecond();
+    }
+
+    @Override // kotlin.jvm.internal.MutablePropertyReference0Impl, kotlin.reflect.KMutableProperty0
+    public void set(Object obj) {
+        ((IncompleteLocalTime) this.receiver).setSecond((Integer) obj);
+    }
+}

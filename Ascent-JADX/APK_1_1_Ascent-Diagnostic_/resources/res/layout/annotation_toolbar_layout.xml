@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.pdf.view.annotation.AnnotationToolbarView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/annotationToolbar"
+    android:background="@drawable/annotation_toolbar_background"
+    android:padding="@dimen/padding_8dp"
+    android:focusable="true"
+    android:visibility="gone"
+    android:clickable="true"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/margin_12dp"
+    android:elevation="@dimen/annotation_toolbar_elevation"/>

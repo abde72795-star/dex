@@ -1,0 +1,58 @@
+.class public final Lmp8;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+# interfaces
+.implements Landroid/os/Parcelable$Creator;
+
+
+# virtual methods
+.method public final createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+    .registers 4
+
+    new-instance p0, Landroidx/media3/extractor/metadata/emsg/EventMessage;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget v1, Leit;->a:I
+
+    iput-object v0, p0, Landroidx/media3/extractor/metadata/emsg/EventMessage;->c:Ljava/lang/String;
+
+    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/media3/extractor/metadata/emsg/EventMessage;->d:Ljava/lang/String;
+
+    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Landroidx/media3/extractor/metadata/emsg/EventMessage;->e:J
+
+    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Landroidx/media3/extractor/metadata/emsg/EventMessage;->f:J
+
+    invoke-virtual {p1}, Landroid/os/Parcel;->createByteArray()[B
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/media3/extractor/metadata/emsg/EventMessage;->g:[B
+
+    return-object p0
+.end method
+
+.method public final newArray(I)[Ljava/lang/Object;
+    .registers 2
+
+    new-array p0, p1, [Landroidx/media3/extractor/metadata/emsg/EventMessage;
+
+    return-object p0
+.end method

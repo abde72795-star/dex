@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textAppearance="@style/TextAppearance.TextMedium.OnAccent1Container"
+    android:ellipsize="end"
+    android:layout_gravity="start|bottom"
+    android:id="@+id/status_bar_text"
+    android:background="@drawable/link_status_bar_background"
+    android:padding="8dp"
+    android:visibility="gone"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/link_hover_status_bar_margin"
+    android:maxWidth="@dimen/link_hover_status_bar_max_width"
+    android:maxLines="1"
+    android:layout_marginStart="@dimen/link_hover_status_bar_margin"
+    android:layout_marginEnd="@dimen/link_hover_status_bar_margin"
+    android:elevation="8dp"/>

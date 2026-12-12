@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:id="@+id/touch_to_fill_bnpl_tos_sheet_item"
+    android:background="@android:color/transparent"
+    android:descendantFocusability="blocksDescendants"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/ttf_for_sheet_item_margin_bottom"
+    android:layout_marginHorizontal="@dimen/ttf_for_sheet_item_margin_horizontal"
+    android:paddingHorizontal="@dimen/ttf_for_sheet_item_padding"
+    android:paddingVertical="@dimen/bnpl_tos_sheet_item_padding_vertical">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/bnpl_tos_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:layout_marginEnd="@dimen/ttf_for_sheet_item_icon_margin_end"/>
+    <org.chromium.p044ui.widget.TextViewWithClickableSpans
+        android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+        android:gravity="start|top"
+        android:id="@+id/bnpl_tos_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="@dimen/bnpl_tos_sheet_item_margin_end"/>
+</LinearLayout>

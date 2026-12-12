@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/touch_to_fill_error_screen_list"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:divider="@null"
+    android:layout_marginStart="@dimen/ttf_sheet_margin"
+    android:layout_marginEnd="@dimen/ttf_sheet_margin"/>

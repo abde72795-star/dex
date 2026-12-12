@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/shortcut_newtab"
+        android:shortcutId="new-tab-shortcut"
+        android:shortcutShortLabel="@string/menu_new_tab">
+        <intent
+            android:targetPackage="com.rlmobile.ascent"
+            android:action="chromium.shortcut.action.OPEN_NEW_TAB"
+            android:targetClass="org.chromium.chrome.browser.LauncherShortcutActivity"/>
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/shortcut_incognito"
+        android:enabled="false"
+        android:shortcutId="new-incognito-tab-shortcut"
+        android:shortcutShortLabel="@string/menu_new_incognito_tab"
+        android:shortcutLongLabel="@string/menu_new_incognito_tab"
+        android:shortcutDisabledMessage="@string/disabled_incognito_launcher_shortcut_message">
+        <intent
+            android:targetPackage="com.rlmobile.ascent"
+            android:action="chromium.shortcut.action.OPEN_NEW_INCOGNITO_TAB"
+            android:targetClass="org.chromium.chrome.browser.LauncherShortcutActivity"/>
+    </shortcut>
+    <share-target
+        android:targetPackage="com.rlmobile.ascent"
+        android:targetClass="com.google.android.apps.chrome.IntentDispatcher">
+        <category android:name="org.chromium.chrome.browser.share.send_tab_to_self.category.DEVICE"/>
+        <data android:mimeType="text/plain"/>
+    </share-target>
+</shortcuts>

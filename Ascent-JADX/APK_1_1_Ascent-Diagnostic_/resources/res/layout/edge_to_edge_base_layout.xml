@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.ui.edge_to_edge.layout.EdgeToEdgeBaseLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/edge_to_edge_base_layout"
+    android:background="@android:color/transparent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>

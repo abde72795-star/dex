@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gradient xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:angle="0"
+    android:type="linear"
+    android:startX="5.364"
+    android:startY="10.228"
+    android:endX="11.749"
+    android:endY="4.831">
+    <item
+        android:color="@color/spark_blue_gradient_start"
+        android:offset="0"/>
+    <item
+        android:color="@color/spark_blue_gradient_mid"
+        android:offset="0.378"/>
+    <item
+        android:color="@color/spark_blue_gradient_end"
+        android:offset="0.775"/>
+    <item
+        android:color="@color/spark_blue_gradient_last"
+        android:offset="0.796"/>
+</gradient>

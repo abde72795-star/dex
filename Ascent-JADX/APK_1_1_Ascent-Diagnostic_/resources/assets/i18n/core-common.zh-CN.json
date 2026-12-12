@@ -1,0 +1,19 @@
+{
+ "%1$s (Error %2$s)": "%1$s（错误 %2$s）",
+ "%1$sK": "%1$sK",
+ "%1$sM": "%1$sM",
+ "%1$sB": "%1$sB",
+ "%1$s KB": "%1$s KB",
+ "%1$s MB": "%1$s MB",
+ "%1$s GB": "%1$s GB",
+ "%1$s s": "%1$s 秒",
+ "%1$s min": "%1$s 分钟",
+ "%1$s h": "%1$s 小时",
+ "%1$s days": "%1$s 天",
+ "Close": "关闭",
+ "%1$s: %2$s at the left, %3$s at the right": "%1$s：左端为%2$s，右端为%3$s",
+ "%1$s: %2$s at the right, %3$s at the left": "%1$s：右端为%2$s，左端为%3$s",
+ "What's new": "新功能",
+ "Version %1$s": "版本 %1$s",
+ "See all changes": "查看全部更新"
+}

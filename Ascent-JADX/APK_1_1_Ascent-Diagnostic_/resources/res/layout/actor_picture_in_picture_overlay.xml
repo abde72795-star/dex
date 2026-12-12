@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.actor.ui.ActorPictureInPictureOverlayView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:id="@+id/actor_pip_overlay_root"
+    android:background="?attr/colorSurface"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/actor_pip_padding_horizontal"
+    android:paddingEnd="@dimen/actor_pip_padding_horizontal">
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:id="@+id/pip_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="2"
+        android:drawableTop="@drawable/ic_chrome"
+        android:drawablePadding="@dimen/actor_pip_title_drawable_padding"
+        android:drawableTint="?attr/colorOnSurface"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.TextSmall.Primary"
+        android:gravity="center_horizontal"
+        android:id="@+id/pip_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/actor_pip_status_margin_top"/>
+</org.chromium.chrome.browser.actor.ui.ActorPictureInPictureOverlayView>

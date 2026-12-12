@@ -1,0 +1,14 @@
+package p000;
+
+import android.os.IInterface;
+import com.google.android.gms.ads.internal.client.zze;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public interface ilz extends IInterface {
+    /* JADX INFO: renamed from: g */
+    void mo3429g(zze zzeVar);
+
+    /* JADX INFO: renamed from: w */
+    void mo3431w(String str);
+}

@@ -1,0 +1,19 @@
+{
+ "%1$s (Error %2$s)": "%1$s (Kesalahan %2$s)",
+ "%1$sK": "%1$s rb",
+ "%1$sM": "%1$s jt",
+ "%1$sB": "%1$s M",
+ "%1$s KB": "%1$s KB",
+ "%1$s MB": "%1$s MB",
+ "%1$s GB": "%1$s GB",
+ "%1$s s": "%1$s dtk",
+ "%1$s min": "%1$s mnt",
+ "%1$s h": "%1$s jam",
+ "%1$s days": "%1$s hari",
+ "Close": "Tutup",
+ "%1$s: %2$s at the left, %3$s at the right": "%1$s: %2$s di kiri, %3$s di kanan",
+ "%1$s: %2$s at the right, %3$s at the left": "%1$s: %2$s di kanan, %3$s di kiri",
+ "What's new": "Yang baru",
+ "Version %1$s": "Versi %1$s",
+ "See all changes": "Lihat semua perubahan"
+}

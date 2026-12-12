@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/privacy_guide_welcome_scrollview"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:layout_marginHorizontal="@dimen/all_content_marginHorizontal">
+        <ImageView
+            android:layout_gravity="center_horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:maxHeight="@dimen/illustration_maxHeight"
+            android:importantForAccessibility="no"
+            android:layout_marginHorizontal="@dimen/standard_illustration_marginHorizontal"
+            android:layout_marginVertical="@dimen/welcome_done_step_illustration_marginVertical"
+            app:srcCompat="@drawable/privacy_guide_welcome_image"/>
+        <TextView
+            android:id="@+id/welcome_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/privacy_guide_welcome_title"
+            style="@style/TextAppearance.Headline2Thick.Primary"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/privacy_guide_welcome_description"
+            style="@style/TextAppearance.TextLarge.Secondary"/>
+    </LinearLayout>
+</ScrollView>

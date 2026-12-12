@@ -1,0 +1,43 @@
+.class final Lkotlin/reflect/jvm/internal/impl/types/NotNullSimpleType;
+.super Lkotlin/reflect/jvm/internal/impl/types/DelegatingSimpleTypeImpl;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# direct methods
+.method public constructor <init>(Lkotlin/reflect/jvm/internal/impl/types/SimpleType;)V
+    .registers 2
+
+    invoke-direct {p0, p1}, Lkotlin/reflect/jvm/internal/impl/types/DelegatingSimpleTypeImpl;-><init>(Lkotlin/reflect/jvm/internal/impl/types/SimpleType;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public isMarkedNullable()Z
+    .registers 1
+
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public bridge synthetic replaceDelegate(Lkotlin/reflect/jvm/internal/impl/types/SimpleType;)Lkotlin/reflect/jvm/internal/impl/types/DelegatingSimpleType;
+    .registers 2
+
+    invoke-virtual {p0, p1}, Lkotlin/reflect/jvm/internal/impl/types/NotNullSimpleType;->replaceDelegate(Lkotlin/reflect/jvm/internal/impl/types/SimpleType;)Lkotlin/reflect/jvm/internal/impl/types/NotNullSimpleType;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public replaceDelegate(Lkotlin/reflect/jvm/internal/impl/types/SimpleType;)Lkotlin/reflect/jvm/internal/impl/types/NotNullSimpleType;
+    .registers 2
+
+    new-instance p0, Lkotlin/reflect/jvm/internal/impl/types/NotNullSimpleType;
+
+    invoke-direct {p0, p1}, Lkotlin/reflect/jvm/internal/impl/types/NotNullSimpleType;-><init>(Lkotlin/reflect/jvm/internal/impl/types/SimpleType;)V
+
+    return-object p0
+.end method

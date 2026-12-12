@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/extensions_menu_site_permissions_page"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="2dp">
+    <include
+        android:id="@+id/extensions_menu_site_permissions_page_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/extensions_menu_site_permissions_page_header"/>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <View style="@style/ExtensionsMenuDivider"/>
+            <TextView
+                android:textAppearance="@style/TextAppearance.TextMedium.Primary"
+                android:id="@+id/extensions_menu_site_permissions_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Site Permissions"
+                android:paddingHorizontal="@dimen/extensions_menu_horizontal_padding"
+                android:paddingVertical="@dimen/extensions_menu_toggle_vertical_padding"/>
+            <org.chromium.components.browser_ui.widget.RadioButtonWithDescriptionLayout
+                android:id="@+id/extensions_menu_site_permissions_radio_group"
+                android:paddingBottom="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <org.chromium.components.browser_ui.widget.RadioButtonWithDescription
+                    android:id="@+id/extensions_menu_site_permissions_on_click"
+                    android:background="@drawable/extensions_menu_background_selector"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Runs only after you click the extension"
+                    app:descriptionTextAppearance="@style/TextAppearance.TextSmall.Secondary.Baseline"
+                    app:primaryText="Ask on every visit"
+                    app:primaryTextAppearance="@style/TextAppearance.TextMedium.Primary.Baseline"/>
+                <org.chromium.components.browser_ui.widget.RadioButtonWithDescription
+                    android:id="@+id/extensions_menu_site_permissions_on_site"
+                    android:background="@drawable/extensions_menu_background_selector"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Runs automatically every time you visit this site"
+                    app:descriptionTextAppearance="@style/TextAppearance.TextSmall.Secondary.Baseline"
+                    app:primaryText="Always on"
+                    app:primaryTextAppearance="@style/TextAppearance.TextMedium.Primary.Baseline"/>
+                <org.chromium.components.browser_ui.widget.RadioButtonWithDescription
+                    android:id="@+id/extensions_menu_site_permissions_on_all_sites"
+                    android:background="@drawable/extensions_menu_background_selector"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Runs automatically on all sites you visit"
+                    app:descriptionTextAppearance="@style/TextAppearance.TextSmall.Secondary.Baseline"
+                    app:primaryText="Always on all sites"
+                    app:primaryTextAppearance="@style/TextAppearance.TextMedium.Primary.Baseline"/>
+            </org.chromium.components.browser_ui.widget.RadioButtonWithDescriptionLayout>
+            <View style="@style/ExtensionsMenuDivider"/>
+            <LinearLayout
+                android:id="@+id/extensions_menu_show_requests_toggle_container"
+                android:paddingVertical="@dimen/extensions_menu_vertical_padding"
+                style="@style/ExtensionsMenuControlRow">
+                <TextView
+                    android:id="@+id/extensions_menu_show_requests_toggle_text"
+                    android:text="Allowed to show requests in the toolbar"
+                    android:layout_marginStart="8dp"
+                    style="@style/ExtensionsMenuControlText"/>
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/extensions_menu_show_requests_toggle"
+                    android:focusable="false"
+                    android:clickable="false"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"/>
+            </LinearLayout>
+            <View style="@style/ExtensionsMenuDivider"/>
+            <LinearLayout
+                android:id="@+id/extensions_menu_manage_this_extension"
+                android:paddingVertical="@dimen/extensions_menu_vertical_padding"
+                style="@style/ExtensionsMenuControlRow">
+                <TextView
+                    android:id="@+id/extensions_menu_manage_this_extension_text"
+                    android:text="Manage this extension"
+                    android:layout_marginStart="8dp"
+                    style="@style/ExtensionsMenuControlText"/>
+                <ImageView
+                    android:id="@+id/extensions_menu_manage_this_extension_chevron"
+                    android:src="@drawable/outline_chevron_right_24dp"
+                    android:importantForAccessibility="no"
+                    style="@style/ExtensionsMenuControlIcon"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

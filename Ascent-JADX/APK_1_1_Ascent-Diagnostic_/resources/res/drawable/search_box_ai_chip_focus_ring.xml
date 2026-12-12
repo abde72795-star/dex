@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:paddingMode="stack">
+    <item>
+        <selector>
+            <item android:state_focused="true">
+                <inset
+                    android:insetTop="@dimen/ai_chip_vertical_inset"
+                    android:insetBottom="@dimen/ai_chip_vertical_inset">
+                    <shape android:shape="rectangle">
+                        <stroke
+                            android:width="@dimen/focused_outline_stroke_width"
+                            android:color="?attr/colorPrimary"/>
+                        <corners android:radius="21dp"/>
+                    </shape>
+                </inset>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/transparent"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+    <item
+        android:id="@+id/glif_border_layer"
+        android:top="@dimen/ai_chip_vertical_inset"
+        android:bottom="@dimen/ai_chip_vertical_inset"
+        android:start="@dimen/ai_chip_horizontal_inset"
+        android:end="@dimen/ai_chip_horizontal_inset">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,22 @@
+package com.iab.omid.library.vungle.adsession.media;
+
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes3.dex */
+public enum PlayerState {
+    MINIMIZED("minimized"),
+    COLLAPSED("collapsed"),
+    NORMAL("normal"),
+    EXPANDED("expanded"),
+    FULLSCREEN("fullscreen");
+
+    private final String playerState;
+
+    PlayerState(String str) {
+        this.playerState = str;
+    }
+
+    @Override // java.lang.Enum
+    public String toString() {
+        return this.playerState;
+    }
+}

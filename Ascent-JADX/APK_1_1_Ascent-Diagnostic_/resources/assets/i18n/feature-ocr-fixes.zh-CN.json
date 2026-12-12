@@ -1,0 +1,5 @@
+{
+ "Could not download the %1$s text recogniser; it will be tried again later": "无法下载%1$s文字识别器，稍后将重试",
+ "Could not download the text recogniser; it will be tried again later": "无法下载文字识别器，稍后将重试",
+ "Text recognition for this language is not available on this phone": "此手机不支持该语言的文字识别"
+}

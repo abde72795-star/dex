@@ -1,0 +1,851 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_add_tab_to_group_menu_item">
+        <item quantity="one">Add %1$d selected tab to group</item>
+        <item quantity="other">Add %1$d selected tabs to group</item>
+    </plurals>
+    <plurals name="accessibility_add_tab_to_new_group_menu_item">
+        <item quantity="one">Add %1$d tab to group</item>
+        <item quantity="other">Add %1$d tabs to group</item>
+    </plurals>
+    <plurals name="accessibility_archived_tabs_dialog_close_action">
+        <item quantity="one">Close %1$d selected item</item>
+        <item quantity="other">Close %1$d selected items</item>
+    </plurals>
+    <plurals name="accessibility_archived_tabs_dialog_restore_action">
+        <item quantity="one">Restore %1$d selected item</item>
+        <item quantity="other">Restore %1$d selected items</item>
+    </plurals>
+    <plurals name="accessibility_close_tab_group_button_with_color">
+        <item quantity="one">Close tab group with %1$d tab, color %2$s.</item>
+        <item quantity="other">Close tab group with %1$d tabs, color %2$s.</item>
+    </plurals>
+    <plurals name="accessibility_close_tab_group_button_with_group_name_with_color">
+        <item quantity="one">Close %1$s group with %2$d tab, color %3$s.</item>
+        <item quantity="other">Close %1$s group with %2$d tabs, color %3$s.</item>
+    </plurals>
+    <plurals name="accessibility_dialog_back_button">
+        <item quantity="one">Collapse %1$d tab.</item>
+        <item quantity="other">Collapse tab group with %1$d tabs.</item>
+    </plurals>
+    <plurals name="accessibility_dialog_back_button_with_group_name">
+        <item quantity="one">Collapse %1$s tab group with %2$d tab.</item>
+        <item quantity="other">Collapse %1$s tab group with %2$d tabs.</item>
+    </plurals>
+    <plurals name="accessibility_download_manager_ui_all">
+        <item quantity="one">All files, 1 file in list</item>
+        <item quantity="other">All files, %d files in list</item>
+    </plurals>
+    <plurals name="accessibility_download_manager_ui_audio">
+        <item quantity="one">Audio files, 1 audio file in list</item>
+        <item quantity="other">Audio files, %d audio files in list</item>
+    </plurals>
+    <plurals name="accessibility_download_manager_ui_images">
+        <item quantity="one">Images, 1 image in list</item>
+        <item quantity="other">Images, %d images in list</item>
+    </plurals>
+    <plurals name="accessibility_download_manager_ui_other">
+        <item quantity="one">Other 1 file in list</item>
+        <item quantity="other">Other %d files in list</item>
+    </plurals>
+    <plurals name="accessibility_download_manager_ui_pages">
+        <item quantity="one">Pages, 1 page in list</item>
+        <item quantity="other">Pages, %d pages in list</item>
+    </plurals>
+    <plurals name="accessibility_download_manager_ui_video">
+        <item quantity="one">Videos, 1 video in list</item>
+        <item quantity="other">Videos, %d videos in list</item>
+    </plurals>
+    <plurals name="accessibility_expand_shared_tab_group_with_color">
+        <item quantity="one">Expand shared tab group with %1$d tab, color %2$s.</item>
+        <item quantity="other">Expand shared tab group with %1$d tabs, color %2$s.</item>
+    </plurals>
+    <plurals name="accessibility_expand_shared_tab_group_with_color_with_card_label">
+        <item quantity="one">Expand shared tab group with %1$d tab, color %2$s, with label %3$s.</item>
+        <item quantity="other">Expand shared tab group with %1$d tabs, color %2$s, with label %3$s.</item>
+    </plurals>
+    <plurals name="accessibility_expand_shared_tab_group_with_group_name_with_color">
+        <item quantity="one">Expand shared %1$s tab group with %2$d tab, color %3$s.</item>
+        <item quantity="other">Expand shared %1$s tab group with %2$d tabs, color %3$s.</item>
+    </plurals>
+    <plurals name="accessibility_expand_shared_tab_group_with_group_name_with_color_with_card_label">
+        <item quantity="one">Expand shared %1$s tab group with %2$d tab, color %3$s, with label %4$s.</item>
+        <item quantity="other">Expand shared %1$s tab group with %2$d tabs, color %3$s, with label %4$s.</item>
+    </plurals>
+    <plurals name="accessibility_expand_tab_group_with_color">
+        <item quantity="one">Expand tab group with %1$d tab, color %2$s.</item>
+        <item quantity="other">Expand tab group with %1$d tabs, color %2$s.</item>
+    </plurals>
+    <plurals name="accessibility_expand_tab_group_with_group_name_with_color">
+        <item quantity="one">Expand %1$s tab group with %2$d tab, color %3$s.</item>
+        <item quantity="other">Expand %1$s tab group with %2$d tabs, color %3$s.</item>
+    </plurals>
+    <plurals name="accessibility_merchant_viewer_message_description">
+        <item quantity="one"> %1$s/%2$s rating, %3$d review</item>
+        <item quantity="other">%1$s/%2$s rating, %3$d reviews</item>
+    </plurals>
+    <plurals name="accessibility_remove_selected_items">
+        <item quantity="one">Remove 1 selected item</item>
+        <item quantity="other">Remove %d selected items</item>
+    </plurals>
+    <plurals name="accessibility_restore_tab_group_with_color">
+        <item quantity="one">Restore and open tab group with %1$d tab, color %2$s.</item>
+        <item quantity="other">Restore and open tab group with %1$d tabs, color %2$s.</item>
+    </plurals>
+    <plurals name="accessibility_restore_tab_group_with_group_name_with_color">
+        <item quantity="one">Restore and open %1$s tab group with %2$d tab, color %3$s.</item>
+        <item quantity="other">Restore and open %1$s tab group with %2$d tabs, color %3$s.</item>
+    </plurals>
+    <plurals name="accessibility_share_selected_items">
+        <item quantity="one">Share 1 selected item</item>
+        <item quantity="other">Share %d selected items</item>
+    </plurals>
+    <plurals name="accessibility_tab_selection_editor_bookmark_tabs_action_button">
+        <item quantity="one">Bookmark %1$d selected tab</item>
+        <item quantity="other">Bookmark %1$d selected tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_selection_editor_close_tabs">
+        <item quantity="one">Close %1$d selected tab</item>
+        <item quantity="other">Close %1$d selected tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_selection_editor_pin_tabs">
+        <item quantity="one">Pin %1$d selected tab</item>
+        <item quantity="other">Pin %1$d selected tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_selection_editor_share_tabs_action_button">
+        <item quantity="one">Share %1$d selected tab</item>
+        <item quantity="other">Share %1$d selected tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_selection_editor_ungroup_tabs">
+        <item quantity="one">Ungroup %1$d selected tab</item>
+        <item quantity="other">Ungroup %1$d selected tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_selection_editor_unpin_tabs">
+        <item quantity="one">Unpin %1$d selected tab</item>
+        <item quantity="other">Unpin %1$d selected tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_switcher_standard_stack">
+        <item quantity="one">%1$d standard tab</item>
+        <item quantity="other">%1$d standard tabs</item>
+    </plurals>
+    <plurals name="accessibility_tab_switcher_standard_stack_with_notification">
+        <item quantity="one">%1$d standard tab with new activity in shared tab groups</item>
+        <item quantity="other">%1$d standard tabs with new activity in shared tab groups</item>
+    </plurals>
+    <plurals name="accessibility_toolbar_btn_tabswitcher_toggle_default">
+        <item quantity="one">See %1$d tab</item>
+        <item quantity="other">See %1$d tabs</item>
+    </plurals>
+    <plurals name="accessibility_toolbar_btn_tabswitcher_toggle_default_with_notification">
+        <item quantity="one">See %1$d tab with new activity in shared tab groups</item>
+        <item quantity="other">See %1$d tabs with new activity in shared tab groups</item>
+    </plurals>
+    <plurals name="add_tab_to_group_menu_item">
+        <item quantity="one">Add tab to group</item>
+        <item quantity="other">Add tabs to group</item>
+    </plurals>
+    <plurals name="add_tab_to_new_group_menu_item">
+        <item quantity="one">Add tab to new group</item>
+        <item quantity="other">Add tabs to new group</item>
+    </plurals>
+    <plurals name="add_tab_to_reading_list_menu_item">
+        <item quantity="one">Add tab to reading list</item>
+        <item quantity="other">Add tabs to reading list</item>
+    </plurals>
+    <plurals name="allsites_rws_list_summary">
+        <item quantity="one">Cookies allowed for %1$s %2$s site</item>
+        <item quantity="other">Cookies allowed for %1$s %2$s sites</item>
+    </plurals>
+    <plurals name="allsites_rws_summary">
+        <item quantity="one">%1$s site in %2$s&apos;s group of sites that can see your activity in the group</item>
+        <item quantity="other">%1$s sites in %2$s&apos;s group of sites that can see your activity in the group</item>
+    </plurals>
+    <plurals name="archive_dialog_close_all_inactive_tabs_confirmation_title">
+        <item quantity="one">Close 1 inactive item?</item>
+        <item quantity="other">Close %1$d inactive items?</item>
+    </plurals>
+    <plurals name="archive_settings_allow_autodelete_summary">
+        <item quantity="one">Inactive tabs and groups will be closed after 1 month</item>
+        <item quantity="other">Inactive tabs and groups will be closed after %1$d months</item>
+    </plurals>
+    <plurals name="archive_settings_summary">
+        <item quantity="one">After 1 day inactive</item>
+        <item quantity="other">After %1$d days inactive</item>
+    </plurals>
+    <plurals name="archived_tab_card_title">
+        <item quantity="one">(1) inactive item</item>
+        <item quantity="other">(%d) inactive items</item>
+    </plurals>
+    <plurals name="archived_tabs_auto_delete_promo_description">
+        <item quantity="one">Ascent automatically closes inactive tabs and tab groups after %1$d month. You can change this in settings.</item>
+        <item quantity="other">Ascent automatically closes inactive tabs and tab groups after %1$d months. You can change this in settings.</item>
+    </plurals>
+    <plurals name="archived_tabs_dialog_close_action">
+        <item quantity="one">Close item</item>
+        <item quantity="other">Close items</item>
+    </plurals>
+    <plurals name="archived_tabs_dialog_restore_action">
+        <item quantity="one">Restore item</item>
+        <item quantity="other">Restore items</item>
+    </plurals>
+    <plurals name="archived_tabs_dialog_title">
+        <item quantity="one">%1$d inactive item</item>
+        <item quantity="other">%1$d inactive items</item>
+    </plurals>
+    <plurals name="batch_upload_card_description_bookmark">
+        <item quantity="one">1 bookmark is saved only to this device. To use it on your other devices, save it in your Google Account.</item>
+        <item quantity="other">%d bookmarks are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+    </plurals>
+    <plurals name="batch_upload_card_description_bookmark_and_other">
+        <item quantity="one">1 bookmark and other items are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+        <item quantity="other">%d bookmarks and other items are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+    </plurals>
+    <plurals name="batch_upload_card_description_other">
+        <item quantity="one">1 item is saved only to this device. To use it on your other devices, save it in your Google Account.</item>
+        <item quantity="other">%d items are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+    </plurals>
+    <plurals name="batch_upload_card_description_password">
+        <item quantity="one">1 password is saved only to this device. To use it on your other devices, save it in your Google Account.</item>
+        <item quantity="other">%d passwords are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+    </plurals>
+    <plurals name="batch_upload_card_description_password_and_other">
+        <item quantity="one">1 password and other items are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+        <item quantity="other">%d passwords and other items are saved only to this device. To use them on your other devices, save them in your Google Account.</item>
+    </plurals>
+    <plurals name="batch_upload_dialog_bookmarks">
+        <item quantity="one">1 bookmark</item>
+        <item quantity="other">%d bookmarks</item>
+    </plurals>
+    <plurals name="batch_upload_dialog_passwords">
+        <item quantity="one">1 password</item>
+        <item quantity="other">%d passwords</item>
+    </plurals>
+    <plurals name="batch_upload_dialog_reading_list">
+        <item quantity="one">1 page on your reading list</item>
+        <item quantity="other">%d pages on your reading list</item>
+    </plurals>
+    <plurals name="batch_upload_saved_snackbar_message">
+        <item quantity="one">Item saved in your Google Account, %1$s.</item>
+        <item quantity="other">Items saved in your Google Account, %1$s.</item>
+    </plurals>
+    <plurals name="bookmark_search_num_results">
+        <item quantity="one">1 result found</item>
+        <item quantity="other">%d results found</item>
+    </plurals>
+    <plurals name="bookmarks_count">
+        <item quantity="one">%1$d bookmark</item>
+        <item quantity="other">%1$d bookmarks</item>
+    </plurals>
+    <plurals name="bottom_tab_grid_title_placeholder">
+        <item quantity="one">%1$d tab</item>
+        <item quantity="other">%1$d tabs</item>
+    </plurals>
+    <plurals name="close_all_tabs_and_groups_dialog_message_with_incognito_tabs">
+        <item quantity="one">Your closed tabs and groups can be reopened from the Recent tabs section and the Tab groups section. Your Incognito tab won&apos;t be available.</item>
+        <item quantity="other">Your closed tabs and groups can be reopened from the Recent tabs section and the Tab groups section. Your %d Incognito tabs won&apos;t be available.</item>
+    </plurals>
+    <plurals name="collaboration_preview_dialog_tabs">
+        <item quantity="one">1 tab</item>
+        <item quantity="other">%1$d tabs</item>
+    </plurals>
+    <plurals name="collaboration_preview_dialog_title_multiple">
+        <item quantity="one">Join tab group with %1$s and %2$d other</item>
+        <item quantity="other">Join tab group with %1$s and %2$d others</item>
+    </plurals>
+    <plurals name="contacts_picker_more_details">
+        <item quantity="one">(+ 1 more)</item>
+        <item quantity="other">(+ %d more)</item>
+    </plurals>
+    <plurals name="contextmenu_open_all_in_incognito_window_plural">
+        <item quantity="one">Open in Incognito window</item>
+        <item quantity="other">Open all (%d) in Incognito window</item>
+    </plurals>
+    <plurals name="contextmenu_open_all_in_new_tab_group_plural">
+        <item quantity="one">Open in new tab group</item>
+        <item quantity="other">Open all (%d) in new tab group</item>
+    </plurals>
+    <plurals name="contextmenu_open_all_in_new_window_plural">
+        <item quantity="one">Open in new window</item>
+        <item quantity="other">Open all (%d) in new window</item>
+    </plurals>
+    <plurals name="contextmenu_open_all_plural">
+        <item quantity="one">Open bookmark</item>
+        <item quantity="other">Open all (%d)</item>
+    </plurals>
+    <plurals name="cookies_count">
+        <item quantity="one">%d cookie</item>
+        <item quantity="other">%d cookies</item>
+    </plurals>
+    <plurals name="day">
+        <item quantity="one">1 day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="download_amount">
+        <item quantity="one">Next chapter</item>
+        <item quantity="other">Next %d chapters</item>
+    </plurals>
+    <plurals name="download_manager_n_hours">
+        <item quantity="one">%d hr</item>
+        <item quantity="other">%d hrs</item>
+    </plurals>
+    <plurals name="download_message_multiple_download_blocked">
+        <item quantity="one">1 was blocked by your organization</item>
+        <item quantity="other">%d were blocked by your organization</item>
+    </plurals>
+    <plurals name="download_message_multiple_download_complete">
+        <item quantity="one">File downloaded</item>
+        <item quantity="other">%d downloads complete</item>
+    </plurals>
+    <plurals name="download_message_multiple_download_dangerous">
+        <item quantity="one">Dangerous download blocked</item>
+        <item quantity="other">%d dangerous downloads blocked</item>
+    </plurals>
+    <plurals name="download_message_multiple_download_failed">
+        <item quantity="one">1 download failed</item>
+        <item quantity="other">%d downloads failed</item>
+    </plurals>
+    <plurals name="download_message_multiple_download_in_progress">
+        <item quantity="one">Downloading file…</item>
+        <item quantity="other">Downloading %d files…</item>
+    </plurals>
+    <plurals name="download_message_multiple_download_pending">
+        <item quantity="one">1 download pending</item>
+        <item quantity="other">%d downloads pending</item>
+    </plurals>
+    <plurals name="download_queue_summary">
+        <item quantity="one">%1$s remaining</item>
+        <item quantity="other">%1$s remaining</item>
+    </plurals>
+    <plurals name="download_ui_files_downloaded">
+        <item quantity="one">%1$d file downloaded</item>
+        <item quantity="other">%1$d files downloaded</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Fast forward %d second</item>
+        <item quantity="other">Fast forward %d seconds</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Rewind %d second</item>
+        <item quantity="other">Rewind %d seconds</item>
+    </plurals>
+    <plurals name="generic_tab_groups_removed_message_card_description">
+        <item quantity="one">%1$d tab group no longer available</item>
+        <item quantity="other">%1$d tab groups no longer available</item>
+    </plurals>
+    <plurals name="history_clusters_item_count">
+        <item quantity="one">1 item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="instance_switcher_close_confirm_deleted_incognito">
+        <item quantity="one">%1$s incognito tab will be closed</item>
+        <item quantity="other">%1$s incognito tabs will be closed</item>
+    </plurals>
+    <plurals name="instance_switcher_close_confirm_deleted_incognito_mixed_v2">
+        <item quantity="one">%1$s incognito and %2$s other tab will be closed</item>
+        <item quantity="other">%1$s incognito and %2$s other tabs will be closed</item>
+    </plurals>
+    <plurals name="instance_switcher_close_confirm_deleted_tabs_many_v2">
+        <item quantity="one">%1$s and %2$s other tab will be closed</item>
+        <item quantity="other">%1$s and %2$s other tabs will be closed</item>
+    </plurals>
+    <plurals name="instance_switcher_desc_incognito">
+        <item quantity="one">%1$s incognito tab</item>
+        <item quantity="other">%1$s incognito tabs</item>
+    </plurals>
+    <plurals name="instance_switcher_desc_mixed">
+        <item quantity="one">%1$s tab</item>
+        <item quantity="other">%2$s tabs, %1$s incognito</item>
+    </plurals>
+    <plurals name="instance_switcher_tab_count_nonzero">
+        <item quantity="one">1 tab</item>
+        <item quantity="other">%d tabs</item>
+    </plurals>
+    <plurals name="instance_switcher_windows_selected_header">
+        <item quantity="one">%1$s Window Selected</item>
+        <item quantity="other">%1$s Windows Selected</item>
+    </plurals>
+    <plurals name="keyboard_shortcut_close_pinned_tab">
+        <item quantity="one">Press ^W again to close the pinned tab</item>
+        <item quantity="other">Press ^W again to close the pinned tabs</item>
+    </plurals>
+    <plurals name="lock_after_mins">
+        <item quantity="one">After %1$s minute</item>
+        <item quantity="other">After %1$s minutes</item>
+    </plurals>
+    <plurals name="manga_num_chapters">
+        <item quantity="one">%1$s chapter</item>
+        <item quantity="other">%1$s chapters</item>
+    </plurals>
+    <plurals name="menu_close_all_incognito_windows">
+        <item quantity="one">Close 1 Incognito window</item>
+        <item quantity="other">Close %d Incognito windows</item>
+    </plurals>
+    <plurals name="merchant_viewer_message_description_reviews">
+        <item quantity="one">(%1$s review)</item>
+        <item quantity="other">(%1$s reviews)</item>
+    </plurals>
+    <plurals name="merchant_viewer_message_description_reviews_from_google">
+        <item quantity="one">%1$s review from Google</item>
+        <item quantity="other">%1$s reviews from Google</item>
+    </plurals>
+    <plurals name="migrationListScreen_migrateDialog_copyTitle">
+        <item quantity="one">Copy %1$d entry?</item>
+        <item quantity="other">Copy %1$d entries?</item>
+    </plurals>
+    <plurals name="migrationListScreen_migrateDialog_migrateTitle">
+        <item quantity="one">Migrate %1$d entry?</item>
+        <item quantity="other">Migrate %1$d entries?</item>
+    </plurals>
+    <plurals name="migrationListScreen_migrateDialog_skipText">
+        <item quantity="one">An entry was skipped</item>
+        <item quantity="other">%1$d entries were skipped</item>
+    </plurals>
+    <plurals name="missing_chapters">
+        <item quantity="one">Missing %1$s chapter</item>
+        <item quantity="other">Missing %1$s chapters</item>
+    </plurals>
+    <plurals name="missing_chapters_warning">
+        <item quantity="one">Skipping %d chapter, either the source is missing it or it has been filtered out</item>
+        <item quantity="other">Skipping %d chapters, either the source is missing them or they have been filtered out</item>
+    </plurals>
+    <plurals name="move_group_to_another_window_context_menu_item">
+        <item quantity="one">Move group to new window</item>
+        <item quantity="other">Move group to another window</item>
+    </plurals>
+    <plurals name="move_tab_to_another_window">
+        <item quantity="one">Move tab to new window</item>
+        <item quantity="other">Move tab to another window</item>
+    </plurals>
+    <plurals name="move_tabs_down">
+        <item quantity="one">Move tab down</item>
+        <item quantity="other">Move tabs down</item>
+    </plurals>
+    <plurals name="move_tabs_left">
+        <item quantity="one">Move tab left</item>
+        <item quantity="other">Move tabs left</item>
+    </plurals>
+    <plurals name="move_tabs_right">
+        <item quantity="one">Move tab right</item>
+        <item quantity="other">Move tabs right</item>
+    </plurals>
+    <plurals name="move_tabs_to_another_window">
+        <item quantity="one">Move tabs to new window</item>
+        <item quantity="other">Move tabs to another window</item>
+    </plurals>
+    <plurals name="move_tabs_up">
+        <item quantity="one">Move tab up</item>
+        <item quantity="other">Move tabs up</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d new notification</item>
+        <item quantity="other">%d new notifications</item>
+    </plurals>
+    <plurals name="mute_sites_menu_item">
+        <item quantity="one">Mute site</item>
+        <item quantity="other">Mute sites</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="n_hours_ago">
+        <item quantity="one">%d hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <plurals name="n_minutes_ago">
+        <item quantity="one">%d minute ago</item>
+        <item quantity="other">%d minutes ago</item>
+    </plurals>
+    <plurals name="next_unread_chapters">
+        <item quantity="one">Next unread chapter</item>
+        <item quantity="other">Next %d unread chapters</item>
+    </plurals>
+    <plurals name="notification_chapters_generic">
+        <item quantity="one">%1$d new chapter</item>
+        <item quantity="other">%1$d new chapters</item>
+    </plurals>
+    <plurals name="notification_chapters_multiple_and_more">
+        <item quantity="one">Chapters %1$s and 1 more</item>
+        <item quantity="other">Chapters %1$s and %2$d more</item>
+    </plurals>
+    <plurals name="notification_new_chapters_summary">
+        <item quantity="one">For %d entry</item>
+        <item quantity="other">For %d entries</item>
+    </plurals>
+    <plurals name="notification_show_original_button">
+        <item quantity="one">Show notification</item>
+        <item quantity="other">Show notifications</item>
+    </plurals>
+    <plurals name="notification_update_error">
+        <item quantity="one">%1$d update failed</item>
+        <item quantity="other">%1$d updates failed</item>
+    </plurals>
+    <plurals name="notification_warning_title">
+        <item quantity="one">Possible spam</item>
+        <item quantity="other">Possible spam (%d)</item>
+    </plurals>
+    <plurals name="num_categories">
+        <item quantity="one">%d category</item>
+        <item quantity="other">%d categories</item>
+    </plurals>
+    <plurals name="num_repos">
+        <item quantity="one">%d store</item>
+        <item quantity="other">%d stores</item>
+    </plurals>
+    <plurals name="num_trackers">
+        <item quantity="one">%d tracker</item>
+        <item quantity="other">%d trackers</item>
+    </plurals>
+    <plurals name="number_of_selected_items">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="number_sites">
+        <item quantity="one">%1$s site</item>
+        <item quantity="other">%1$s sites</item>
+    </plurals>
+    <plurals name="offline_items_truncated">
+        <item quantity="one">Showing 1 of {TOTAL_COUNT</item>
+        <item quantity="other">Showing %d of {TOTAL_COUNT</item>
+    </plurals>
+    <plurals name="offline_pages_auto_fetch_in_progress_notification_text">
+        <item quantity="one">Ascent will load your page when ready</item>
+        <item quantity="other">Ascent will load your pages when ready</item>
+    </plurals>
+    <plurals name="page_info_cookies_blocking_restart_tracking_protection_title">
+        <item quantity="one">Ascent will block cookies again tomorrow</item>
+        <item quantity="other">%d days until cookies are blocked again</item>
+    </plurals>
+    <plurals name="page_info_permissions_summary_more_allowed">
+        <item quantity="one">%1$s, %2$s, and %3$s more allowed</item>
+        <item quantity="other">%1$s, %2$s, and %3$s more allowed</item>
+    </plurals>
+    <plurals name="page_info_permissions_summary_more_blocked">
+        <item quantity="one">%1$s, %2$s, and %3$s more blocked</item>
+        <item quantity="other">%1$s, %2$s, and %3$s more blocked</item>
+    </plurals>
+    <plurals name="page_info_permissions_summary_more_mixed">
+        <item quantity="one">%1$s, %2$s, and %3$s more</item>
+        <item quantity="other">%1$s, %2$s, and %3$s more</item>
+    </plurals>
+    <plurals name="payment_request_contacts_preview">
+        <item quantity="one">%1$s… and %2$s more</item>
+        <item quantity="other">%1$s… and %2$s more</item>
+    </plurals>
+    <plurals name="payment_request_payment_methods_preview">
+        <item quantity="one">%1$s… and %2$s more</item>
+        <item quantity="other">%1$s… and %2$s more</item>
+    </plurals>
+    <plurals name="payment_request_shipping_addresses_preview">
+        <item quantity="one">%1$s… and %2$s more</item>
+        <item quantity="other">%1$s… and %2$s more</item>
+    </plurals>
+    <plurals name="payment_request_shipping_options_preview">
+        <item quantity="one">%1$s… and %2$s more</item>
+        <item quantity="other">%1$s… and %2$s more</item>
+    </plurals>
+    <plurals name="pin_tabs_menu_item">
+        <item quantity="one">Pin tab</item>
+        <item quantity="other">Pin tabs</item>
+    </plurals>
+    <plurals name="pref_pages">
+        <item quantity="one">1 page</item>
+        <item quantity="other">%1$s pages</item>
+    </plurals>
+    <plurals name="price_change_module_title">
+        <item quantity="one">Price drop on your open tabs</item>
+        <item quantity="other">Price drops on your open tabs</item>
+    </plurals>
+    <plurals name="quick_delete_dialog_browsing_history_domain_count_text">
+        <item quantity="one">+ 1 site</item>
+        <item quantity="other">+ %d sites</item>
+    </plurals>
+    <plurals name="quick_delete_dialog_tabs_closed_text">
+        <item quantity="one">1 tab on this device</item>
+        <item quantity="other">%d tabs on this device</item>
+    </plurals>
+    <plurals name="reading_list_unread_page_count">
+        <item quantity="one">%1$d unread page</item>
+        <item quantity="other">%1$d unread pages</item>
+    </plurals>
+    <plurals name="recent_tabs_group_closure_domain_text">
+        <item quantity="one">%1$s tab - %2$s</item>
+        <item quantity="other">%1$s tabs - %2$s</item>
+    </plurals>
+    <plurals name="recent_tabs_group_closure_without_title">
+        <item quantity="one">%1$s tab</item>
+        <item quantity="other">%1$s tabs</item>
+    </plurals>
+    <plurals name="recent_tabs_group_closure_without_title_with_color_accessibility">
+        <item quantity="one">Restore tab group of %1$s tab, color %2$s, as a new background tab group.</item>
+        <item quantity="other">Restore tab group of %1$s tabs, color %2$s, as a new background tab group.</item>
+    </plurals>
+    <plurals name="recent_tabs_window_closure_domain_text">
+        <item quantity="one">%1$s and 1 other tab</item>
+        <item quantity="other">%1$s and %2$s other tabs</item>
+    </plurals>
+    <plurals name="relative_time">
+        <item quantity="one">Yesterday</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="remove_tabs_from_group_menu_item">
+        <item quantity="one">Remove tab from group</item>
+        <item quantity="other">Remove tabs from group</item>
+    </plurals>
+    <plurals name="restore_completed_message">
+        <item quantity="one">Done in %1$s with %2$s error</item>
+        <item quantity="other">Done in %1$s with %2$s errors</item>
+    </plurals>
+    <plurals name="restore_tabs_open_tabs">
+        <item quantity="one">Open %1$s tab</item>
+        <item quantity="other">Open %1$s tabs</item>
+    </plurals>
+    <plurals name="restore_tabs_promo_sheet_device_info">
+        <item quantity="one">%1$s tab, last updated: %2$s</item>
+        <item quantity="other">%1$s tabs, last updated: %2$s</item>
+    </plurals>
+    <plurals name="safety_check_passwords_compromised_exist">
+        <item quantity="one">1 compromised password</item>
+        <item quantity="other">%d compromised passwords</item>
+    </plurals>
+    <plurals name="safety_check_timestamp_after_days">
+        <item quantity="one">Checked 1 day ago</item>
+        <item quantity="other">Checked %d days ago</item>
+    </plurals>
+    <plurals name="safety_check_timestamp_after_hours">
+        <item quantity="one">Checked 1 hour ago</item>
+        <item quantity="other">Checked %d hours ago</item>
+    </plurals>
+    <plurals name="safety_check_timestamp_after_mins">
+        <item quantity="one">Checked 1 minute ago</item>
+        <item quantity="other">Checked %d minutes ago</item>
+    </plurals>
+    <plurals name="safety_hub_account_passwords_compromised_exist">
+        <item quantity="one">1 compromised password in your Google Account</item>
+        <item quantity="other">%d compromised passwords in your Google Account</item>
+    </plurals>
+    <plurals name="safety_hub_compromised_passwords_summary">
+        <item quantity="one">You should change this now</item>
+        <item quantity="other">You should change these now</item>
+    </plurals>
+    <plurals name="safety_hub_local_passwords_compromised_title">
+        <item quantity="one">1 compromised password on this device</item>
+        <item quantity="other">%d compromised passwords on this device</item>
+    </plurals>
+    <plurals name="safety_hub_multiple_permissions_snackbar">
+        <item quantity="one">Permissions reviewed for 1 site</item>
+        <item quantity="other">Permissions reviewed for %d sites</item>
+    </plurals>
+    <plurals name="safety_hub_notifications_bulk_reset_snackbar">
+        <item quantity="one">Unsubscribed from 1 site</item>
+        <item quantity="other">Unsubscribed from %d sites</item>
+    </plurals>
+    <plurals name="safety_hub_notifications_review_warning_summary">
+        <item quantity="one">You can stop this site from sending future notifications</item>
+        <item quantity="other">You can stop these sites from sending future notifications</item>
+    </plurals>
+    <plurals name="safety_hub_notifications_review_warning_title">
+        <item quantity="one">1 site recently sent a lot of notifications</item>
+        <item quantity="other">%d sites recently sent a lot of notifications</item>
+    </plurals>
+    <plurals name="safety_hub_notifications_sublabel">
+        <item quantity="one">About 1 notification a day</item>
+        <item quantity="other">About %d notifications a day</item>
+    </plurals>
+    <plurals name="safety_hub_passwords_compromised_title">
+        <item quantity="one">1 compromised password</item>
+        <item quantity="other">%d compromised passwords</item>
+    </plurals>
+    <plurals name="safety_hub_permissions_warning_title">
+        <item quantity="one">Permissions removed from 1 site</item>
+        <item quantity="other">Permissions removed from %d sites</item>
+    </plurals>
+    <plurals name="safety_hub_reused_passwords_summary">
+        <item quantity="one">Ascent found a reused password that you could improve</item>
+        <item quantity="other">Ascent found %d reused passwords that you could improve</item>
+    </plurals>
+    <plurals name="safety_hub_unsubscribed_disruptive_notifications_notification_message">
+        <item quantity="one">Ascent stopped a site you haven’t visited recently from sending you notifications</item>
+        <item quantity="other">Ascent stopped sites you haven’t visited recently from sending you notifications</item>
+    </plurals>
+    <plurals name="safety_hub_unsubscribed_suspicious_notifications_notification_message">
+        <item quantity="one">Ascent stopped this site from sending notifications because of spam or deceptive content</item>
+        <item quantity="other">Ascent stopped these sites from sending notifications because of spam or deceptive content</item>
+    </plurals>
+    <plurals name="safety_hub_weak_passwords_summary">
+        <item quantity="one">Ascent found a weak password that you could improve</item>
+        <item quantity="other">Ascent found %d weak passwords that you could improve</item>
+    </plurals>
+    <plurals name="selected_items">
+        <item quantity="one">1 selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="send_tab_to_self_message_banner_title">
+        <item quantity="one">Link received</item>
+        <item quantity="other">%d links received</item>
+    </plurals>
+    <plurals name="signal_strength_level_n_bars">
+        <item quantity="one">Signal Strength Level: %d bar</item>
+        <item quantity="other">Signal Strength Level: %d bars</item>
+    </plurals>
+    <plurals name="site_settings_expires_label">
+        <item quantity="one">Expires tomorrow</item>
+        <item quantity="other">Expires in %d days</item>
+    </plurals>
+    <plurals name="tab_cxmenu_glic_start_share">
+        <item quantity="one">Share tab with Gemini</item>
+        <item quantity="other">Share %d tabs with Gemini</item>
+    </plurals>
+    <plurals name="tab_grid_dialog_collaboration_activity_tabs_added">
+        <item quantity="one">%1$d new tab</item>
+        <item quantity="other">%1$d new tabs</item>
+    </plurals>
+    <plurals name="tab_grid_dialog_collaboration_activity_tabs_added_closed">
+        <item quantity="one">%1$d new tab, %2$d closed</item>
+        <item quantity="other">%1$d new tabs, %2$d closed</item>
+    </plurals>
+    <plurals name="tab_grid_dialog_collaboration_activity_tabs_closed">
+        <item quantity="one">%2$d tab closed</item>
+        <item quantity="other">%2$d tabs closed</item>
+    </plurals>
+    <plurals name="tab_group_bottom_sheet_row_accessibility_text">
+        <item quantity="one">Add to group named %1$s with %2$d tab</item>
+        <item quantity="other">Add to group named %1$s with %2$d tabs</item>
+    </plurals>
+    <plurals name="tab_group_hover_card_excess_tabs">
+        <item quantity="one">+%1$d more</item>
+        <item quantity="other">+%1$d more</item>
+    </plurals>
+    <plurals name="tab_group_row_accessibility_text">
+        <item quantity="one">Open %1$s with %2$d tab</item>
+        <item quantity="other">Open %1$s with %2$d tabs</item>
+    </plurals>
+    <plurals name="tab_groups_created_ago_days">
+        <item quantity="one">Created %d day ago</item>
+        <item quantity="other">Created %d days ago</item>
+    </plurals>
+    <plurals name="tab_groups_created_ago_hours">
+        <item quantity="one">Created %d hour ago</item>
+        <item quantity="other">Created %d hours ago</item>
+    </plurals>
+    <plurals name="tab_groups_created_ago_minutes">
+        <item quantity="one">Created %d minute ago</item>
+        <item quantity="other">Created %d minutes ago</item>
+    </plurals>
+    <plurals name="tab_groups_created_ago_months">
+        <item quantity="one">Created %d month ago</item>
+        <item quantity="other">Created %d months ago</item>
+    </plurals>
+    <plurals name="tab_groups_created_ago_weeks">
+        <item quantity="one">Created %d week ago</item>
+        <item quantity="other">Created %d weeks ago</item>
+    </plurals>
+    <plurals name="tab_groups_created_ago_years">
+        <item quantity="one">Created %d year ago</item>
+        <item quantity="other">Created %d years ago</item>
+    </plurals>
+    <plurals name="tab_groups_updated_ago_days">
+        <item quantity="one">Updated %d day ago</item>
+        <item quantity="other">Updated %d days ago</item>
+    </plurals>
+    <plurals name="tab_groups_updated_ago_hours">
+        <item quantity="one">Updated %d hour ago</item>
+        <item quantity="other">Updated %d hours ago</item>
+    </plurals>
+    <plurals name="tab_groups_updated_ago_minutes">
+        <item quantity="one">Updated %d minute ago</item>
+        <item quantity="other">Updated %d minutes ago</item>
+    </plurals>
+    <plurals name="tab_groups_updated_ago_months">
+        <item quantity="one">Updated %d month ago</item>
+        <item quantity="other">Updated %d months ago</item>
+    </plurals>
+    <plurals name="tab_groups_updated_ago_weeks">
+        <item quantity="one">Updated %d week ago</item>
+        <item quantity="other">Updated %d weeks ago</item>
+    </plurals>
+    <plurals name="tab_groups_updated_ago_years">
+        <item quantity="one">Updated %d year ago</item>
+        <item quantity="other">Updated %d years ago</item>
+    </plurals>
+    <plurals name="tab_item_picker_limit_reached">
+        <item quantity="one">Add up to %1$d file, tab, or image</item>
+        <item quantity="other">Add up to %1$d files, tabs, or images</item>
+    </plurals>
+    <plurals name="tab_selection_editor_bookmark_tabs_action_button">
+        <item quantity="one">Bookmark tab</item>
+        <item quantity="other">Bookmark tabs</item>
+    </plurals>
+    <plurals name="tab_selection_editor_close_tabs">
+        <item quantity="one">Close tab</item>
+        <item quantity="other">Close tabs</item>
+    </plurals>
+    <plurals name="tab_selection_editor_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="tab_selection_editor_pin_tabs">
+        <item quantity="one">Pin tab</item>
+        <item quantity="other">Pin tabs</item>
+    </plurals>
+    <plurals name="tab_selection_editor_share_sheet_preview_message">
+        <item quantity="one">%1$d link from Ascent</item>
+        <item quantity="other">%1$d links from Ascent</item>
+    </plurals>
+    <plurals name="tab_selection_editor_share_tabs_action_button">
+        <item quantity="one">Share tab</item>
+        <item quantity="other">Share tabs</item>
+    </plurals>
+    <plurals name="tab_selection_editor_ungroup_tabs">
+        <item quantity="one">Ungroup tab</item>
+        <item quantity="other">Ungroup tabs</item>
+    </plurals>
+    <plurals name="tab_selection_editor_unpin_tabs">
+        <item quantity="one">Unpin tab</item>
+        <item quantity="other">Unpin tabs</item>
+    </plurals>
+    <plurals name="time_last_accessed_days">
+        <item quantity="one">Yesterday</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="time_last_accessed_months">
+        <item quantity="one">%d month ago</item>
+        <item quantity="other">%d months ago</item>
+    </plurals>
+    <plurals name="time_last_accessed_weeks">
+        <item quantity="one">%d week ago</item>
+        <item quantity="other">%d weeks ago</item>
+    </plurals>
+    <plurals name="touch_to_fill_sheet_shared_passwords_title">
+        <item quantity="one">New password for this site</item>
+        <item quantity="other">New passwords for this site</item>
+    </plurals>
+    <plurals name="undo_bar_tab_groups_and_tabs_part">
+        <item quantity="one">%1$s, %2$d tab</item>
+        <item quantity="other">%1$s, %2$d tabs</item>
+    </plurals>
+    <plurals name="undo_bar_tab_groups_part">
+        <item quantity="one">%1$d tab group</item>
+        <item quantity="other">%1$d tab groups</item>
+    </plurals>
+    <plurals name="unmute_sites_menu_item">
+        <item quantity="one">Unmute site</item>
+        <item quantity="other">Unmute sites</item>
+    </plurals>
+    <plurals name="unpin_tabs_menu_item">
+        <item quantity="one">Unpin tab</item>
+        <item quantity="other">Unpin tabs</item>
+    </plurals>
+    <plurals name="upcoming_relative_time">
+        <item quantity="one">Tomorrow</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
+    <plurals name="update_check_notification_ext_updates">
+        <item quantity="one">Extension update available</item>
+        <item quantity="other">%d extension updates available</item>
+    </plurals>
+    <plurals name="zoom_button_content_description">
+        <item quantity="one">Zoom</item>
+        <item quantity="other">Zoom: %1$d%%</item>
+    </plurals>
+</resources>

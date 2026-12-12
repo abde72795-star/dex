@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/color_on_primary_with_alpha_12">
+    <item
+        android:gravity="center"
+        android:id="@android:id/content"
+        android:height="@dimen/small_icon_background_size"
+        android:width="@dimen/small_icon_background_size"
+        android:drawable="@drawable/default_icon_background_on_primary_selector"/>
+</ripple>

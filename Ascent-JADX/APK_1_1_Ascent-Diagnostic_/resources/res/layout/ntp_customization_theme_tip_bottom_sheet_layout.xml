@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center_horizontal"
+    android:id="@+id/ntp_customization_theme_tip_bottom_sheet_scrollview"
+    android:scrollbars="none"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/ntp_customization_theme_main_sheet_vertical_margin">
+    <LinearLayout
+        android:orientation="vertical"
+        android:clickable="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/ntp_customization_theme_tip_illustration_box"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextLarge.Primary"
+            android:gravity="top|center_horizontal"
+            android:id="@+id/theme_tip_title"
+            android:focusable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"
+            android:text="@string/ntp_customization_theme_tip_title"
+            android:layout_marginHorizontal="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"
+            android:accessibilityHeading="true"/>
+        <org.chromium.p044ui.widget.TextViewWithLeading
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:gravity="top|center_horizontal"
+            android:id="@+id/theme_tip_description"
+            android:focusable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ntp_customization_theme_tip_description"
+            android:layout_marginHorizontal="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"/>
+        <org.chromium.p044ui.widget.ButtonCompat
+            android:id="@+id/customize_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"
+            android:text="@string/ntp_customization_theme_tip_customize_button"
+            android:layout_marginHorizontal="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"
+            android:paddingVertical="@dimen/ntp_customization_theme_list_item_padding_vertical"
+            style="@style/FilledButton"/>
+        <org.chromium.p044ui.widget.ButtonCompat
+            android:id="@+id/cancel_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"
+            android:text="@string/no_thanks"
+            android:layout_marginHorizontal="@dimen/ntp_customization_theme_tip_sheet_horizontal_margin"
+            android:paddingVertical="@dimen/ntp_customization_theme_list_item_padding_vertical"
+            style="@style/TextButton"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,21 @@
+package okio;
+
+import java.util.zip.Inflater;
+import kotlin.Metadata;
+
+/* JADX INFO: renamed from: okio.-InflaterSourceExtensions, reason: invalid class name */
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(m27348d1 = {"\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a \u0010\u0000\u001a\u00020\u0001*\u00020\u00022\f\b\u0002\u0010\u0003\u001a\u00060\u0004j\u0002`\u0005H\u0086\b¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, m27349d2 = {"inflate", "Lokio/InflaterSource;", "Lokio/Source;", "inflater", "Ljava/util/zip/Inflater;", "Lokio/Inflater;", "(Lokio/Source;Ljava/util/zip/Inflater;)Lokio/InflaterSource;", "okio"}, m27350k = 2, m27351mv = {2, 1, 0}, m27353xi = 48)
+public final class InflaterSourceExtensions {
+    public static final InflaterSource inflate(Source source, Inflater inflater) {
+        return new InflaterSource(source, inflater);
+    }
+
+    public static /* synthetic */ InflaterSource inflate$default(Source source, Inflater inflater, int i, Object obj) {
+        if ((i & 1) != 0) {
+            inflater = new Inflater();
+        }
+        return new InflaterSource(source, inflater);
+    }
+}

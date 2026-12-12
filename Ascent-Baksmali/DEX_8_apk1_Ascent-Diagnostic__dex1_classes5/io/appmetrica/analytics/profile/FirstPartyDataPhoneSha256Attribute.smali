@@ -1,0 +1,126 @@
+.class public Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# instance fields
+.field private final a:Lio/appmetrica/analytics/impl/H6;
+
+.field private final b:Lio/appmetrica/analytics/impl/yl;
+
+
+# direct methods
+.method public constructor <init>(Lio/appmetrica/analytics/impl/yl;)V
+    .registers 7
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Lio/appmetrica/analytics/impl/H6;
+
+    new-instance v1, Lio/appmetrica/analytics/coreutils/internal/validation/DummyValidator;
+
+    invoke-direct {v1}, Lio/appmetrica/analytics/coreutils/internal/validation/DummyValidator;-><init>()V
+
+    new-instance v2, Lio/appmetrica/analytics/impl/Xb;
+
+    new-instance v3, Lio/appmetrica/analytics/coreutils/internal/limitation/CollectionLimitation;
+
+    const/16 v4, 0x64
+
+    invoke-direct {v3, v4}, Lio/appmetrica/analytics/coreutils/internal/limitation/CollectionLimitation;-><init>(I)V
+
+    invoke-direct {v2, v3}, Lio/appmetrica/analytics/impl/Xb;-><init>(Lio/appmetrica/analytics/coreutils/internal/limitation/CollectionLimitation;)V
+
+    const-string v3, "appmetrica_1pd_phone_sha256"
+
+    invoke-direct {v0, v3, v1, v2}, Lio/appmetrica/analytics/impl/H6;-><init>(Ljava/lang/String;Lio/appmetrica/analytics/coreutils/internal/validation/Validator;Lio/appmetrica/analytics/impl/z2;)V
+
+    iput-object v0, p0, Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;->a:Lio/appmetrica/analytics/impl/H6;
+
+    iput-object p1, p0, Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;->b:Lio/appmetrica/analytics/impl/yl;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public withPhoneValues(Ljava/lang/Iterable;)Lio/appmetrica/analytics/profile/UserProfileUpdate;
+    .registers 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Iterable<",
+            "Ljava/lang/String;",
+            ">;)",
+            "Lio/appmetrica/analytics/profile/UserProfileUpdate<",
+            "+",
+            "Lio/appmetrica/analytics/impl/yo;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Lio/appmetrica/analytics/profile/UserProfileUpdate;
+
+    new-instance v1, Lio/appmetrica/analytics/impl/tn;
+
+    iget-object v2, p0, Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;->a:Lio/appmetrica/analytics/impl/H6;
+
+    iget-object v2, v2, Lio/appmetrica/analytics/impl/H6;->c:Ljava/lang/String;
+
+    iget-object v3, p0, Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;->b:Lio/appmetrica/analytics/impl/yl;
+
+    invoke-virtual {v3, p1}, Lio/appmetrica/analytics/impl/yl;->a(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+
+    move-result-object v3
+
+    new-instance v5, Lio/appmetrica/analytics/coreutils/internal/limitation/StringTrimmer;
+
+    const/16 p1, 0xc8
+
+    const-string v4, "First party data phones attribute"
+
+    invoke-direct {v5, p1, v4}, Lio/appmetrica/analytics/coreutils/internal/limitation/StringTrimmer;-><init>(ILjava/lang/String;)V
+
+    iget-object p0, p0, Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;->a:Lio/appmetrica/analytics/impl/H6;
+
+    iget-object v6, p0, Lio/appmetrica/analytics/impl/H6;->a:Lio/appmetrica/analytics/coreutils/internal/validation/Validator;
+
+    new-instance v7, Lio/appmetrica/analytics/impl/F4;
+
+    iget-object p0, p0, Lio/appmetrica/analytics/impl/H6;->b:Lio/appmetrica/analytics/impl/z2;
+
+    invoke-direct {v7, p0}, Lio/appmetrica/analytics/impl/F4;-><init>(Lio/appmetrica/analytics/impl/z2;)V
+
+    const/16 v4, 0xa
+
+    invoke-direct/range {v1 .. v7}, Lio/appmetrica/analytics/impl/tn;-><init>(Ljava/lang/String;Ljava/util/List;ILio/appmetrica/analytics/coreutils/internal/limitation/Trimmer;Lio/appmetrica/analytics/coreutils/internal/validation/Validator;Lio/appmetrica/analytics/impl/Y2;)V
+
+    invoke-direct {v0, v1}, Lio/appmetrica/analytics/profile/UserProfileUpdate;-><init>(Lio/appmetrica/analytics/impl/yo;)V
+
+    return-object v0
+.end method
+
+.method public varargs withPhoneValues([Ljava/lang/String;)Lio/appmetrica/analytics/profile/UserProfileUpdate;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "([",
+            "Ljava/lang/String;",
+            ")",
+            "Lio/appmetrica/analytics/profile/UserProfileUpdate<",
+            "+",
+            "Lio/appmetrica/analytics/impl/yo;",
+            ">;"
+        }
+    .end annotation
+
+    invoke-static {p1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lio/appmetrica/analytics/profile/FirstPartyDataPhoneSha256Attribute;->withPhoneValues(Ljava/lang/Iterable;)Lio/appmetrica/analytics/profile/UserProfileUpdate;
+
+    move-result-object p0
+
+    return-object p0
+.end method

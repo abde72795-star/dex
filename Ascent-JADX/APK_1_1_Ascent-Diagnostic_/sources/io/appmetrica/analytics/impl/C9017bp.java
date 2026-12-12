@@ -1,0 +1,15 @@
+package io.appmetrica.analytics.impl;
+
+import java.util.Map;
+
+/* JADX INFO: renamed from: io.appmetrica.analytics.impl.bp */
+/* JADX INFO: compiled from: chromium-ChromePublic.aab-stable-805903978 */
+/* JADX INFO: loaded from: classes5.dex */
+public final class C9017bp implements InterfaceC9486u {
+    @Override // io.appmetrica.analytics.impl.InterfaceC9486u
+    /* JADX INFO: renamed from: a */
+    public final Map<String, String> mo24445a(Map<String, String> map) {
+        map.put("source", "yandex");
+        return map;
+    }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"> android:key=&quot;languages_list_category&quot;&gt; 
+    <org.chromium.components.browser_ui.settings.TextMessagePreference
+        android:key="languages_list_description_preference"
+        android:summary="@string/languages_list_description"/>
+    <org.chromium.chrome.browser.language.settings.ContentLanguagesPreference
+        android:layout="@layout/languages_preference"
+        android:selectable="false"
+        android:key="preferred_languages"
+        android:widgetLayout="@layout/accept_languages_list"/>
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:title="@string/languages_offer_translate_switch"
+        android:key="translate_switch"/>
+</PreferenceScreen>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="@dimen/price_insights_price_tracking_button_icon_size"
+        android:width="@dimen/price_insights_price_tracking_button_icon_size"
+        android:drawable="@drawable/price_tracking_enabled_filled"/>
+</layer-list>

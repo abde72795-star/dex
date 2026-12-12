@@ -1,0 +1,193 @@
+.class public final Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+.super Ljava/lang/Object;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Builder"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0008\t\n\u0002\u0010 \n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u00a2\u0006\u0004\u0008\u0004\u0010\u0005J\u0017\u0010\u0008\u001a\u00020\u00002\u0008\u0010\u0007\u001a\u0004\u0018\u00010\u0006\u00a2\u0006\u0004\u0008\u0008\u0010\tJ\u0017\u0010\u000b\u001a\u00020\u00002\u0008\u0010\n\u001a\u0004\u0018\u00010\u0006\u00a2\u0006\u0004\u0008\u000b\u0010\tJ\u0017\u0010\u000e\u001a\u00020\u00002\u0008\u0010\r\u001a\u0004\u0018\u00010\u000c\u00a2\u0006\u0004\u0008\u000e\u0010\u000fJ\u0017\u0010\u0011\u001a\u00020\u00002\u0008\u0010\u0010\u001a\u0004\u0018\u00010\u0006\u00a2\u0006\u0004\u0008\u0011\u0010\tJ\u0017\u0010\u0013\u001a\u00020\u00002\u0008\u0010\u0012\u001a\u0004\u0018\u00010\u0006\u00a2\u0006\u0004\u0008\u0013\u0010\tJ\u0017\u0010\u0015\u001a\u00020\u00002\u0008\u0010\u0014\u001a\u0004\u0018\u00010\u0006\u00a2\u0006\u0004\u0008\u0015\u0010\tJ\u001b\u0010\u0018\u001a\u00020\u00002\u000c\u0010\u0017\u001a\u0008\u0012\u0004\u0012\u00020\u00060\u0016\u00a2\u0006\u0004\u0008\u0018\u0010\u0019J\r\u0010\u001b\u001a\u00020\u001a\u00a2\u0006\u0004\u0008\u001b\u0010\u001c\u00a8\u0006\u001d"
+    }
+    d2 = {
+        "Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;",
+        "",
+        "Landroid/view/ViewGroup;",
+        "parentView",
+        "<init>",
+        "(Landroid/view/ViewGroup;)V",
+        "Landroid/view/View;",
+        "titleView",
+        "setTitleView",
+        "(Landroid/view/View;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;",
+        "descriptionView",
+        "setDescriptionView",
+        "Landroid/widget/ImageView;",
+        "iconView",
+        "setIconView",
+        "(Landroid/widget/ImageView;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;",
+        "ctaView",
+        "setCTAView",
+        "ratingView",
+        "setRatingView",
+        "advertiserView",
+        "setAdvertiserView",
+        "",
+        "extraViews",
+        "setExtraViews",
+        "(Ljava/util/List;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;",
+        "Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData;",
+        "build",
+        "()Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData;",
+        "media_release"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x1,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field public final a:Landroid/view/ViewGroup;
+
+.field public b:Landroid/view/View;
+
+.field public c:Landroid/view/View;
+
+.field public d:Landroid/widget/ImageView;
+
+.field public e:Landroid/view/View;
+
+.field public f:Landroid/view/View;
+
+.field public g:Landroid/view/View;
+
+.field public final h:Ljava/util/ArrayList;
+
+
+# direct methods
+.method public constructor <init>(Landroid/view/ViewGroup;)V
+    .registers 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->a:Landroid/view/ViewGroup;
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->h:Ljava/util/ArrayList;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final build()Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData;
+    .registers 11
+
+    new-instance v0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData;
+
+    iget-object v1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->a:Landroid/view/ViewGroup;
+
+    iget-object v2, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->b:Landroid/view/View;
+
+    iget-object v3, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->c:Landroid/view/View;
+
+    iget-object v4, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->d:Landroid/widget/ImageView;
+
+    iget-object v5, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->e:Landroid/view/View;
+
+    iget-object v6, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->f:Landroid/view/View;
+
+    iget-object v7, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->g:Landroid/view/View;
+
+    iget-object v8, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->h:Ljava/util/ArrayList;
+
+    const/4 v9, 0x0
+
+    invoke-direct/range {v0 .. v9}, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData;-><init>(Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/View;Landroid/widget/ImageView;Landroid/view/View;Landroid/view/View;Landroid/view/View;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    return-object v0
+.end method
+
+.method public final setAdvertiserView(Landroid/view/View;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 2
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->g:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method public final setCTAView(Landroid/view/View;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 2
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->e:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method public final setDescriptionView(Landroid/view/View;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 2
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->c:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method public final setExtraViews(Ljava/util/List;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "+",
+            "Landroid/view/View;",
+            ">;)",
+            "Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->h:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    return-object p0
+.end method
+
+.method public final setIconView(Landroid/widget/ImageView;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 2
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->d:Landroid/widget/ImageView;
+
+    return-object p0
+.end method
+
+.method public final setRatingView(Landroid/view/View;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 2
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->f:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method public final setTitleView(Landroid/view/View;)Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;
+    .registers 2
+
+    iput-object p1, p0, Lcom/inmobi/media/ads/nativeAd/InMobiNativeViewData$Builder;->b:Landroid/view/View;
+
+    return-object p0
+.end method

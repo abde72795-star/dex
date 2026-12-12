@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.ntp.IncognitoNewTabPageView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ntp_content"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/accessibility_new_incognito_tab_page">
+    <org.chromium.chrome.browser.ntp.NewTabPageScrollView
+        android:id="@+id/ntp_scrollview"
+        android:background="@color/ntp_bg_incognito"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="false"
+        app:bottomEdgeVisibility="none"
+        app:topEdgeVisibility="hard">
+        <ViewStub
+            android:id="@+id/incognito_description_layout_stub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </org.chromium.chrome.browser.ntp.NewTabPageScrollView>
+    <org.chromium.components.browser_ui.widget.FadingShadowView
+        android:layout_gravity="bottom"
+        android:id="@+id/shadow_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/incognito_ntp_fading_shadow_size"/>
+</org.chromium.chrome.browser.ntp.IncognitoNewTabPageView>

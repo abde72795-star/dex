@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="@dimen/iph_bubble_triangle_height"
+    android:width="@dimen/iph_bubble_triangle_width"
+    android:autoMirrored="true"
+    android:viewportWidth="8"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="?attr/colorPrimary"
+        android:pathData="M0.554,8.562L8,-0L8,20L0.56,11.444C-0.696,10 0.554,8.562 0.554,8.562Z"
+        android:fillType="evenOdd"/>
+</vector>

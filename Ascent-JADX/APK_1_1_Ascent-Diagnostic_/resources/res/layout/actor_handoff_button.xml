@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.chromium.chrome.browser.actor.ui.ActorHandoffButtonView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/actor_handoff_button_container"
+    android:paddingTop="@dimen/actor_overlay_button_glow_padding"
+    android:paddingBottom="@dimen/actor_overlay_button_glow_padding"
+    android:visibility="gone"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/actor_overlay_button_glow_padding"
+    android:paddingEnd="@dimen/actor_overlay_button_glow_padding">
+    <com.google.android.material.button.MaterialButton
+        android:layout_gravity="center"
+        android:id="@+id/take_over_task_button"
+        android:paddingTop="@dimen/actor_overlay_button_padding_vertical"
+        android:paddingBottom="@dimen/actor_overlay_button_padding_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/actor_overlay_button_height"
+        android:text="@string/handoff_take_over_task_label"
+        android:paddingStart="@dimen/actor_overlay_button_padding_horizontal"
+        android:paddingEnd="@dimen/actor_overlay_button_padding_horizontal"
+        android:elevation="0dp"
+        android:stateListAnimator="@null"
+        style="@style/ActorTakeOverButtonStyle"/>
+</org.chromium.chrome.browser.actor.ui.ActorHandoffButtonView>

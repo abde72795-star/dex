@@ -1,0 +1,158 @@
+.class public final Lyads/yx1;
+.super Lyads/pe2;
+.source "chromium-ChromePublic.aab-stable-805903978"
+
+
+# static fields
+.field public static final a:Lyads/yx1;
+
+.field public static final b:Ljava/util/List;
+
+.field public static final c:Lyads/l22;
+
+.field public static final d:Z
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    new-instance v0, Lyads/yx1;
+
+    invoke-direct {v0}, Lyads/yx1;-><init>()V
+
+    sput-object v0, Lyads/yx1;->a:Lyads/yx1;
+
+    new-instance v0, Lyads/re2;
+
+    sget-object v1, Lyads/l22;->e:Lyads/l22;
+
+    invoke-direct {v0, v1}, Lyads/re2;-><init>(Lyads/l22;)V
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    sput-object v0, Lyads/yx1;->b:Ljava/util/List;
+
+    sput-object v1, Lyads/yx1;->c:Lyads/l22;
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lyads/yx1;->d:Z
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Lyads/pe2;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lyads/m22;Lyads/i22;Ljava/util/List;)Ljava/lang/Object;
+    .registers 7
+
+    const-wide/16 p0, 0x0
+
+    invoke-static {p0, p1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object p0
+
+    invoke-interface {p3}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    const/4 p2, 0x0
+
+    :goto_b
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_37
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p3
+
+    add-int/lit8 v0, p2, 0x1
+
+    if-ltz p2, :cond_32
+
+    invoke-virtual {p0}, Ljava/lang/Number;->doubleValue()D
+
+    move-result-wide v1
+
+    if-nez p2, :cond_20
+
+    goto :goto_2a
+
+    :cond_20
+    sget-object p0, Lyads/xi5;->a:Lyads/xi5;
+
+    invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object p2
+
+    invoke-static {p0, p2, p3}, Lyads/n22;->a(Lyads/yi5;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Number;
+
+    move-result-object p3
+
+    :goto_2a
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-object p0, p3
+
+    check-cast p0, Ljava/lang/Double;
+
+    move p2, v0
+
+    goto :goto_b
+
+    :cond_32
+    invoke-static {}, Lkotlin/collections/CollectionsKt;->throwIndexOverflow()V
+
+    const/4 p0, 0x0
+
+    throw p0
+
+    :cond_37
+    return-object p0
+.end method
+
+.method public final a()Ljava/util/List;
+    .registers 1
+
+    sget-object p0, Lyads/yx1;->b:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public final b()Ljava/lang/String;
+    .registers 1
+
+    const-string p0, "mul"
+
+    return-object p0
+.end method
+
+.method public final c()Lyads/l22;
+    .registers 1
+
+    sget-object p0, Lyads/yx1;->c:Lyads/l22;
+
+    return-object p0
+.end method
+
+.method public final d()Z
+    .registers 1
+
+    sget-boolean p0, Lyads/yx1;->d:Z
+
+    return p0
+.end method

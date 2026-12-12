@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:descendantFocusability="blocksDescendants"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/account_selection_active_mode_sheet_account_row_padding">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/start_icon"
+        android:layout_width="@dimen/account_selection_active_mode_sheet_avatar_size"
+        android:layout_height="@dimen/account_selection_active_mode_sheet_avatar_size"
+        android:importantForAccessibility="no"
+        android:layout_marginHorizontal="@dimen/account_selection_active_mode_sheet_item_padding"
+        android:layout_marginVertical="@dimen/account_selection_active_mode_sheet_item_padding"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="@dimen/account_selection_active_mode_sheet_item_padding">
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMedium.Primary"
+            android:ellipsize="end"
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:ellipsize="end"
+            android:id="@+id/description"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"/>
+        <TextView
+            android:textAppearance="@style/TextAppearance.TextMedium.Secondary"
+            android:ellipsize="end"
+            android:id="@+id/secondary_description"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"/>
+    </LinearLayout>
+</LinearLayout>

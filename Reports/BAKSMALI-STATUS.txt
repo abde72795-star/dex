@@ -1,0 +1,8 @@
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex2_classes2.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex7_classes.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex6_classes6.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex8_classes.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex5_classes7.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex4_classes3.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex3_classes4.dex
+SUCCESS work/all-dex/apk1_Ascent-Diagnostic__dex1_classes5.dex

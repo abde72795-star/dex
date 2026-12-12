@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/_anim_caret_down__0_res_0x7f090015">
+    <target
+        android:name="caret01"
+        android:animation="@drawable/_anim_caret_down__1_res_0x7f090016"/>
+    <target
+        android:name="caret_l"
+        android:animation="@drawable/_anim_caret_down__2_res_0x7f090017"/>
+    <target
+        android:name="caret_r"
+        android:animation="@drawable/_anim_caret_down__3_res_0x7f090018"/>
+</animated-vector>
