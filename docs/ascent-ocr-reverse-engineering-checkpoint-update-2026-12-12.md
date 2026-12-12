@@ -160,3 +160,54 @@ Answer this by tracing DEX-level field writes and references first. Only after t
 ## 10. Evidence provenance
 
 This supplement is based on the JADX excerpts and Termux command output supplied in the conversation on 2026-12-12. It does not claim independent access to the original APK at this step, runtime tests, or a successful smali inspection of `a5p`. Any statement marked unresolved must remain unresolved until the specified evidence is collected.
+
+
+---
+
+## 11. Follow-up findings — OCR execution path (2026-12-12, later Termux session)
+
+This section records subsequent inspection findings shared after the checkpoint above. It supplements the configuration investigation; it does not replace the unresolved DEX-level checks in sections 3 and 9.
+
+### 11.1 n9i configuration and resource management
+
+- The constructor creates an OCR model directory under filesDir/ocr-models.
+- It starts a thread named ascent-ocr-tidy, initializes resource/timer management with a 180,000 ms interval, and registers ComponentCallbacks2.
+- n9i.j() reads Android memory information and Process.is64Bit(), then builds an i2k configuration object.
+- The observed max fallback is 700,000 pixels on the constrained path described by the inspected code; otherwise 2,000,000. Preserve the exact branch condition from the method excerpt when documenting it.
+- lines and the threads fallback use zkj.b(context). zkj.b(Context) reads CPU availability information from /sys/devices/system/cpu/possible and constrains the returned worker count to 2–6.
+- sure is read by the OCR dispatch path; one observed default is 0.97.
+
+These are static-code observations, not runtime measurements. Downstream meanings still require call-site tracing.
+
+### 11.2 OCR dispatchers and image input
+
+The inspected dispatcher classes include f9i and g9i (the earlier checkpoint also records e9i). The observed path reads the sure threshold, calls n9i.b(...) to obtain a b2k OCR object, converts the input Bitmap to an integer pixel array through lpj.a(bitmap), and calls b2k.j(...) with that image data. The dispatchers log under AscentOcrPaddle, including line count, elapsed time, image dimensions, and other diagnostic fields.
+
+This establishes a Bitmap-to-pixel-array-to-b2k invocation path for the Paddle OCR dispatcher. It does not yet reveal the internal detection/recognition implementation or exact output schema of b2k.j(...).
+
+### 11.3 PP-OCR result filtering in woh
+
+The inspected woh.java region around lines 26365–26504 processes a list of pkh results and reads finds from a5p.s; the observed fallback threshold is 0.8. Visible filtering includes a score check using pkh.c, a text/validity check through b0(pkh), a further condition P0(r1, pkh.a) >= 2, rectangle-overlap rejection through Q1(Rect, Rect), and accepted results collected into r9.
+
+The log message says: “PP-OCR finds: ... line(s) where ML Kit read nothing, ... taken”. This is evidence that this PP-OCR result path recovers lines where ML Kit produced no reading, followed by filtering/selection. Do not assign precise meanings to P0, pkh.a, or every filter until their definitions and callers are inspected. This supports a complementary ML Kit/PP-OCR flow in this path, not a claim that every page always runs both engines in a fixed order.
+
+### 11.4 Partial end-to-end reconstruction
+
+```text
+Bitmap
+  └─> dispatcher (f9i / g9i / related path)
+       └─> n9i.b(...) obtains b2k
+            └─> lpj.a(bitmap) converts pixels
+                 └─> b2k.j(...)
+                      └─> PP-OCR result objects (pkh observed downstream)
+                           └─> woh filtering / overlap and text checks
+                                └─> PP-OCR lines accepted where ML Kit read nothing
+```
+
+This is a partial reconstruction from call sites and logs. Internal Paddle detection → crop/recognition → decode/post-processing, the exact b2k result contract, and the complete ML Kit/PP-OCR merge point remain untraced.
+
+### 11.5 Next investigation step
+
+Continue read-only. Prioritize the unresolved configuration-origin check already specified in section 8/9: DEX field declaration, <clinit>, and every write/reference to a5p.s. Then trace the complete definitions/callers for n9i.b(...), the b2k implementation and b2k.j(...), pkh fields a and c, woh.b0(...), woh.P0(...), woh.Q1(...), the ML Kit result collection, and the exact merge point for PP-OCR recovery results.
+
+Do not begin porting code into Shinpo until these interfaces and the full data flow are established.
