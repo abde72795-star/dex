@@ -53,10 +53,10 @@ jobs:
             exit 1
           fi
           chmod +x "$JADX_BIN"
-          echo "$(dirname "$JADX_BIN")" >> "$GITHUB_PATH"
+          echo "JADX_BIN=$JADX_BIN" >> "$GITHUB_ENV"
           curl -fL --retry 5 --retry-all-errors https://github.com/baksmali/smali/releases/download/3.0.10/baksmali-3.0.10-fat-release.jar -o tools/baksmali.jar
           echo "37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f  tools/baksmali.jar" | sha256sum -c -
-          jadx --version > results/REPORTS/JADX-VERSION.txt
+          "$JADX_BIN" --version > results/REPORTS/JADX-VERSION.txt
           java -jar tools/baksmali.jar --version > results/REPORTS/BAKSMALI-VERSION.txt
           java -version 2> results/REPORTS/JAVA-VERSION.txt
 
@@ -151,7 +151,7 @@ jobs:
               label="$(basename "$apk" .apk)"
               out="results/JADX/APK_${i}_${label}"
               mkdir -p "$out"
-              if jadx --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$apk" > "$out/JADX-LOG.txt" 2>&1; then
+              if "$JADX_BIN" --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$apk" > "$out/JADX-LOG.txt" 2>&1; then
                 echo "SUCCESS $apk" >> results/REPORTS/JADX-STATUS.txt
               else
                 rc=$?
@@ -164,7 +164,7 @@ jobs:
               label="$(basename "$dex" .dex)"
               out="results/JADX/DEX_${i}_${label}"
               mkdir -p "$out"
-              if jadx --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$dex" > "$out/JADX-LOG.txt" 2>&1; then
+              if "$JADX_BIN" --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$dex" > "$out/JADX-LOG.txt" 2>&1; then
                 echo "SUCCESS $dex" >> results/REPORTS/JADX-STATUS.txt
               else
                 rc=$?
