@@ -46,10 +46,17 @@ jobs:
           unzip -tq tools/jadx.zip
           mkdir -p tools/jadx
           unzip -q tools/jadx.zip -d tools/jadx
-          chmod +x tools/jadx/bin/jadx
+          JADX_BIN="$(find tools/jadx -type f -path '*/bin/jadx' -print -quit)"
+          if [ -z "$JADX_BIN" ]; then
+            echo "Could not locate JADX executable under tools/jadx." >&2
+            find tools/jadx -maxdepth 5 -type f | head -100 >&2
+            exit 1
+          fi
+          chmod +x "$JADX_BIN"
+          echo "$(dirname "$JADX_BIN")" >> "$GITHUB_PATH"
           curl -fL --retry 5 --retry-all-errors https://github.com/baksmali/smali/releases/download/v3.0.10/baksmali-3.0.10-fat-release.jar -o tools/baksmali.jar
           echo "37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f  tools/baksmali.jar" | sha256sum -c -
-          tools/jadx/bin/jadx --version > results/REPORTS/JADX-VERSION.txt
+          jadx --version > results/REPORTS/JADX-VERSION.txt
           java -jar tools/baksmali.jar --version > results/REPORTS/BAKSMALI-VERSION.txt
           java -version 2> results/REPORTS/JAVA-VERSION.txt
 
@@ -144,7 +151,7 @@ jobs:
               label="$(basename "$apk" .apk)"
               out="results/JADX/APK_${i}_${label}"
               mkdir -p "$out"
-              if tools/jadx/bin/jadx --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$apk" > "$out/JADX-LOG.txt" 2>&1; then
+              if jadx --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$apk" > "$out/JADX-LOG.txt" 2>&1; then
                 echo "SUCCESS $apk" >> results/REPORTS/JADX-STATUS.txt
               else
                 rc=$?
@@ -157,7 +164,7 @@ jobs:
               label="$(basename "$dex" .dex)"
               out="results/JADX/DEX_${i}_${label}"
               mkdir -p "$out"
-              if tools/jadx/bin/jadx --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$dex" > "$out/JADX-LOG.txt" 2>&1; then
+              if jadx --show-bad-code --deobf --threads-count 2 --log-level ERROR -d "$out" "$dex" > "$out/JADX-LOG.txt" 2>&1; then
                 echo "SUCCESS $dex" >> results/REPORTS/JADX-STATUS.txt
               else
                 rc=$?
@@ -254,3 +261,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Add Ascent JADX and Baksmali extraction"
           git push origin HEAD:ascent-decompiled-output
+
+# Trigger after workflow registration on the default branch.
