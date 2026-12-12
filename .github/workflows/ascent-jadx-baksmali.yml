@@ -54,7 +54,7 @@ jobs:
           fi
           chmod +x "$JADX_BIN"
           echo "$(dirname "$JADX_BIN")" >> "$GITHUB_PATH"
-          curl -fL --retry 5 --retry-all-errors https://github.com/baksmali/smali/releases/download/v3.0.10/baksmali-3.0.10-fat-release.jar -o tools/baksmali.jar
+          curl -fL --retry 5 --retry-all-errors https://github.com/baksmali/smali/releases/download/3.0.10/baksmali-3.0.10-fat-release.jar -o tools/baksmali.jar
           echo "37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f  tools/baksmali.jar" | sha256sum -c -
           jadx --version > results/REPORTS/JADX-VERSION.txt
           java -jar tools/baksmali.jar --version > results/REPORTS/BAKSMALI-VERSION.txt
